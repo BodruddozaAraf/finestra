@@ -34,6 +34,9 @@ export const metadata: Metadata = {
   title: "Finestra | Men's accessories, Bangladesh",
   description:
     "Rings, bracelets, pendants, and anime pieces from Finestra Bangladesh. Eat your veggies and style up.",
+  appleWebApp: {
+    title: "Finestra",
+  },
 };
 
 /** Sets the painted plate before first paint so the sign never flashes. */
@@ -50,7 +53,7 @@ export default function RootLayout({
       className={`${bungee.variable} ${yellowtail.variable} ${bricolage.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-[100dvh]">
+      <body className="min-h-dvh">
         <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
         <SignBoard />
         {children}

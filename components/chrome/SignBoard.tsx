@@ -22,7 +22,9 @@ export function SignBoard() {
       return;
     }
     setPlate(
-      window.matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day",
+      window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "night"
+        : "day",
     );
   }, []);
 
