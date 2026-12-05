@@ -18,8 +18,8 @@ account, so the site and domain belong to them.
    `NEXT_PUBLIC_SITE_URL=https://<domain>` BEFORE building (baked in at build).
 
 ## Deploy
-`npm run deploy` builds and uploads. The first run creates the R2 bucket and
-KV namespace named in `wrangler.jsonc`.
+`npm run deploy` builds and uploads. The first run creates the two KV namespaces (page cache, tag cache) named in
+`wrangler.jsonc`. No card is needed.
 
 ## Attach the domain
 Cloudflare dashboard > Workers & Pages > finestra > Settings > Domains &
