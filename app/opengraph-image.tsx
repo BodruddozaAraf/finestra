@@ -1,16 +1,21 @@
 import { ImageResponse } from "next/og";
+import { GELLATIO_OG_BASE64 } from "@/lib/og-font";
 
-export const alt = "Finestra | Men's accessories, Bangladesh";
+export const alt = "Finestra";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 /**
  * The link preview for the home page (and any page without its own photo): the
- * brand yellow with the name and the line. Product pages carry their own
- * photograph instead. A designed card with the real wordmark can replace this
- * file when the logo artwork is ready.
+ * brand yellow with the name in Gellatio, centred. Product pages carry their
+ * own photograph instead. The font file holds only the letters of "Finestra",
+ * since satori cannot read the site's woff2.
  */
 export default function OpengraphImage() {
+  const gellatio = Uint8Array.from(atob(GELLATIO_OG_BASE64), (c) =>
+    c.charCodeAt(0),
+  ).buffer;
+
   return new ImageResponse(
     (
       <div
@@ -18,24 +23,21 @@ export default function OpengraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
+          alignItems: "center",
           justifyContent: "center",
-          padding: "0 96px",
           background: "#f8be14",
-          color: "#111",
+          color: "#111111",
+          fontFamily: "Gellatio",
+          fontSize: 190,
+          paddingTop: 70,
         }}
       >
-        <div style={{ fontSize: 168, fontWeight: 800, letterSpacing: -4 }}>
-          Finestra
-        </div>
-        <div style={{ fontSize: 44, marginTop: 8 }}>
-          Men&apos;s accessories, Bangladesh
-        </div>
-        <div style={{ fontSize: 30, marginTop: 28, opacity: 0.75 }}>
-          Rings, bracelets, pendants, and anime pieces
-        </div>
+        Finestra
       </div>
     ),
-    size,
+    {
+      ...size,
+      fonts: [{ name: "Gellatio", data: gellatio, style: "normal", weight: 400 }],
+    },
   );
 }
