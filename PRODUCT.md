@@ -42,7 +42,7 @@ Fully online. Facebook ("Finestra Bangladesh") and Instagram ("finestrabanglades
 - Statement: "Visualize. Stylize. Execute."
 - Founded 31 October 2018 as a clothing brand. Moved to men's accessories in 2020. Expanded into anime inspired accessories in 2026.
 - Palette is fixed by the guideline: Finestra Yellow #F8BE14 primary, Black #000000, White #FFFFFF. Yellow is the single brand color; no second accent is authorized.
-- Logo typeface is Gellatio. Tagline and statement typeface is Brittany. Both are commercial licenses the user does not currently have on hand. The user approved substitute faces with a marked swap point, so every prototype must isolate its display and script faces behind tokens that can be repointed to the licensed files without touching components.
+- Logo typeface is Gellatio. Tagline and statement typeface is Brittany. Both are commercial licenses. Gellatio has since been supplied and is wired in as `--font-logo`; Brittany is still not on hand. The user approved substitute faces with a marked swap point, so every prototype must isolate its display and script faces behind tokens that can be repointed to the licensed files without touching components.
 - Core values: individuality, creativity, quality, accessibility, evolution.
 - Source of record: "Finestra Brand Guideline.pdf" at the repository root.
 

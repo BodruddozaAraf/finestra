@@ -62,8 +62,9 @@ Three hands, as a banner painter uses three hands on one board.
 | `--font-script` | Yellowtail | The painter's script. Wordmark and tagline only. |
 | `--font-block` | Bricolage Grotesque | Prices, running text, controls. |
 
-Bungee and Yellowtail stand in for the licensed brand faces. **Gellatio** (logo)
-and **Brittany** (tagline, statement) are commercial and were not supplied.
+**Gellatio** (logo) is self-hosted from `app/fonts/` behind `--font-logo` and
+sets the header wordmark (`logo` utility). Bungee and Yellowtail stand in for
+the rest: **Brittany** (tagline, statement) is commercial and was not supplied.
 Repointing `--font-banner` and `--font-script` in `app/globals.css` swaps the
 brand voice without touching a component.
 

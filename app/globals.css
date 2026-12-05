@@ -13,6 +13,7 @@
 
   --font-banner: var(--font-bungee), ui-sans-serif, system-ui, sans-serif;
   --font-script: var(--font-yellowtail), ui-serif, Georgia, serif;
+  --font-logo: var(--font-gellatio), var(--font-yellowtail), ui-serif, Georgia, serif;
   --font-block: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
 
   --ease-paint: cubic-bezier(0.16, 1, 0.3, 1);
@@ -253,6 +254,10 @@ body {
 
 @utility hand {
   font-family: var(--font-script);
+}
+
+@utility logo {
+  font-family: var(--font-logo);
 }
 
 @utility banner {
