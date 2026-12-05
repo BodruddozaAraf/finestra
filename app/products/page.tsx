@@ -7,6 +7,8 @@ export const metadata: Metadata = {
   title: "Shop | Finestra",
   description:
     "Rings, bracelets, pendants, and anime pieces from Finestra Bangladesh.",
+  // The filtered views (?category=, ?collection=) are the same shelf.
+  alternates: { canonical: "/products" },
 };
 
 // The shop adds and renames categories in the Studio, so the intro names

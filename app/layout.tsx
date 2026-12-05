@@ -3,6 +3,7 @@ import { Bungee, Yellowtail, Bricolage_Grotesque } from "next/font/google";
 import localFont from "next/font/local";
 import { SignBoard } from "@/components/chrome/SignBoard";
 import { FooterPlate } from "@/components/chrome/FooterPlate";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 /**
@@ -44,22 +45,31 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://finestra-tan.vercel.app",
-  ),
+  metadataBase: new URL(SITE_URL),
   title: "Finestra | Men's accessories, Bangladesh",
-  description:
-    "Rings, bracelets, pendants, and anime pieces from Finestra Bangladesh. Eat your veggies and style up.",
+  description: SITE_DESCRIPTION,
+  // Every page names itself as the one true address, so the Vercel URL, a
+  // www copy, or a filtered ?category= link never competes with it in search.
+  alternates: { canonical: "./" },
   openGraph: {
     type: "website",
-    siteName: "Finestra",
+    siteName: SITE_NAME,
     locale: "en_BD",
     title: "Finestra | Men's accessories, Bangladesh",
-    description:
-      "Rings, bracelets, pendants, and anime pieces from Finestra Bangladesh. Eat your veggies and style up.",
+    description: SITE_DESCRIPTION,
+    url: "./",
   },
+  twitter: { card: "summary_large_image" },
   appleWebApp: {
-    title: "Finestra",
+    title: SITE_NAME,
+  },
+  // Search Console and Bing Webmaster ask for a token once; set these on
+  // Vercel and redeploy. Unset, no tag is written.
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
+      : undefined,
   },
 };
 
