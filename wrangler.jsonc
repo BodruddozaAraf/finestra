@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "finestra",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    // The worker calling itself, used by the cache. Name must match "name".
+    { "binding": "WORKER_SELF_REFERENCE", "service": "finestra" }
+  ],
+  // Wrangler creates these on first deploy if they do not exist.
+  "r2_buckets": [
+    {
+      "binding": "NEXT_INC_CACHE_R2_BUCKET",
+      "bucket_name": "finestra-opennext-cache"
+    }
+  ],
+  "kv_namespaces": [{ "binding": "NEXT_TAG_CACHE_KV" }],
+  "vars": {
+    "SANITY_DATASET": "production",
+    "SANITY_PROJECT_ID": "2j83ka60"
+  }
+}

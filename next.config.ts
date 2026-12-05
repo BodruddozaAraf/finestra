@@ -24,7 +24,7 @@ const nextConfig: NextConfig = {
         // The Vercel address keeps working for previews and the client, but it
         // must never be indexed beside the real domain.
         source: "/:path*",
-        has: [{ type: "host", value: "(?<host>.+\.vercel\.app)" }],
+        has: [{ type: "host", value: "(?<host>.+\\.(vercel\\.app|workers\\.dev|pages\\.dev))" }],
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
     ];

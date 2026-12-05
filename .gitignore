@@ -22,3 +22,8 @@ backups/
 # Kept local, not for the repo
 /docs/editor-guide/
 /public/Finestra_logo.jpeg
+
+# Cloudflare build output
+.open-next/
+.wrangler/
+.dev.vars

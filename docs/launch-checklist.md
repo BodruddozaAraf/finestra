@@ -4,7 +4,7 @@ Code side is done (sitemap, robots, canonical links, structured data, share
 previews, noindex on the *.vercel.app address). These steps are in dashboards.
 
 ## 1. Vercel
-1. Project finestra > Settings > Domains > add the domain and `www.` version.
+1. (Vercel is no longer the plan; see docs/cloudflare-deploy.md.) Project finestra > Settings > Domains > add the domain and `www.` version.
    Make one primary; Vercel redirects the other to it.
 2. Set DNS at the registrar as Vercel shows (A record / CNAME), wait for the
    green tick. HTTPS is issued automatically.
