@@ -18,3 +18,7 @@ backups/
 # Local worktrees and social-media drafts
 /.claude/worktrees/
 /linkedin/
+
+# Kept local, not for the repo
+/docs/editor-guide/
+/public/Finestra_logo.jpeg
