@@ -14,10 +14,11 @@
     // The worker calling itself, used by the cache. Name must match "name".
     { "binding": "WORKER_SELF_REFERENCE", "service": "finestra" }
   ],
-  // Wrangler creates these on first deploy if they do not exist.
+  // Created up front in the client's account: OpenNext fills the page cache
+  // before the Worker exists, so the namespace ids must be known at deploy.
   "kv_namespaces": [
-    { "binding": "NEXT_INC_CACHE_KV" },
-    { "binding": "NEXT_TAG_CACHE_KV" }
+    { "binding": "NEXT_INC_CACHE_KV", "id": "44397ce9f53549588994a875ac31366d" },
+    { "binding": "NEXT_TAG_CACHE_KV", "id": "af7c44c79f414f97befc98f9d2135db7" }
   ],
   "vars": {
     "SANITY_DATASET": "production",
