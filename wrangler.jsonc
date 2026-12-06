@@ -20,6 +20,8 @@
     { "binding": "NEXT_INC_CACHE_KV", "id": "44397ce9f53549588994a875ac31366d" },
     { "binding": "NEXT_TAG_CACHE_KV", "id": "af7c44c79f414f97befc98f9d2135db7" }
   ],
+  // Workers Logs: runtime logs in the dashboard (finestra → Logs).
+  "observability": { "enabled": true },
   "vars": {
     "SANITY_DATASET": "production",
     "SANITY_PROJECT_ID": "2j83ka60"
