@@ -15,18 +15,18 @@ function shot(slug: string, w = 1100) {
 }
 
 export const HERO_PORTRAIT = {
-  src: shot("photo-1762505465234-de8b802614d9", 900),
-  alt: "A man in a black t-shirt wearing a heavy chain and a matching bracelet.",
+  src: "/shoptheshelf.JPG",
+  alt: "Two hands against a black shirt, one turning a silver eagle signet ring, a steel digital watch on the wrist.",
 };
 
 export const EDITORIAL = {
   classic: {
-    src: shot("photo-1625055671570-e5de97e4897d", 900),
-    alt: "A man in a white shirt adjusting stacked cord bracelets and a pendant.",
+    src: "/everydayhand.JPG",
+    alt: "A flat lay on teal velvet: a woven leather wallet, a chain necklace, a curb-chain bracelet, a steel watch and a tiger-eye ring.",
   },
   character: {
-    src: shot("photo-1775148259379-ddec70498d07", 900),
-    alt: "A wall display of anime and pop culture merchandise.",
+    src: "/characterhand.PNG",
+    alt: "Mesh and patterned steel bracelets piled in warm light around a Finestra card.",
   },
   bench: {
     src: shot("photo-1578632307646-44afb788f005", 900),

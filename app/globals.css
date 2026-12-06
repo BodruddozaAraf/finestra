@@ -242,6 +242,16 @@ body {
     opacity: 0;
   }
 }
+/* Phones (touch, narrow): the shelf rail sets `data-lit` on itself when it scrolls into
+   view, and every plate in it comes up into true colour together. */
+@media (hover: none) and (max-width: 767px) {
+  [data-lit] .reveals .printed-photo {
+    filter: none;
+  }
+  [data-lit] .reveals .photo-tint {
+    opacity: 0;
+  }
+}
 /* Keyboard focus earns the same look as a hovering pointer. */
 .reveals:has(:focus-visible) .printed-photo,
 .reveals:focus-visible .printed-photo {

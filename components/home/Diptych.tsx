@@ -48,15 +48,7 @@ export function Diptych() {
                     alt={pane.shot.alt}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
-                    className="printed-photo object-cover"
-                  />
-                  <div
-                    aria-hidden
-                    className="pointer-events-none absolute inset-0 mix-blend-multiply"
-                    style={{
-                      background: "var(--color-plate)",
-                      opacity: "var(--photo-tint-strength)",
-                    }}
+                    className="object-contain"
                   />
                 </div>
                 <div className="px-5 py-7 sm:px-8 sm:py-9">

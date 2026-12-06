@@ -12,6 +12,9 @@
 import type { ImageLoaderProps } from "next/image";
 
 export default function imageLoader({ src, width, quality }: ImageLoaderProps) {
+  // Photographs in /public are served as they are, at their own size.
+  if (src.startsWith("/")) return src;
+
   const url = new URL(src);
 
   if (url.hostname === "cdn.sanity.io") {

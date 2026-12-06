@@ -53,29 +53,27 @@ export function HeroBanner() {
           </p>
 
           <div className="mt-8">
-            <LozengeLink href="/products" tone="ink" className="px-9 py-4 text-[0.9rem]">
+            <LozengeLink
+              href="/products"
+              tone="ink"
+              className="px-9 py-4 text-[0.9rem]"
+            >
               Shop the shelf
             </LozengeLink>
           </div>
         </div>
 
         <div className="relative z-10 md:self-end">
-          <div className="portrait-drop relative mx-auto aspect-4/5 w-full max-w-[380px] border-[3px] border-[var(--color-ink)] bg-[var(--color-ink)] md:mb-[-140px] md:aspect-auto md:h-[min(66vh,600px)] md:max-w-none">
+          <div
+            className="portrait-drop relative mx-auto aspect-4/5 w-full max-w-[380px] border-[3px] border-[var(--color-ink)] bg-[var(--color-ink)] md:mb-[-140px] md:max-w-[440px]"
+          >
             <Image
               src={HERO_PORTRAIT.src}
               alt={HERO_PORTRAIT.alt}
               fill
               priority
               sizes="(max-width: 768px) 92vw, 42vw"
-              className="printed-photo object-cover object-top"
-            />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 mix-blend-multiply"
-              style={{
-                background: "var(--color-plate)",
-                opacity: "var(--photo-tint-strength)",
-              }}
+              className="object-cover"
             />
           </div>
         </div>
