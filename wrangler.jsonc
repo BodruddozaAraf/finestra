@@ -1,6 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "finestra",
+  // The client's Cloudflare account. Pinned so wrangler never deploys elsewhere.
+  "account_id": "aedae2f9401f1d9dc0059ba8f7bf8a07",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
