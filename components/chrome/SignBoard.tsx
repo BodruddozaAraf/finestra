@@ -44,7 +44,7 @@ export function SignBoard() {
       <div className="flex h-[58px] items-center justify-between gap-4 px-4 sm:h-[68px] sm:px-7">
         <Link
           href="/"
-          className="logo text-[1.9rem] leading-none text-[var(--color-ink)] sm:text-[2.3rem]"
+          className="logo translate-y-[10px] text-[1.9rem] leading-none text-[var(--color-ink)] sm:translate-y-[12px] sm:text-[2.3rem]"
         >
           Finestra
         </Link>
