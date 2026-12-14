@@ -25,5 +25,21 @@
   "vars": {
     "SANITY_DATASET": "production",
     "SANITY_PROJECT_ID": "2j83ka60"
+  },
+  // Worker Previews (non-main branches, via `wrangler preview`). Previews
+  // inherit nothing from production, so the vars and the page cache are
+  // declared again. The cache namespaces are shared on purpose: OpenNext
+  // prefixes every key with its build id, so a preview can't overwrite or
+  // expire production's entries. WORKER_SELF_REFERENCE is left out: in a
+  // preview it would call the production Worker, and nothing here needs it.
+  "previews": {
+    "vars": {
+      "SANITY_DATASET": "production",
+      "SANITY_PROJECT_ID": "2j83ka60"
+    },
+    "kv_namespaces": [
+      { "binding": "NEXT_INC_CACHE_KV", "id": "44397ce9f53549588994a875ac31366d" },
+      { "binding": "NEXT_TAG_CACHE_KV", "id": "af7c44c79f414f97befc98f9d2135db7" }
+    ]
   }
 }
