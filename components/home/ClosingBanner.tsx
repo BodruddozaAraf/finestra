@@ -2,9 +2,8 @@ import { LozengeLink } from "@/components/ui/Lozenge";
 import { Chevron } from "@/components/ui/Plate";
 
 /**
- * The closing plate. Same banner grammar as the hero, inverted in weight
- * rather than in theme, and carrying the brand statement as painted lettering
- * across the board.
+ * The closing plate. Same banner grammar as the hero, inverted in weight,
+ * and carrying the brand statement as painted lettering across the board.
  */
 export function ClosingBanner() {
   return (

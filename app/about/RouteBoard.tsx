@@ -1,7 +1,8 @@
 /**
- * A route plate. The brand's stops really are a sequence, so this is the one
- * place on the page where order carries information and the markers earn
- * their keep. Years are the markers; there is no 01 / 02 / 03.
+ * A route plate: the brand's story at a glance, four stops across, before
+ * the timeline below tells it stop by stop. The stops really are a sequence,
+ * so order carries information and the markers earn their keep. Years are
+ * the markers; there is no 01 / 02 / 03.
  */
 const STOPS = [
   {
@@ -28,7 +29,9 @@ const STOPS = [
 
 export function RouteBoard() {
   return (
-    <section className="border-t-[3px] border-[var(--hair)] bg-[var(--ground)] px-4 py-14 sm:px-7 sm:py-20">
+    // Ruled off from the timeline below, which shares its ground; the banner's
+    // chevron already edges it above.
+    <section className="border-b-[3px] border-[var(--hair)] bg-[var(--ground)] px-4 py-14 sm:px-7 sm:py-20">
       <div className="mx-auto max-w-[1400px]">
         <h2 className="banner text-[1.9rem] leading-none tracking-[-0.02em] sm:text-[2.6rem]">
           The route so far
@@ -38,7 +41,8 @@ export function RouteBoard() {
           {STOPS.map((stop, i) => (
             <li
               key={stop.year}
-              className="relative pl-9 pb-10 md:pt-12 md:pl-0 md:pr-7 md:pb-0"
+              // No foot on the last stop now that nothing follows the list.
+              className={`relative pl-9 md:pt-12 md:pl-0 md:pr-7 md:pb-0 ${i === STOPS.length - 1 ? "" : "pb-10"}`}
             >
               {/* The route line: vertical on phones, horizontal above md. It
                   runs on past the last stop, because the route has not
@@ -47,7 +51,9 @@ export function RouteBoard() {
               <span
                 aria-hidden
                 className={[
-                  "absolute bg-[var(--hair)]",
+                  // The thread is running-text white, so the yellow stops
+                  // sit on it as the marks, not lost in it.
+                  "absolute bg-[var(--text)]",
                   i === STOPS.length - 1
                     ? "hidden md:block"
                     : "left-[7px] top-[6px] h-full w-[3px]",
@@ -60,13 +66,13 @@ export function RouteBoard() {
                 className="absolute left-0 top-0 h-[17px] w-[17px] border-[3px] border-[var(--color-ink)] bg-[var(--color-plate)]"
               />
 
-              <p className="banner text-[1.55rem] leading-none sm:text-[1.9rem]">
+              <p className="banner text-[1.55rem] leading-none text-[var(--ink)] sm:text-[1.9rem]">
                 {stop.year}
               </p>
               <h3 className="mt-3 text-[1.02rem] font-semibold leading-snug">
                 {stop.title}
               </h3>
-              <p className="mt-2 max-w-[38ch] text-[0.97rem] leading-relaxed opacity-80">
+              <p className="mt-2 max-w-[38ch] text-[0.97rem] leading-relaxed opacity-85">
                 {stop.body}
               </p>
             </li>

@@ -8,9 +8,8 @@ import Link from "next/link";
  * plate on a yellow field and the page's own ink anywhere else. Use it on a
  * .field-plate.
  *
- * "field" is the yellow plate with black lettering, constant in both readings.
- * Use it on the page ground, where it stays legible whether the ground is tin
- * or ink.
+ * "field" is the yellow plate with black lettering, whatever scope it sits
+ * in. Use it on the black page ground, or on a white tin plate.
  *
  * Both take their registration offset from the scope they sit in, so the
  * misregistered plate is always the one that shows.

@@ -26,7 +26,7 @@ export function Diptych() {
     <section className="bg-[var(--ground)] px-4 pb-16 sm:px-7 sm:pb-24">
       <div className="mx-auto max-w-[1400px]">
         <div className="border-[3px] border-[var(--hair)]">
-          <div className="border-b-[3px] border-[var(--hair)] bg-[var(--color-plate)] px-5 py-6 text-[var(--color-ink)] sm:px-8 sm:py-8">
+          <div className="field-plate border-b-[3px] border-[var(--hair)] px-5 py-6 sm:px-8 sm:py-8">
             <h2 className="banner max-w-[20ch] text-[1.85rem] leading-[1.02] tracking-[-0.02em] sm:text-[2.7rem]">
               Two hands, one shelf
             </h2>

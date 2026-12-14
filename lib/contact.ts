@@ -24,6 +24,34 @@ export type Channel = {
   href: string;
 };
 
+/** The shop's WhatsApp number, as wa.me wants it: country code, no local 0. */
+const WHATSAPP_NUMBER = "8801871984222";
+
+/**
+ * A wa.me link, optionally with a message already typed in the chat box. The
+ * customer still presses send, so nothing goes out without them.
+ */
+export function whatsappHref(message?: string) {
+  const base = `https://wa.me/${WHATSAPP_NUMBER}`;
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+}
+
+/**
+ * The shop's own wording for a question about one piece, supplied by the
+ * client: "Can I know more about this product: [Product Name]?"
+ */
+export function productEnquiry(name: string) {
+  return `Can I know more about this product: ${name.trim()}?`;
+}
+
+/**
+ * Instagram's DM link. Instagram takes no pre-typed text the way wa.me does,
+ * so the product page copies the enquiry to the clipboard before opening it.
+ * ig.me/m/<handle> is Meta's documented link that opens the conversation with
+ * an account directly, in the app on a phone and on the web elsewhere.
+ */
+export const INSTAGRAM_DM = "https://ig.me/m/finestrabangladesh";
+
 export const CHANNELS: Channel[] = [
   {
     id: "instagram",
@@ -33,11 +61,12 @@ export const CHANNELS: Channel[] = [
   },
   {
     // wa.me takes the number with the country code and without the local
-    // leading 0: 01974441415 becomes 8801974441415.
+    // leading 0: 01871984222 becomes 8801871984222. Built from WHATSAPP_NUMBER
+    // below, so the number is written once.
     id: "whatsapp",
     name: "WhatsApp",
-    handle: "+880 1974 441415",
-    href: "https://wa.me/8801974441415",
+    handle: "+880 1871 984222",
+    href: whatsappHref(),
   },
   {
     id: "facebook",

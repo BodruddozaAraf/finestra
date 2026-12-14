@@ -1,9 +1,11 @@
 @import "tailwindcss";
 
 /* ============================================================
-   Finestra prototype 1: two-plate screenprint on white tin.
-   Black is the ink plate. Finestra Yellow is the colour plate.
-   White is the tin showing through. No fourth colour exists.
+   Finestra: two-plate screenprint, lettered on a black board.
+   Three tones, all from the guideline, and no fourth:
+   Black is the ink plate and the page ground. Finestra Yellow is
+   the colour plate. White is the tin: the running text, and the
+   tin plates that products are mounted on.
    ============================================================ */
 
 @theme {
@@ -17,70 +19,86 @@
   --font-block: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
 
   --ease-paint: cubic-bezier(0.16, 1, 0.3, 1);
-  /* The piece page's photo developing from print to colour: slow and even,
-     like a print coming up in the tray. */
-  --develop-duration: 2400ms;
-  --ease-develop: cubic-bezier(0.45, 0, 0.25, 1);
 }
 
 /* ------------------------------------------------------------
-   Two plates, two readings.
+   Three tones, one board.
 
-   Day is tin ground with ink lettering. Night is the same sign
-   under a street lamp: ink ground with yellow lettering. Only
-   the page ground flips. The yellow field never does, because a
-   painted yellow panel looks the same at midnight as at noon,
-   so anything sitting on the field gets its own local tokens
-   through .field-plate below rather than inheriting the page's.
+   The page is a black board: ink ground, yellow display lettering
+   and keylines, and white running text, because a painter letters
+   the small copy on a black board in white, not in the headline
+   colour.
+
+   Two surfaces sit on the board with their own tokens:
+   - the yellow field (.field-plate), a painted yellow panel with
+     ink lettering;
+   - the tin plate (.tin-plate), the white mount a product or a
+     customer's message sits on, so a photograph is always read
+     against white.
+   Anything on either surface gets its own local tokens from that
+   surface rather than inheriting the page's.
+
+   The tokens every component reads:
+   --ground  the surface under the element
+   --ink     display lettering, fills, marks (headings take it)
+   --text    running text (body copy, prices, notes)
+   --hair    keylines and rules
+   --reg     the misregistered plate behind a control
+   --rim     the page's own contrasting mark, carried into a tin
+             plate for its registration offset and focus ring,
+             which are drawn on the page ground, not on the tin
    ------------------------------------------------------------ */
 
 :root {
-  --ground: var(--color-tin);
-  --ink: var(--color-ink);
-  --hair: var(--color-ink);
-  --reg: var(--color-ink);         /* the plate offset behind an element */
-  --screen-dot: rgb(0 0 0 / 0.22);
-  --photo-tint-strength: 0.34;
-  --photo-bright: 1.06;
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="day"]) {
-    --ground: var(--color-ink);
-    --ink: var(--color-plate);
-    --hair: var(--color-plate);
-    --reg: var(--color-tin);
-    --screen-dot: rgb(248 190 20 / 0.26);
-    --photo-tint-strength: 0.42;
-    --photo-bright: 0.86;
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme="night"] {
   --ground: var(--color-ink);
   --ink: var(--color-plate);
+  --text: var(--color-tin);
   --hair: var(--color-plate);
-  --reg: var(--color-tin);
+  --reg: var(--color-tin);         /* the plate offset behind an element */
+  --rim: var(--color-plate);
   --screen-dot: rgb(248 190 20 / 0.26);
-  --photo-tint-strength: 0.42;
-  --photo-bright: 0.86;
   color-scheme: dark;
 }
 
-/* The yellow field. Constant in both plates, so it re-declares the
-   local tokens its children read instead of inheriting the page's. */
+/* The yellow field. It re-declares the local tokens its children read
+   instead of inheriting the board's. */
 .field-plate {
   background: var(--color-plate);
   --ground: var(--color-plate);
   --ink: var(--color-ink);
+  --text: var(--color-ink);
   --hair: var(--color-ink);
   --reg: var(--color-tin);
+  --rim: var(--color-ink);
   --screen-dot: rgb(0 0 0 / 0.24);
-  --photo-tint-strength: 0.34;
-  --photo-bright: 1.06;
   color: var(--color-ink);
+}
+
+/* The tin plate: a white mount with ink lettering and an ink keyline,
+   the white panel a product photo sits on against the black board. Its
+   registration offset is the page's rim, so the second plate behind it
+   is yellow: all three tones in one mount. Yellow never letters it. */
+.tin-plate {
+  background: var(--color-tin);
+  --ground: var(--color-tin);
+  --ink: var(--color-ink);
+  --text: var(--color-ink);
+  --hair: var(--color-ink);
+  --reg: var(--rim);
+  --screen-dot: rgb(0 0 0 / 0.22);
+  color: var(--color-ink);
+}
+
+/* Headings are display lettering: they take --ink (yellow on the board)
+   while running text takes --text (white on the board). In the base layer,
+   so any colour utility on the heading itself still wins. A heading
+   inside a container that sets its own text colour with a utility
+   should sit in a .field-plate or .tin-plate instead, so the tokens
+   resolve for it. */
+@layer base {
+  :where(h1, h2, h3, h4, h5, h6) {
+    color: var(--ink);
+  }
 }
 
 /* ---------- base ---------- */
@@ -97,7 +115,7 @@ html::-webkit-scrollbar {
 
 body {
   background: var(--ground);
-  color: var(--ink);
+  color: var(--text);
   font-family: var(--font-block);
   font-synthesis-weight: none;
   -webkit-font-smoothing: antialiased;
@@ -125,6 +143,11 @@ body {
 :where(a, button, input, select, label, [tabindex]):focus-visible {
   outline: 3px solid var(--hair);
   outline-offset: 3px;
+}
+/* A tin plate's ring is drawn outside it, on the page ground, so it takes
+   the page's mark rather than the plate's own ink. */
+.tin-plate:focus-visible {
+  outline-color: var(--rim);
 }
 
 /* ---------- the two plates ---------- */
@@ -180,86 +203,51 @@ body {
   }
 }
 
-/* Photographs are screened toward the two plates so they read as printed
-   stock rather than as someone else's photography. */
-@utility printed-photo {
-  filter: grayscale(1) contrast(1.22) brightness(var(--photo-bright));
-}
-
-/* The yellow plate laid over a printed photo. */
-@utility photo-tint {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  background: var(--color-plate);
-  mix-blend-mode: multiply;
-  opacity: var(--photo-tint-strength);
-}
-
-/* ---------- true colour where a customer decides ----------
-   The printed screen is mood, not product: a piece's real colour has to be
-   seen before anyone orders it. The piece page shows the photo untreated —
-   it develops out of the print as it opens — and a plate on the shelf shows
-   its true colour under a hovering pointer. Phones have no hover; a tap
-   lands on the piece page, which is in colour.
-
-   Plain classes, outside the utilities layer, so they win over
-   `printed-photo` and `photo-tint` without !important. The finished state
-   (true colour) is the default, so reduced motion lands on it directly. */
-.develop-tint {
-  opacity: 0;
-}
-
+/* ---------- the customers' strip ----------
+   Review screenshots slide left by exactly one run (the track holds two
+   identical runs, spaced by padding rather than gap so the halves match), so
+   the loop never seams. Anyone looking closely stops it: a hovering pointer,
+   a held finger or the Pause button (`data-paused`), or focus inside it.
+   Reduced motion gets no movement at all, only a row that scrolls by hand,
+   with the repeats taken out. */
 @media (prefers-reduced-motion: no-preference) {
-  /* The piece page holds its photo in print until the photo has loaded
-     (`data-developed`, set from the image's load event), then lets it go. */
-  .develops:not([data-developed]) .develop-photo {
-    filter: grayscale(1) contrast(1.22) brightness(var(--photo-bright));
-  }
-  .develops:not([data-developed]) .develop-tint {
-    opacity: var(--photo-tint-strength);
-  }
-  .develop-photo,
-  .develop-tint {
-    transition:
-      filter var(--develop-duration) var(--ease-develop) 150ms,
-      opacity var(--develop-duration) var(--ease-develop) 150ms;
+  @keyframes marquee-run {
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
   }
 
-  .reveals .printed-photo,
-  .reveals .photo-tint {
-    transition:
-      filter 400ms var(--ease-paint),
-      opacity 400ms var(--ease-paint);
+  .marquee-viewport {
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+  .marquee-track {
+    animation: marquee-run var(--marquee-duration, 40s) linear infinite;
+  }
+  .marquee[data-paused] .marquee-track,
+  .marquee-viewport:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+  @media (hover: hover) {
+    .marquee-viewport:hover .marquee-track {
+      animation-play-state: paused;
+    }
   }
 }
 
-@media (hover: hover) {
-  .reveals:hover .printed-photo {
-    filter: none;
+@media (prefers-reduced-motion: reduce) {
+  .marquee-viewport {
+    overflow-x: auto;
+    padding-left: max(1rem, calc((100% - 1400px) / 2 + 1.75rem));
+    scroll-padding-left: max(1rem, calc((100% - 1400px) / 2 + 1.75rem));
+    scroll-snap-type: x proximity;
   }
-  .reveals:hover .photo-tint {
-    opacity: 0;
+  .marquee-viewport li {
+    scroll-snap-align: start;
   }
-}
-/* Phones (touch, narrow): the shelf rail sets `data-lit` on itself when it scrolls into
-   view, and every plate in it comes up into true colour together. */
-@media (hover: none) and (max-width: 767px) {
-  [data-lit] .reveals .printed-photo {
-    filter: none;
+  .marquee-dupe {
+    display: none;
   }
-  [data-lit] .reveals .photo-tint {
-    opacity: 0;
-  }
-}
-/* Keyboard focus earns the same look as a hovering pointer. */
-.reveals:has(:focus-visible) .printed-photo,
-.reveals:focus-visible .printed-photo {
-  filter: none;
-}
-.reveals:has(:focus-visible) .photo-tint,
-.reveals:focus-visible .photo-tint {
-  opacity: 0;
 }
 
 @utility hand {

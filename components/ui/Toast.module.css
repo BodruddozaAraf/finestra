@@ -1,0 +1,18 @@
+/* The slip slides up a few pixels as it lands. Reduced motion gets it in
+   place at once. */
+@media (prefers-reduced-motion: no-preference) {
+  .slip {
+    animation: slip-in 220ms var(--ease-paint) backwards;
+  }
+}
+
+@keyframes slip-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -43,27 +43,6 @@ export function ProductRail({
   className?: string;
 }) {
   const railRef = useRef<HTMLUListElement>(null);
-  const sectionRef = useRef<HTMLElement>(null);
-  // Phones have no hover, so the plates cannot wait for a pointer to show
-  // their true colour. Once the shelf scrolls into view it comes up into
-  // colour by itself, and stays that way (see `data-lit` in globals.css).
-  const [lit, setLit] = useState(false);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section || !window.matchMedia("(hover: none) and (max-width: 767px)").matches) return;
-    const watcher = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setLit(true);
-          watcher.disconnect();
-        }
-      },
-      { threshold: 0.35 },
-    );
-    watcher.observe(section);
-    return () => watcher.disconnect();
-  }, []);
   // How many back-to-back runs of the shelf are in the markup. Three is the
   // floor for a loop — the rail rests in the middle one, so there's a full
   // run of room to pan either way before a wrap. A screen wider than one run
@@ -278,8 +257,6 @@ export function ProductRail({
 
   return (
     <section
-      ref={sectionRef}
-      data-lit={lit || undefined}
       className={`border-t-[3px] border-[var(--hair)] bg-[var(--ground)] py-14 sm:py-20 ${className}`}
     >
       <div className="mx-auto max-w-[1400px] px-4 sm:px-7">
@@ -313,7 +290,7 @@ export function ProductRail({
                 href={`/products/${p.id}`}
                 tabIndex={dupe ? -1 : undefined}
                 draggable={false}
-                className="reg-plate reveals block border-[3px] border-[var(--hair)] bg-[var(--ground)]"
+                className="tin-plate reg-plate block border-[3px] border-[var(--hair)]"
               >
                 <div className="relative aspect-4/5 overflow-hidden border-b-[3px] border-[var(--hair)] bg-[var(--color-ink)]">
                   <Image
@@ -322,10 +299,9 @@ export function ProductRail({
                     fill
                     draggable={false}
                     sizes="(max-width: 640px) 74vw, 340px"
-                    className="printed-photo object-cover"
+                    className="object-cover"
                     style={{ objectPosition: shot.position }}
                   />
-                  <div aria-hidden className="photo-tint" />
                   {/* Sold out is a painted band, not a grey tint. */}
                   {p.soldOut && (
                     <p className="banner absolute top-1/2 w-[140%] -translate-x-[14%] -translate-y-1/2 -rotate-[7deg] border-y-[3px] border-[var(--color-plate)] bg-[var(--color-ink)] py-2 text-center text-[0.95rem] uppercase text-[var(--color-plate)]">

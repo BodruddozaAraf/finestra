@@ -1,10 +1,13 @@
 import Link from "next/link";
 import { Chevron } from "@/components/ui/Plate";
+import { SpinLink } from "@/components/promo/SpinLink";
 import { CHANNEL_MARKS, CHANNELS, OUTBOUND } from "@/lib/contact";
 
 export function FooterPlate() {
   return (
-    <footer className="field-plate">
+    // data-spin-clear: the Spin & Win badge steps aside over the footer,
+    // which carries its own way in.
+    <footer className="field-plate" data-spin-clear>
       <Chevron flip />
 
       <div className="mx-auto grid max-w-[1400px] gap-10 px-4 py-14 sm:px-7 md:grid-cols-[1.4fr_1fr_1fr] md:gap-8">
@@ -30,6 +33,14 @@ export function FooterPlate() {
           >
             Anime pieces
           </Link>
+          <Link
+            href="/about"
+            className="banner text-[0.85rem] uppercase underline decoration-[3px] underline-offset-[6px]"
+          >
+            About Finestra
+          </Link>
+          {/* Still findable after the badge has been put away. */}
+          <SpinLink className="banner text-[0.85rem] uppercase underline decoration-[3px] underline-offset-[6px]" />
         </nav>
 
         {/* The only way out of the site, so it reads lib/contact.ts rather

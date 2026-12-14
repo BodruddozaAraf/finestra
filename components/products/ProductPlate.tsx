@@ -10,8 +10,10 @@ import { taka, type Product } from "@/lib/catalogue";
 export function ProductPlate({ product }: { product: Product }) {
   const shot = product.image;
 
+  // A tin plate: the product is mounted on white, so its photograph, shown
+  // in its true colour, is read against white rather than the black board.
   return (
-    <article className="reveals flex h-full flex-col border-[3px] border-[var(--hair)] bg-[var(--ground)]">
+    <article className="tin-plate flex h-full flex-col border-[3px] border-[var(--hair)]">
       {/* The photo plate opens the product, because a thumb on a phone aims at
           the picture. It goes to the same place as the name link below, so it
           is out of the tab order rather than doubling the stop; the keyboard
@@ -26,10 +28,9 @@ export function ProductPlate({ product }: { product: Product }) {
           alt={shot.alt}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 45vw, 30vw"
-          className="printed-photo object-cover"
+          className="object-cover"
           style={{ objectPosition: shot.position }}
         />
-        <div aria-hidden className="photo-tint" />
 
         {/* Sold out is a painted band, not a grey tint. State is a mark. */}
         {product.soldOut && (

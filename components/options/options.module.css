@@ -1,0 +1,375 @@
+/* ============================================================
+   TEMPORARY: the /options colour studies. Deleted with app/options
+   once the owner picks one. Nothing here is read by the live site.
+
+   Every rule is scoped under .mock, so nothing leaks into the real
+   pages. The surfaces re-declare the same role tokens the live site
+   reads (--ground, --ink, --text, --hair, --reg, --rim), plus a few
+   of their own (--price, --dot, --cta-*), so each option is only a
+   different assignment of the three brand tones to roles.
+
+   Contrast, as used here:
+   black on white 21:1, white on black 21:1,
+   yellow on black 12.3:1, black on yellow 12.3:1.
+   Yellow is never lettered on white.
+   ============================================================ */
+
+.mock {
+  --y: #f8be14;
+  --k: #000000;
+  --w: #ffffff;
+
+  /* Option knobs: how the black board letters itself. Default is
+     Option 1 and Option 2 (yellow display and keylines on black). */
+  --board-display: var(--y);
+  --board-hair: var(--y);
+  --board-reg: var(--w);
+  --board-price: var(--w);
+  --board-dot: rgb(248 190 20 / 0.34);
+  --tin-reg: var(--y);
+
+  min-height: 100dvh;
+  background: var(--k);
+  color: var(--w);
+  font-family: var(--font-block);
+  overflow-x: clip;
+}
+
+/* Option 3: white is the signwriter's paint on the black board. */
+.v3 {
+  --board-display: var(--w);
+  --board-hair: var(--w);
+  --board-reg: var(--w);
+  --board-price: var(--y);
+  --board-dot: rgb(255 255 255 / 0.2);
+}
+
+/* ---------- the three surfaces ---------- */
+
+.board {
+  background: var(--k);
+  color: var(--w);
+  --ground: var(--k);
+  --ink: var(--board-display);
+  --text: var(--w);
+  --hair: var(--board-hair);
+  --reg: var(--board-reg);
+  --rim: var(--board-hair);
+  --price: var(--board-price);
+  --dot: var(--board-dot);
+  --cta-bg: var(--y);
+  --cta-fg: var(--k);
+  --cta-line: var(--y);
+  --cta-reg: var(--w);
+}
+
+.tin {
+  background: var(--w);
+  color: var(--k);
+  --ground: var(--w);
+  --ink: var(--k);
+  --text: var(--k);
+  --hair: var(--k);
+  --reg: var(--tin-reg);
+  --price: var(--k);
+  --dot: rgb(0 0 0 / 0.2);
+  --cta-bg: var(--y);
+  --cta-fg: var(--k);
+  --cta-line: var(--k);
+  --cta-reg: var(--k);
+}
+
+.field {
+  background: var(--y);
+  color: var(--k);
+  --ground: var(--y);
+  --ink: var(--k);
+  --text: var(--k);
+  --hair: var(--k);
+  --reg: var(--w);
+  --price: var(--k);
+  --dot: rgb(0 0 0 / 0.24);
+  --cta-bg: var(--k);
+  --cta-fg: var(--y);
+  --cta-line: var(--k);
+  --cta-reg: var(--w);
+}
+
+/* Headings are display lettering and take --ink on every surface. */
+.mock :where(h1, h2, h3, h4) {
+  color: var(--ink);
+}
+
+.mock :where(a, button):focus-visible {
+  outline: 3px solid var(--hair);
+  outline-offset: 3px;
+}
+
+.mock ::selection {
+  background: var(--y);
+  color: var(--k);
+}
+
+/* ---------- the plates' grammar ---------- */
+
+/* Chevron banding. --chev is the tooth colour; the element's own
+   background is the band behind the teeth, so a seam between two
+   bands is one chevron row: the upper band biting into the lower. */
+.chev {
+  height: 11px;
+  width: 100%;
+  background-image: conic-gradient(
+    from 135deg at 50% 0%,
+    var(--chev, var(--hair)) 0deg 90deg,
+    transparent 90deg 360deg
+  );
+  background-size: 22px 11px;
+  background-repeat: repeat-x;
+}
+
+.chevUp {
+  transform: rotate(180deg);
+}
+
+.dots {
+  height: 11px;
+  width: 100%;
+  background-image: radial-gradient(var(--dot) 32%, transparent 33%);
+  background-size: 11px 11px;
+}
+
+.dotField {
+  background-image: radial-gradient(var(--dot) 32%, transparent 33%);
+  background-size: 11px 11px;
+}
+
+/* Registration: the second plate out of register behind the first. */
+.reg {
+  box-shadow: 5px 5px 0 0 var(--reg);
+  transition:
+    transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.regWide {
+  box-shadow: 9px 9px 0 0 var(--reg);
+}
+
+/* The order and shop buttons: a painted lozenge. */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  border-radius: 9999px;
+  border: 3px solid var(--cta-line);
+  background: var(--cta-bg);
+  color: var(--cta-fg);
+  font-family: var(--font-banner);
+  text-transform: uppercase;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  box-shadow: 5px 5px 0 0 var(--cta-reg);
+  transition:
+    transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Option 2's price: a yellow sticker with black numerals, so the white
+   band never carries yellow lettering. */
+.sticker {
+  display: inline-block;
+  background: var(--y);
+  color: var(--k);
+  border: 3px solid var(--k);
+  padding: 0.3rem 0.55rem 0.25rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+/* A horizontal shelf that scrolls by hand, snapping plate to plate. */
+.rail {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 1rem;
+  padding: 0.25rem 1rem 1.75rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hair) transparent;
+}
+.rail > * {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+@media (min-width: 640px) {
+  .rail {
+    padding-left: max(1.75rem, calc((100% - 1400px) / 2 + 1.75rem));
+    padding-right: 1.75rem;
+    scroll-padding-left: max(1.75rem, calc((100% - 1400px) / 2 + 1.75rem));
+  }
+}
+
+/* ---------- the option switcher (app/options/layout.tsx) ----------
+   A fixed black bar, plainly not part of any option. .switchRoot pads
+   the page down by its height; the mocks' sticky headers sit under it
+   at top: var(--switch-h). */
+.switchRoot {
+  --switch-h: 52px;
+  padding-top: var(--switch-h);
+}
+@media (min-width: 768px) {
+  .switchRoot {
+    --switch-h: 60px;
+  }
+}
+
+.switcher {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: var(--switch-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0 0.5rem 0 0.75rem;
+  background: #000000;
+  color: #ffffff;
+  border-bottom: 2px solid #f8be14;
+  font-family: var(--font-block);
+}
+@media (min-width: 640px) {
+  .switcher {
+    padding: 0 1rem 0 1.25rem;
+  }
+}
+
+.switcherLabel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.switcherLabelSub {
+  font-size: 0.68rem;
+  font-weight: 600;
+  opacity: 0.75;
+}
+@media (min-width: 768px) {
+  .switcherLabel {
+    flex-direction: row;
+    gap: 0.4em;
+    font-size: 0.85rem;
+  }
+  .switcherLabelSub {
+    font-size: inherit;
+  }
+  .switcherLabelSub::before {
+    content: "· ";
+  }
+}
+.switcherLabel:hover,
+.switcherLabel:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.switcherNav {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.375rem;
+}
+@media (min-width: 640px) {
+  .switcherNav {
+    gap: 0.5rem;
+  }
+}
+
+.switcherBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 44px;
+  height: 42px;
+  padding: 0 0.6rem;
+  border: 2px solid #ffffff;
+  background: transparent;
+  color: #ffffff;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+@media (min-width: 640px) {
+  .switcherBtn {
+    padding: 0 0.85rem;
+    font-size: 0.78rem;
+  }
+}
+@media (min-width: 768px) {
+  .switcherBtn {
+    height: 48px;
+  }
+}
+.switcherBtn:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+.switcherBtn:focus-visible,
+.switcherLabel:focus-visible {
+  outline: 3px solid #f8be14;
+  outline-offset: 2px;
+}
+.switcherBtnOn,
+.switcherBtnOn:hover {
+  background: #f8be14;
+  border-color: #f8be14;
+  color: #000000;
+}
+
+/* The option's name under its number, where there is room. */
+.switcherBtnName {
+  display: none;
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1;
+  text-transform: none;
+  opacity: 0.85;
+}
+@media (min-width: 768px) {
+  .switcherBtnName {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reg:hover,
+  .cta:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 7px 7px 0 0 var(--reg);
+  }
+  .cta:hover {
+    box-shadow: 7px 7px 0 0 var(--cta-reg);
+  }
+  .reg:active,
+  .cta:active {
+    transform: translate(5px, 5px);
+    box-shadow: 0 0 0 0 transparent;
+  }
+
+  @keyframes crawl {
+    to {
+      background-position-x: -22px;
+    }
+  }
+  .chev {
+    animation: crawl 1s linear infinite reverse;
+  }
+}

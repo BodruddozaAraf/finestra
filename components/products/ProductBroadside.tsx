@@ -18,10 +18,8 @@ import { taka, type Product } from "@/lib/catalogue";
  * Nothing here takes an order. The column states what the product is and what it
  * costs, and hands the customer to the shop's inbox.
  *
- * Photos here are true colour — this is where a customer decides, so the
- * product is shown as it is, not screened toward the plates. The one movement
- * on load is the photo developing out of the print into colour, once the
- * photo itself has arrived.
+ * Photos here, as everywhere on the site, are the product's true colour:
+ * this is where a customer decides, so the product is shown as it is.
  */
 /** Two to five specs: category, collection, material, and up to two option groups. */
 const SPEC_COLUMNS: Record<number, string> = {
@@ -47,10 +45,13 @@ export function ProductBroadside({ product }: { product: Product }) {
 
   const shown = frames[frame];
 
-  // Which frame's photo has finished loading. The develop waits for it: a
-  // slow photo would otherwise spend the whole animation as an empty plate
-  // and arrive already in colour.
-  const [developed, setDeveloped] = useState<string | null>(null);
+  // The option whose photo is showing is the one the customer has picked, so
+  // the enquiry names it. Options without a photo are not choosable here.
+  const chosen = product.options.flatMap((g) =>
+    g.values
+      .filter((v) => v.image && frames.indexOf(v.image) === frame)
+      .map((v) => v.label),
+  );
 
   const specs = [
     { label: "Category", value: product.categoryLabel },
@@ -73,32 +74,15 @@ export function ProductBroadside({ product }: { product: Product }) {
           <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,0.82fr)]">
             {/* The frames. */}
             <div className="border-b-[3px] border-[var(--hair)] lg:border-b-0 lg:border-r-[3px]">
-              <div
-                data-developed={developed === shown.src || undefined}
-                className="develops relative aspect-4/5 overflow-hidden bg-[var(--color-ink)] sm:aspect-square lg:aspect-6/5 lg:max-h-[75vh] lg:w-full"
-              >
+              <div className="relative aspect-4/5 overflow-hidden bg-[var(--color-ink)] sm:aspect-square lg:aspect-6/5 lg:max-h-[75vh] lg:w-full">
                 <Image
-                  key={shown.src}
-                  // One frame after load, so the printed state is painted
-                  // before the transition starts — a cached photo can load
-                  // before it ever is.
-                  onLoad={() =>
-                    requestAnimationFrame(() => setDeveloped(shown.src))
-                  }
                   src={shown.src}
                   alt={shown.alt}
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 55vw"
-                  className="develop-photo object-cover"
+                  className="object-cover"
                   style={{ objectPosition: shown.position }}
-                />
-                {/* Keyed with the photo, so a new frame starts printed rather
-                    than fading back from the last one's colour. */}
-                <div
-                  key={`tint-${shown.src}`}
-                  aria-hidden
-                  className="photo-tint develop-tint"
                 />
 
                 {/* Sold out is a painted band struck across the plate, not a
@@ -196,9 +180,11 @@ export function ProductBroadside({ product }: { product: Product }) {
                   <ContactPlate
                     action="Ask about this piece on"
                     note="This one is not on the shelf at the moment. Message the shop to be told when it is back."
+                    productName={product.name}
+                    options={chosen}
                   />
                 ) : (
-                  <ContactPlate />
+                  <ContactPlate productName={product.name} options={chosen} />
                 )}
               </div>
             </div>

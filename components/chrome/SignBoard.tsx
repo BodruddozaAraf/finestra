@@ -2,42 +2,16 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { SunHorizon, MoonStars } from "@phosphor-icons/react";
 import { Chevron } from "@/components/ui/Plate";
 
 const ROUTES = [
   { href: "/", label: "Home" },
   { href: "/products", label: "Shop" },
+  { href: "/about", label: "About" },
 ];
 
 export function SignBoard() {
   const pathname = usePathname();
-  const [plate, setPlate] = useState<"day" | "night" | null>(null);
-
-  useEffect(() => {
-    const stored = document.documentElement.getAttribute("data-theme");
-    if (stored === "day" || stored === "night") {
-      setPlate(stored);
-      return;
-    }
-    setPlate(
-      window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "night"
-        : "day",
-    );
-  }, []);
-
-  function flip() {
-    const next = plate === "night" ? "day" : "night";
-    setPlate(next);
-    document.documentElement.setAttribute("data-theme", next);
-    try {
-      localStorage.setItem("finestra-plate", next);
-    } catch {
-      /* storage blocked; the flip still holds for this visit */
-    }
-  }
 
   return (
     <header className="sticky top-0 z-40 field-plate">
@@ -58,7 +32,9 @@ export function SignBoard() {
                 href={r.href}
                 aria-current={here ? "page" : undefined}
                 className={[
-                  "banner px-3 py-2 text-[0.7rem] uppercase leading-none text-[var(--color-ink)] sm:px-4 sm:text-[0.78rem]",
+                  // Tighter on phones: three words and the wordmark have to
+                  // share a 375px sign.
+                  "banner px-2 py-2 text-[0.7rem] uppercase leading-none text-[var(--color-ink)] sm:px-4 sm:text-[0.78rem]",
                   // Current route is marked, not coloured: an ink underscore,
                   // painted under the word.
                   here
@@ -70,23 +46,6 @@ export function SignBoard() {
               </Link>
             );
           })}
-
-          <button
-            type="button"
-            onClick={flip}
-            aria-label={
-              plate === "night"
-                ? "Switch to the day plate"
-                : "Switch to the night plate"
-            }
-            className="ml-1 flex h-9 w-9 items-center justify-center border-[3px] border-[var(--color-ink)] text-[var(--color-ink)] sm:h-10 sm:w-10"
-          >
-            {plate === "night" ? (
-              <SunHorizon size={19} weight="bold" />
-            ) : (
-              <MoonStars size={19} weight="bold" />
-            )}
-          </button>
         </nav>
       </div>
       <Chevron />

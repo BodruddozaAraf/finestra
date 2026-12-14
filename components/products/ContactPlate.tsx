@@ -1,5 +1,16 @@
+"use client";
+
 import { LozengeLink } from "@/components/ui/Lozenge";
-import { CHANNEL_MARKS, OUTBOUND, PRIMARY, SECONDARY } from "@/lib/contact";
+import { copyWithToast } from "@/components/ui/Toast";
+import {
+  CHANNEL_MARKS,
+  INSTAGRAM_DM,
+  OUTBOUND,
+  PRIMARY,
+  SECONDARY,
+  productEnquiry,
+  whatsappHref,
+} from "@/lib/contact";
 
 /**
  * The handoff, defined once.
@@ -11,18 +22,53 @@ import { CHANNEL_MARKS, OUTBOUND, PRIMARY, SECONDARY } from "@/lib/contact";
  *
  * The copy claims nothing the brand has not supplied: no reply time, no
  * delivery time, no delivery charge, no payment method.
+ *
+ * Given a product, the plate starts the conversation for the customer:
+ * WhatsApp opens with the shop's enquiry already typed, and Instagram, which
+ * takes no typed text in a link, gets the same enquiry copied to the
+ * clipboard on the way out, with a slip saying so. Without one, both are the
+ * plain links the footer uses.
  */
 export function ContactPlate({
   action = "Order on",
   note = "Send the shop the name of the piece and the options you want.",
+  productName,
+  options = [],
   className = "",
 }: {
   action?: string;
   note?: string;
+  /** The piece being asked about, for the pre-written enquiry. */
+  productName?: string;
+  /** Option labels the customer has chosen, e.g. ["Black"], named in the enquiry. */
+  options?: string[];
   className?: string;
 }) {
+  const enquiry = productName
+    ? productEnquiry(
+        options.length ? `${productName.trim()} (${options.join(", ")})` : productName,
+      )
+    : undefined;
+
+  const hrefFor = (id: (typeof PRIMARY)[number]["id"], href: string) => {
+    if (!enquiry) return href;
+    if (id === "whatsapp") return whatsappHref(enquiry);
+    if (id === "instagram") return INSTAGRAM_DM;
+    return href;
+  };
+
+  // The copy runs synchronously in the click and the link's own default
+  // (a new tab, or the Instagram app) carries on afterwards, so no popup
+  // blocker is involved and the clipboard write starts while the page still
+  // has focus.
+  const onInstagram = enquiry
+    ? () => copyWithToast(enquiry, "Product name copied — paste it in the DM")
+    : undefined;
+
   return (
-    <div className={className}>
+    // data-spin-clear: the Spin & Win badge steps aside while this is at the
+    // foot of the screen, so it never sits on an order button.
+    <div className={className} data-spin-clear>
       <p className="banner mb-3 text-[0.76rem] uppercase leading-none">
         {action}
       </p>
@@ -30,17 +76,24 @@ export function ContactPlate({
       <div className="grid grid-cols-2 gap-3">
         {PRIMARY.map((c) => {
           const Mark = CHANNEL_MARKS[c.id];
+          // display: contents, so the wrapper is invisible to the grid and
+          // only listens for the click bubbling up from the link.
           return (
-            <LozengeLink
+            <div
               key={c.id}
-              href={c.href}
-              tone="field"
-              className="gap-1.5 px-2 py-4 text-[0.76rem] sm:gap-2 sm:text-[0.82rem]"
-              {...OUTBOUND}
+              className="contents"
+              onClick={c.id === "instagram" ? onInstagram : undefined}
             >
-              <Mark size={18} weight="fill" className="shrink-0" />
-              {c.name}
-            </LozengeLink>
+              <LozengeLink
+                href={hrefFor(c.id, c.href)}
+                tone="field"
+                className="gap-1.5 px-2 py-4 text-[0.76rem] sm:gap-2 sm:text-[0.82rem]"
+                {...OUTBOUND}
+              >
+                <Mark size={18} weight="fill" className="shrink-0" />
+                {c.name}
+              </LozengeLink>
+            </div>
           );
         })}
       </div>

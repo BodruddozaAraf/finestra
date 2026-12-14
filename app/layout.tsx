@@ -3,6 +3,8 @@ import { Bungee, Yellowtail, Bricolage_Grotesque } from "next/font/google";
 import localFont from "next/font/local";
 import { SignBoard } from "@/components/chrome/SignBoard";
 import { FooterPlate } from "@/components/chrome/FooterPlate";
+import { SpinTrigger } from "@/components/promo/SpinTrigger";
+import { Toaster } from "@/components/ui/Toast";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -41,7 +43,11 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const viewport: Viewport = {
+  // The browser bar matches the yellow sign at the top of every page.
   themeColor: "#f8be14",
+  // The site is a black board throughout, so form controls, scrollbars and
+  // the overscroll ground are drawn dark from the first paint.
+  colorScheme: "dark",
 };
 
 export const metadata: Metadata = {
@@ -73,9 +79,6 @@ export const metadata: Metadata = {
   },
 };
 
-/** Sets the painted plate before first paint so the sign never flashes. */
-const themeBoot = `(function(){try{var t=localStorage.getItem("finestra-plate");if(t==="day"||t==="night"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}})();`;
-
 export default function RootLayout({
   children,
 }: {
@@ -85,13 +88,15 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${bungee.variable} ${yellowtail.variable} ${bricolage.variable} ${gellatio.variable}`}
-      suppressHydrationWarning
     >
       <body className="min-h-dvh">
-        <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
         <SignBoard />
         {children}
         <FooterPlate />
+        {/* Site-wide, client-only overlays: the Spin & Win badge (its dialog
+            loads on demand) and the one toast slot everything shares. */}
+        <SpinTrigger />
+        <Toaster />
       </body>
     </html>
   );
