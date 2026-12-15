@@ -1,176 +1,189 @@
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
-import { Check } from "@phosphor-icons/react";
+import { useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { CaretDown } from "@phosphor-icons/react";
 import { ProductPlate } from "./ProductPlate";
-import type {
-  Category,
-  CategoryInfo,
-  Collection,
-  CollectionInfo,
-  Product,
-} from "@/lib/catalogue";
+import type { CategoryInfo, CollectionInfo, Product } from "@/lib/catalogue";
 
 /**
  * One filter at a time: the whole shelf, one category (what the piece is), or
- * one collection (the line it belongs to, across categories).
+ * one collection (the line it belongs to, across categories). It lives in the
+ * address, so a filtered shelf can be sent to a friend and the back button
+ * steps through the filters.
  */
-export type Filter =
-  | { kind: "all" }
-  | { kind: "category"; id: Category }
-  | { kind: "collection"; id: Collection };
+type Filter = {
+  kind: "all" | "category" | "collection";
+  id: string;
+  label: string;
+  title: string;
+  count: number;
+};
 
-type FilterRow = { filter: Filter; label: string; note: string };
-
-const same = (a: Filter, b: Filter) =>
-  a.kind === b.kind && (a.kind === "all" || a.id === (b as typeof a).id);
+const SORTS = {
+  shelf: "Newest first",
+  low: "Price, low to high",
+  high: "Price, high to low",
+};
+type Sort = keyof typeof SORTS;
 
 export function Catalogue({
   products,
   categories,
   collections,
-  initialFilter,
 }: {
   products: Product[];
   categories: CategoryInfo[];
   collections: CollectionInfo[];
-  initialFilter: Filter;
 }) {
-  const [filter, setFilter] = useState<Filter>(initialFilter);
-  const [pending, startTransition] = useTransition();
+  const params = useSearchParams();
+  const [sort, setSort] = useState<Sort>("shelf");
+  const barRef = useRef<HTMLDivElement>(null);
 
-  const shown = useMemo(
-    () =>
-      filter.kind === "all"
-        ? products
-        : products.filter((p) => p[filter.kind] === filter.id),
-    [filter, products],
-  );
-
-  const groups: { title: string; rows: FilterRow[] }[] = [
+  const filters: Filter[] = [
     {
-      title: "Categories",
-      rows: [
-        {
-          filter: { kind: "all" as const },
-          label: "Everything",
-          note: products.length + " pieces",
-        },
-        ...categories.map((c) => ({
-          filter: { kind: "category" as const, id: c.id },
-          label: c.label,
-          note: c.note,
-        })),
-      ],
+      kind: "all",
+      id: "",
+      label: "Everything",
+      title: "The whole shelf",
+      count: products.length,
     },
-    {
-      title: "Collections",
-      rows: collections.map((c) => ({
-        filter: { kind: "collection" as const, id: c.id },
+    ...(
+      [
+        ["category", categories],
+        ["collection", collections],
+      ] as const
+    ).flatMap(([kind, infos]) =>
+      infos.map((c) => ({
+        kind,
+        id: c.id,
         label: c.label,
-        note: c.note,
+        title: c.label,
+        count: products.filter((p) => p[kind] === c.id).length,
       })),
-    },
-  ].filter((g) => g.rows.length > 0);
+    ),
+  ];
 
-  function choose(next: Filter) {
-    startTransition(() => setFilter(next));
+  // An unknown slug, from an old link or a typo, opens the whole shelf.
+  const current =
+    filters.find((f) => f.kind !== "all" && params.get(f.kind) === f.id) ??
+    filters[0];
+
+  const { kind, id } = current;
+  const shown =
+    kind === "all" ? [...products] : products.filter((p) => p[kind] === id);
+  if (sort !== "shelf") {
+    shown.sort((a, b) =>
+      sort === "low" ? a.price - b.price : b.price - a.price,
+    );
+  }
+
+  function choose(f: Filter) {
+    window.history.pushState(
+      null,
+      "",
+      f.kind === "all" ? "/products" : `/products?${f.kind}=${f.id}`,
+    );
+    // From deep in the shelf, a new filter starts at its first piece.
+    const bar = barRef.current;
+    if (!bar) return;
+    const stuckAt = parseFloat(getComputedStyle(bar).top);
+    if (bar.getBoundingClientRect().top <= stuckAt + 1) {
+      const start = bar.previousElementSibling!.getBoundingClientRect().bottom;
+      window.scrollTo({ top: window.scrollY + start - stuckAt });
+    }
   }
 
   return (
-    <div className="mx-auto max-w-[1400px] px-4 sm:px-7">
-      <div className="grid gap-8 lg:grid-cols-[220px_1fr] lg:gap-10">
-        {/* Filter rail. Selection is drawn with a mark, never with colour. */}
-        <aside className="min-w-0 space-y-6 lg:sticky lg:top-[92px] lg:self-start lg:space-y-8">
-          {groups.map((group) => (
-            <div key={group.title}>
-              <h2 className="banner text-[0.92rem] uppercase">
-                {group.title}
-              </h2>
-              <ul className="mt-4 flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:gap-0 lg:overflow-visible lg:pb-0">
-                {group.rows.map((row) => {
-                  const on = same(filter, row.filter);
-                  return (
-                    <li key={row.label} className="shrink-0 lg:w-full">
-                      <button
-                        type="button"
-                        onClick={() => choose(row.filter)}
-                        aria-pressed={on}
-                        className={[
-                          "flex w-full items-center gap-2 whitespace-nowrap border-[3px] px-3 py-2 text-left lg:whitespace-normal lg:border-0 lg:border-b-[3px] lg:px-0 lg:py-3",
-                          on
-                            ? "border-[var(--hair)] lg:border-[var(--hair)]"
-                            : "border-transparent lg:border-[var(--hair)] lg:opacity-70",
-                        ].join(" ")}
-                      >
-                        <span
-                          aria-hidden
-                          className={[
-                            "flex h-[18px] w-[18px] shrink-0 items-center justify-center border-[3px] border-[var(--hair)]",
-                            on ? "bg-[var(--ink)] text-[var(--ground)]" : "",
-                          ].join(" ")}
-                        >
-                          {on ? <Check size={9} weight="bold" /> : null}
-                        </span>
-                        <span>
-                          <span className="block banner text-[0.82rem] leading-tight">
-                            {row.label}
-                          </span>
-                          <span className="hidden text-[0.78rem] leading-tight opacity-70 lg:block">
-                            {row.note}
-                          </span>
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
-        </aside>
-
-        <div className="min-w-0">
-          {pending ? (
-            // Skeleton matches the plate it replaces, so nothing shifts.
-            <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-              {Array.from({ length: 6 }).map((_, i) => (
-                <li key={i} className="border-[3px] border-[var(--hair)] opacity-45">
-                  <div className="screen-dots-coarse aspect-4/5 border-b-[3px] border-[var(--hair)]" />
-                  <div className="space-y-2 px-4 py-4">
-                    <div className="h-4 w-2/3 bg-[var(--hair)] opacity-30" />
-                    <div className="h-3 w-1/3 bg-[var(--hair)] opacity-20" />
-                  </div>
-                </li>
-              ))}
-            </ul>
-          ) : shown.length === 0 ? (
-            <div className="border-[3px] border-[var(--hair)] px-6 py-16 text-center">
-              <p className="banner text-[1.3rem]">
-                Nothing on this shelf yet
-              </p>
-              <p className="mx-auto mt-3 max-w-[40ch] text-[0.97rem] leading-relaxed">
-                This part of the shelf is still being photographed. Try another one, or message
-                the shop and ask what is coming.
-              </p>
-              <button
-                type="button"
-                onClick={() => choose({ kind: "all" })}
-                className="mt-6 banner text-[0.84rem] uppercase underline decoration-[3px] underline-offset-[6px]"
-              >
-                Show everything
-              </button>
-            </div>
-          ) : (
-            <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-              {shown.map((p) => (
-                <li key={p.id}>
-                  <ProductPlate product={p} />
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
+    <>
+      <div className="px-4 pt-11 pb-6 sm:px-7 sm:pt-16 sm:pb-8">
+        <h1 className="banner text-[2.1rem] leading-[0.95] tracking-[-0.025em] sm:text-[3.3rem] lg:text-[4.35rem]">
+          {current.title}
+        </h1>
       </div>
-    </div>
+
+      {/* The filters stay under the sign while the shelf scrolls. */}
+      <div
+        ref={barRef}
+        className="sticky top-[58px] z-30 border-y-[3px] border-[var(--hair)] bg-[var(--ground)] sm:top-[68px]"
+      >
+        <ul
+          aria-label="Filter the shelf"
+          className="flex gap-2.5 overflow-x-auto px-4 pt-5 pb-3.5 [scrollbar-width:none] sm:px-7"
+        >
+          {filters.map((f) => {
+            const on = f === current;
+            return (
+              <li key={`${f.kind}-${f.id}`} className="shrink-0">
+                <button
+                  type="button"
+                  onClick={() => choose(f)}
+                  aria-pressed={on}
+                  className={`banner flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full border-[3px] border-[var(--hair)] px-4 text-[0.78rem] uppercase leading-none ${on ? "bg-[var(--color-plate)]" : "hover:bg-[var(--ink)] hover:text-[var(--ground)]"}`}
+                >
+                  {f.label}
+                  <span className="font-[family-name:var(--font-block)] font-bold tabular-nums">
+                    {f.count}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <div className="px-4 pt-5 pb-24 sm:px-7 sm:pt-7 sm:pb-28">
+        <div className="flex items-center justify-between gap-4">
+          <p role="status" className="font-semibold">
+            {shown.length} {shown.length === 1 ? "piece" : "pieces"}
+          </p>
+          <label className="relative flex items-center">
+            <span className="sr-only">Sort by</span>
+            <select
+              value={sort}
+              onChange={(e) => setSort(e.target.value as Sort)}
+              className="min-h-[44px] appearance-none border-[3px] border-[var(--hair)] bg-[var(--ground)] py-2 pl-3 pr-10 font-semibold"
+            >
+              {Object.entries(SORTS).map(([key, label]) => (
+                <option key={key} value={key}>
+                  {label}
+                </option>
+              ))}
+            </select>
+            <CaretDown
+              size={16}
+              weight="bold"
+              aria-hidden
+              className="pointer-events-none absolute right-3"
+            />
+          </label>
+        </div>
+
+        {shown.length === 0 ? (
+          <div className="mt-5 border-[3px] border-[var(--hair)] px-6 py-16 text-center">
+            <p className="banner text-[1.3rem]">Nothing on this shelf yet</p>
+            <p className="mx-auto mt-3 max-w-[40ch] leading-relaxed">
+              Try another part of the shelf, or message the shop and ask what is
+              coming.
+            </p>
+            <button
+              type="button"
+              onClick={() => choose(filters[0])}
+              className="banner mt-6 text-[0.84rem] uppercase underline decoration-[3px] underline-offset-[6px]"
+            >
+              Show everything
+            </button>
+          </div>
+        ) : (
+          <ul className="mt-5 grid grid-cols-2 gap-x-3.5 gap-y-5 sm:gap-x-5 sm:gap-y-7 md:grid-cols-3 xl:grid-cols-4">
+            {shown.map((p, i) => (
+              <li key={p.id}>
+                <ProductPlate product={p} eager={i < 4} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </>
   );
 }

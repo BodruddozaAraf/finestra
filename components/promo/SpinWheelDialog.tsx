@@ -40,11 +40,8 @@ const restingOn = (index: number) => -(index + 0.5) * (360 / COUNT);
 
 export default function SpinWheelDialog({
   onClose,
-  onSpun,
 }: {
   onClose: () => void;
-  /** Told when a spin is recorded, so the trigger can change its label. */
-  onSpun: (rec: SpinRecord) => void;
 }) {
   const titleId = useId();
   const panel = useRef<HTMLDivElement>(null);
@@ -121,7 +118,6 @@ export default function SpinWheelDialog({
       () => {
         setSpinning(false);
         setRecord(rec);
-        onSpun(rec);
       },
       reduced ? 250 : SPIN_MS + 150,
     );
@@ -205,7 +201,7 @@ export default function SpinWheelDialog({
               >
                 {spinning ? "Spinning…" : "Spin"}
               </Lozenge>
-              <p className="text-[0.88rem] opacity-80">One spin. Good luck.</p>
+              <p className="text-[0.88rem]">One spin. Good luck.</p>
             </div>
           )}
 
@@ -242,7 +238,7 @@ export default function SpinWheelDialog({
                   {copied ? "Copied" : "Copy code"}
                 </Lozenge>
               </div>
-              <p className="mt-3 text-[0.82rem] opacity-80">
+              <p className="mt-3 text-[0.82rem]">
                 Send the code with your order. The shop applies it when it
                 confirms.
               </p>
@@ -266,7 +262,7 @@ export default function SpinWheelDialog({
           )}
         </div>
 
-        <p className="mt-5 border-t-[3px] border-[var(--color-ink)] pt-3 text-[0.78rem] leading-snug opacity-80">
+        <p className="mt-5 border-t-[3px] border-[var(--color-ink)] pt-3 text-[0.78rem] leading-snug">
           {SPIN_TERMS}
           <br />
           {oddsLine()}

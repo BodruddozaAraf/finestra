@@ -3,8 +3,7 @@ import type { Milestone } from "@/lib/journey";
 
 /**
  * The route, stop by stop: the route board above it run vertically and in
- * full. A white thread (running-text tone, so the yellow stops sit on it as
- * the marks rather than being lost in it) carries painted yellow stops; the year is the marker,
+ * full. An ink thread carries painted yellow stops; the year is the marker,
  * lettered large. On phones the year sits over its stop; from md it moves
  * into a column of its own on the left, the way a banner painter sets a date
  * against a panel.
@@ -47,7 +46,7 @@ export function Timeline({ stops }: { stops: Milestone[] }) {
             <div
               className={[
                 "col-start-2 row-start-2 mt-3 mb-12 self-start md:col-start-3 md:row-start-1 md:mt-0 md:mb-16",
-                stop.current ? "shadow-[5px_5px_0_0_var(--reg)]" : "",
+                stop.current ? "shadow-[5px_5px_0_0_var(--color-ink)]" : "",
               ].join(" ")}
             >
               <div

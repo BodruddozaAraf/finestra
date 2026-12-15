@@ -1,11 +1,10 @@
 @import "tailwindcss";
 
 /* ============================================================
-   Finestra: a painted hoarding, in two-plate screenprint.
-   Three tones, all from the guideline, and no fourth, run as
-   full-width bands joined at chevron seams. White carries the
-   products and the customers, yellow carries the brand and the
-   buttons, black carries the mood.
+   Finestra: a painted sign, in three tones from the guideline and no
+   fourth, and no tints of them. White is the ground every page sits on,
+   yellow is the sign, the buttons and the prices, black is the
+   lettering, the keylines and the footer.
    ============================================================ */
 
 @theme {
@@ -22,22 +21,10 @@
 }
 
 /* ------------------------------------------------------------
-   Three bands, one hoarding.
-
-   A black band is the page's own ground: ink, yellow display
-   lettering and keylines, and white running text, because a painter
-   letters the small copy on a black board in white, not in the
-   headline colour.
-
-   The other surfaces carry their own tokens:
-   - the yellow field (.field-plate), a yellow band or panel with
-     ink lettering;
-   - the white band (.tin-band), a full-width section that products
-     and customers' messages sit in;
-   - the tin plate (.tin-plate), the white mount one product or
-     message sits on.
-   Anything on either surface gets its own local tokens from that
-   surface rather than inheriting the page's.
+   The page is white with ink lettering. Two surfaces carry their own
+   tokens, so anything on them letters itself correctly:
+   - the yellow field (.field-plate), ink on yellow;
+   - the tin plate (.tin-plate), a white mount that can sit on either.
 
    The tokens every component reads:
    --ground  the surface under the element
@@ -46,25 +33,23 @@
    --hair    keylines and rules
    --reg     the misregistered plate behind a mount or frame
    --btn-reg the same, behind a lozenge button
-   --rim     the page's own contrasting mark, carried into a tin
-             plate for its registration offset and focus ring,
-             which are drawn on the page ground, not on the tin
+   --rim     the mark a plate's offset and focus ring take from outside
    ------------------------------------------------------------ */
 
 :root {
-  --ground: var(--color-ink);
-  --ink: var(--color-plate);
-  --text: var(--color-tin);
-  --hair: var(--color-plate);
-  --reg: var(--color-tin);         /* the plate offset behind an element */
-  --btn-reg: var(--color-tin);
+  --ground: var(--color-tin);
+  --ink: var(--color-ink);
+  --text: var(--color-ink);
+  --hair: var(--color-ink);
+  --reg: var(--color-plate);       /* the plate offset behind an element */
+  --btn-reg: var(--color-ink);
   --rim: var(--color-plate);
-  --screen-dot: rgb(248 190 20 / 0.26);
-  color-scheme: dark;
+  --screen-dot: rgb(0 0 0 / 0.2);
+  color-scheme: light;
 }
 
 /* The yellow field. It re-declares the local tokens its children read
-   instead of inheriting the board's. */
+   instead of inheriting the page's. */
 .field-plate {
   background: var(--color-plate);
   --ground: var(--color-plate);
@@ -78,26 +63,8 @@
   color: var(--color-ink);
 }
 
-/* The white band: a full-width section in ink on white. Yellow is only ever
-   a plate behind something here, or a fill under ink; it never letters it. */
-.tin-band {
-  background: var(--color-tin);
-  --ground: var(--color-tin);
-  --ink: var(--color-ink);
-  --text: var(--color-ink);
-  --hair: var(--color-ink);
-  --reg: var(--color-plate);
-  --btn-reg: var(--color-ink);
-  --rim: var(--color-plate);
-  --screen-dot: rgb(0 0 0 / 0.2);
-  color: var(--color-ink);
-  scrollbar-color: var(--color-ink) transparent;
-}
-
-/* The tin plate: a white mount with ink lettering and an ink keyline,
-   the white panel a product photo sits on. Its registration offset is the
-   band's rim, so the second plate behind it is yellow on a black or white
-   band: all three tones in one mount. Yellow never letters it. */
+/* The tin plate: a white mount with ink lettering and an ink keyline. Its
+   offset is the rim of whatever it sits on. Yellow never letters it. */
 .tin-plate {
   background: var(--color-tin);
   --ground: var(--color-tin);
@@ -110,12 +77,8 @@
   color: var(--color-ink);
 }
 
-/* Headings are display lettering: they take --ink (yellow on the board)
-   while running text takes --text (white on the board). In the base layer,
-   so any colour utility on the heading itself still wins. A heading
-   inside a container that sets its own text colour with a utility
-   should sit in a .field-plate or .tin-plate instead, so the tokens
-   resolve for it. */
+/* Headings are display lettering: they take --ink from the surface they sit
+   on. In the base layer, so a colour utility on the heading still wins. */
 @layer base {
   :where(h1, h2, h3, h4, h5, h6) {
     color: var(--ink);
@@ -165,16 +128,6 @@ body {
   outline: 3px solid var(--hair);
   outline-offset: 3px;
 }
-/* A tin plate's ring is drawn outside it, on the band, so it takes the
-   band's mark rather than the plate's own ink. On a white band that mark is
-   ink: a yellow ring on white would not be seen. */
-.tin-plate:focus-visible {
-  outline-color: var(--rim);
-}
-.tin-band .tin-plate:focus-visible {
-  outline-color: var(--color-ink);
-}
-
 /* ---------- the two plates ---------- */
 
 /* Halftone screen. The subject's own texture: a printed dot screen, not
@@ -186,7 +139,7 @@ body {
 
 /* Chevron banding, the rickshaw panel's edge. Drawn with a conic gradient so
    it scales to any width without an image. --chev is the tooth colour when the
-   band is a seam between two bands (components/ui/Plate.tsx, Seam). */
+   band it grows out of is not the hairline's. */
 @utility chevron-band {
   background-image: conic-gradient(
     from 135deg at 50% 0%,
@@ -197,16 +150,7 @@ body {
   background-repeat: repeat-x;
 }
 
-/* The footer is shared by every page, so its seam reads the band it follows:
-   white teeth after a white band, ink teeth after anything else. */
-.footer-seam {
-  --chev: var(--color-ink);
-}
-main:has(> .tin-band:last-child) ~ footer .footer-seam {
-  --chev: var(--color-tin);
-}
-
-/* A price: a yellow sticker with ink numerals, so a white band never has to
+/* A price: a yellow sticker with ink numerals, so white never has to
    carry yellow lettering. */
 @utility price-sticker {
   display: inline-block;
@@ -287,8 +231,8 @@ main:has(> .tin-band:last-child) ~ footer .footer-seam {
 @media (prefers-reduced-motion: reduce) {
   .marquee-viewport {
     overflow-x: auto;
-    padding-left: max(1rem, calc((100% - 1400px) / 2 + 1.75rem));
-    scroll-padding-left: max(1rem, calc((100% - 1400px) / 2 + 1.75rem));
+    padding-left: 1rem;
+    scroll-padding-left: 1rem;
     scroll-snap-type: x proximity;
   }
   .marquee-viewport li {

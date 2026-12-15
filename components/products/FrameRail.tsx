@@ -11,12 +11,12 @@ const DRAG_THRESHOLD = 6;
 
 /**
  * The frame rail under the product photo. The chosen frame is marked with an
- * ink underscore, the same mark the nav uses for the current route.
+ * yellow plate inside an ink keyline.
  *
  * When the frames run past the column it scrolls three ways: a finger swipes
  * it natively, a mouse can hold and drag it, and the arrow buttons at either
  * end step it along by most of a view. The arrows only appear when there is
- * something to scroll to, and each greys out at its end.
+ * something to scroll to, and each goes at its end.
  */
 export function FrameRail({
   frames,
@@ -119,7 +119,7 @@ export function FrameRail({
   }
 
   const arrow =
-    "grid size-10 shrink-0 place-items-center border-[3px] border-[var(--hair)] disabled:opacity-30";
+    "grid size-10 shrink-0 place-items-center border-[3px] border-[var(--hair)] disabled:hidden";
 
   return (
     <div className="flex items-center gap-2 border-t-[3px] border-[var(--hair)] px-3 py-4 sm:gap-3 sm:px-4">
@@ -137,7 +137,7 @@ export function FrameRail({
 
       <div
         ref={railRef}
-        className={`flex min-w-0 flex-1 gap-3 overflow-x-auto select-none [scrollbar-width:none] ${overflows ? "cursor-grab active:cursor-grabbing" : ""}`}
+        className={`flex min-w-0 flex-1 gap-4 overflow-x-auto p-[7px] select-none [scrollbar-width:none] ${overflows ? "cursor-grab active:cursor-grabbing" : ""}`}
       >
         {frames.map((f, i) => {
           const on = i === frame;
@@ -150,21 +150,19 @@ export function FrameRail({
               aria-label={`Frame ${i + 1} of ${frames.length}: ${f.alt}`}
               className="block w-[76px] shrink-0 sm:w-[92px]"
             >
-              <span className="relative block aspect-square overflow-hidden border-[3px] border-[var(--hair)] bg-[var(--color-tin)]">
+              <span
+                className={`relative block aspect-square overflow-hidden border-[3px] border-[var(--hair)] ${on ? "shadow-[0_0_0_4px_var(--color-plate),0_0_0_7px_var(--color-ink)]" : ""}`}
+              >
                 <Image
                   src={f.src}
                   alt=""
                   fill
                   draggable={false}
                   sizes="92px"
-                  className={`object-cover ${on ? "" : "opacity-55"}`}
+                  className="object-cover"
                   style={{ objectPosition: f.position }}
                 />
               </span>
-              <span
-                aria-hidden
-                className={`mt-[6px] block h-[5px] ${on ? "bg-[var(--ink)]" : "bg-transparent"}`}
-              />
             </button>
           );
         })}

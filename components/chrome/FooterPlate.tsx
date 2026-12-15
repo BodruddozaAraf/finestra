@@ -2,19 +2,19 @@ import Link from "next/link";
 import { Chevron } from "@/components/ui/Plate";
 import { SpinLink } from "@/components/promo/SpinLink";
 import { CHANNEL_MARKS, CHANNELS, OUTBOUND } from "@/lib/contact";
+import s from "./chrome.module.css";
 
 export function FooterPlate() {
   return (
-    // data-spin-clear: the Spin & Win badge steps aside over the footer,
-    // which carries its own way in.
-    <footer className="field-plate" data-spin-clear>
-      {/* Teeth in the colour of whichever band the page ended on; see
-          .footer-seam in globals.css. */}
-      <Chevron flip className="footer-seam" />
+    <footer className={s.footer}>
+      {/* Teeth in the footer's own black, rising into the section above. */}
+      <Chevron className={s.footTeeth} />
 
-      <div className="mx-auto grid max-w-[1400px] gap-10 px-4 py-14 sm:px-7 md:grid-cols-[1.4fr_1fr_1fr] md:gap-8">
+      <div className="grid gap-8 px-4 pt-14 pb-10 sm:px-7 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <p className="hand text-[3.1rem] leading-[0.9]">Finestra</p>
+          <p className="logo text-[2.8rem] leading-none text-[var(--color-plate)]">
+            Finestra
+          </p>
           <p className="mt-3 max-w-[38ch] text-[0.95rem] leading-relaxed">
             Men&apos;s accessories out of Bangladesh since 2018. Rings,
             bracelets, pendants, and pieces for the characters you already
@@ -22,27 +22,17 @@ export function FooterPlate() {
           </p>
         </div>
 
-        <nav className="flex flex-col items-start gap-3">
-          <Link
-            href="/products"
-            className="banner text-[0.85rem] uppercase underline decoration-[3px] underline-offset-[6px]"
-          >
+        <nav aria-label="Footer" className="flex flex-col items-start gap-4">
+          <Link href="/products" className={s.footLink}>
             Shop the shelf
           </Link>
-          <Link
-            href="/products?collection=anime"
-            className="banner text-[0.85rem] uppercase underline decoration-[3px] underline-offset-[6px]"
-          >
+          <Link href="/products?collection=anime" className={s.footLink}>
             Anime pieces
           </Link>
-          <Link
-            href="/about"
-            className="banner text-[0.85rem] uppercase underline decoration-[3px] underline-offset-[6px]"
-          >
-            About Finestra
+          <Link href="/about" className={s.footLink}>
+            The route so far
           </Link>
-          {/* Still findable after the badge has been put away. */}
-          <SpinLink className="banner text-[0.85rem] uppercase underline decoration-[3px] underline-offset-[6px]" />
+          <SpinLink className={s.footLink} />
         </nav>
 
         {/* The only way out of the site, so it reads lib/contact.ts rather
@@ -51,13 +41,8 @@ export function FooterPlate() {
           {CHANNELS.map((c) => {
             const Mark = CHANNEL_MARKS[c.id];
             return (
-              <a
-                key={c.id}
-                href={c.href}
-                {...OUTBOUND}
-                className="flex items-center gap-2 text-[0.95rem]"
-              >
-                <Mark size={22} weight="fill" />
+              <a key={c.id} href={c.href} {...OUTBOUND} className={s.channel}>
+                <Mark size={20} weight="fill" aria-hidden />
                 {c.handle || c.name}
               </a>
             );
@@ -65,11 +50,11 @@ export function FooterPlate() {
         </div>
       </div>
 
-      <div className="flex flex-wrap justify-between gap-x-6 gap-y-1 border-t-[3px] border-[var(--color-ink)] px-4 py-4 text-[0.78rem] sm:px-7">
+      <div className="flex flex-wrap justify-between gap-x-6 gap-y-1 px-4 pb-6 text-[0.8rem] sm:px-7">
         <p>© {new Date().getFullYear()} Finestra Bangladesh</p>
         {/* A plain followed link: no nofollow, and no noreferrer, so the
             visit arrives as a referral. Not OUTBOUND for that reason. */}
-        <p className="opacity-70">
+        <p>
           Website by{" "}
           <a
             href="https://www.bodruddozaaraf.me/work/finestra"

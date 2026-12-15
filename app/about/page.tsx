@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Seam } from "@/components/ui/Plate";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { CHANNEL_MARKS, CHANNELS, OUTBOUND } from "@/lib/contact";
 import { FANDOMS, RANGE, VALUES, milestones } from "@/lib/journey";
@@ -40,10 +39,9 @@ export default function AboutPage() {
 
       <section
         aria-labelledby="route-heading"
-        className="bg-[var(--ground)]"
+        className="border-t-[3px] border-[var(--hair)]"
       >
-        <Seam from="tin" to="ink" />
-        <div className="mx-auto max-w-[1156px] px-4 py-14 sm:px-7 sm:py-20">
+        <div className="max-w-[1156px] px-4 py-14 sm:px-7 sm:py-20">
           <h2
             id="route-heading"
             className="banner text-[1.9rem] leading-none tracking-[-0.02em] sm:text-[2.6rem]"
@@ -60,11 +58,11 @@ export default function AboutPage() {
   );
 }
 
-/** The painted banner: the same black band and lettering as the homepage hero. */
+/** The painted banner: the same lettering as the homepage hero. */
 function AboutBanner() {
   return (
-    <section className="bg-[var(--ground)]">
-      <div className="mx-auto max-w-[1400px] px-4 pt-10 pb-14 sm:px-7 sm:pt-14 sm:pb-20">
+    <section>
+      <div className="px-4 pt-14 pb-14 sm:px-7 sm:pt-20 sm:pb-20">
         <div className="paint-in">
           <h1 className="banner text-[2.1rem] leading-[0.94] tracking-[-0.025em] sm:text-[3.2rem] md:text-[4rem] lg:text-[4.6rem]">
             <span className="block">Built one message</span>
@@ -89,21 +87,19 @@ function AboutBanner() {
 }
 
 /**
- * Two panes in one keyline on the yellow band, like the homepage diptych. The
- * range is product, so it sits on the white tin; the values are the brand
- * talking, so they are lettered straight on the field.
+ * Two panes in one keyline, like the homepage diptych. The range is product, so
+ * it sits on white; the values are the brand talking, so they take the yellow.
  */
 function ShelfAndValues() {
   return (
-    <section className="field-plate">
-      <Seam from="ink" to="plate" />
-      <div className="mx-auto max-w-[1400px] px-4 pt-12 pb-16 sm:px-7 sm:pt-16 sm:pb-24">
+    <section className="border-t-[3px] border-[var(--hair)]">
+      <div className="px-4 pt-12 pb-16 sm:px-7 sm:pt-16 sm:pb-24">
         <h2 className="banner max-w-[22ch] text-balance text-[2.1rem] leading-[1.02] tracking-[-0.02em] sm:text-[3rem]">
           What we make, what we hold to
         </h2>
 
-        <div className="mt-8 grid border-[3px] border-[var(--hair)] shadow-[9px_9px_0_0_var(--reg)] md:grid-cols-2">
-          <div className="tin-plate border-b-[3px] border-[var(--hair)] px-5 py-8 sm:px-8 sm:py-10 md:border-b-0 md:border-r-[3px]">
+        <div className="mt-8 grid border-[3px] border-[var(--hair)] md:grid-cols-2">
+          <div className="border-b-[3px] border-[var(--hair)] px-5 py-8 sm:px-8 sm:py-10 md:border-b-0 md:border-r-[3px]">
             <h3 className="banner text-[1.15rem] leading-tight sm:text-[1.35rem]">
               On the shelf
             </h3>
@@ -131,7 +127,7 @@ function ShelfAndValues() {
                   {name}
                 </li>
               ))}
-              <li className="px-1 py-1 text-[0.9rem] opacity-70">and more</li>
+              <li className="px-1 py-1 text-[0.9rem]">and more</li>
             </ul>
 
             <Link
@@ -142,7 +138,7 @@ function ShelfAndValues() {
             </Link>
           </div>
 
-          <div className="px-5 py-8 sm:px-8 sm:py-10">
+          <div className="field-plate px-5 py-8 sm:px-8 sm:py-10">
             <h3 className="banner text-[1.15rem] leading-tight sm:text-[1.35rem]">
               What we hold to
             </h3>
@@ -172,9 +168,10 @@ function ShelfAndValues() {
  */
 function WayIn() {
   return (
-    <section className="bg-[var(--ground)]" aria-labelledby="way-in-heading">
-      <Seam from="plate" to="ink" />
-      <div className="mx-auto max-w-[1400px] px-4 py-16 sm:px-7 sm:py-24">
+    <section className="border-t-[3px] border-[var(--hair)]"
+      aria-labelledby="way-in-heading"
+    >
+      <div className="px-4 py-16 sm:px-7 sm:py-24">
         <h2
           id="way-in-heading"
           className="banner max-w-[16ch] text-balance text-[2.1rem] leading-[0.95] tracking-[-0.025em] sm:text-[3.4rem] md:text-[4.2rem]"
@@ -194,7 +191,7 @@ function WayIn() {
                 <a
                   href={c.href}
                   {...OUTBOUND}
-                  className="reg-plate banner inline-flex items-center gap-3 rounded-full border-[3px] border-[var(--hair)] bg-[var(--ink)] px-6 py-4 text-[0.85rem] uppercase leading-none text-[var(--ground)]"
+                  className="reg-plate banner inline-flex items-center gap-3 rounded-full border-[3px] border-[var(--hair)] bg-[var(--color-plate)] px-6 py-4 text-[0.85rem] uppercase leading-none [--reg:var(--btn-reg)]"
                 >
                   <Mark size={22} weight="fill" aria-hidden />
                   {c.name}

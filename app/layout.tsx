@@ -45,9 +45,7 @@ const bricolage = Bricolage_Grotesque({
 export const viewport: Viewport = {
   // The browser bar matches the yellow sign at the top of every page.
   themeColor: "#f8be14",
-  // The site is a black board throughout, so form controls, scrollbars and
-  // the overscroll ground are drawn dark from the first paint.
-  colorScheme: "dark",
+  colorScheme: "light",
 };
 
 export const metadata: Metadata = {
@@ -93,8 +91,8 @@ export default function RootLayout({
         <SignBoard />
         {children}
         <FooterPlate />
-        {/* Site-wide, client-only overlays: the Spin & Win badge (its dialog
-            loads on demand) and the one toast slot everything shares. */}
+        {/* Site-wide, client-only overlays: the Spin & Win dialog, loaded on
+            demand, and the one toast slot everything shares. */}
         <SpinTrigger />
         <Toaster />
       </body>

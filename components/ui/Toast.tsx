@@ -80,22 +80,18 @@ export function Toaster() {
 
   return (
     // The live region is always in the DOM, so screen readers are already
-    // listening when a message arrives. Below md the slip is nearly as wide
-    // as the screen, so it rides above the Spin & Win badge (bottom-right)
-    // rather than landing on it; from md there is room for both side by side.
+    // listening when a message arrives.
     <div
       role="status"
       aria-live="polite"
       aria-atomic="true"
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-[70] flex justify-center px-4 pb-[calc(max(1rem,env(safe-area-inset-bottom))+4.75rem)] md:pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-[70] flex justify-center px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
     >
       {slip && (
         <p
           key={slip.id}
-          // The yellow plate with ink lettering, as the "field" lozenge: the
-          // registration offset comes from the page, so it shows against
-          // the black board.
-          className={`${styles.slip} reg-plate pointer-events-auto max-w-[34ch] border-[3px] border-[var(--color-ink)] bg-[var(--color-plate)] px-5 py-3 text-center text-[0.95rem] leading-snug text-[var(--color-ink)]`}
+          // The yellow plate with ink lettering and an ink offset.
+          className={`${styles.slip} reg-plate [--reg:var(--color-ink)] pointer-events-auto max-w-[34ch] border-[3px] border-[var(--color-ink)] bg-[var(--color-plate)] px-5 py-3 text-center text-[0.95rem] leading-snug text-[var(--color-ink)]`}
         >
           {slip.message}
         </p>

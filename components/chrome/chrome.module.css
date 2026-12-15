@@ -1,0 +1,83 @@
+/* Each row of teeth takes the colour of the band it grows out of and lies
+   over its neighbour, so the page shows between the points. */
+.signTeeth,
+.footTeeth {
+  position: absolute;
+  left: 0;
+  pointer-events: none;
+}
+.signTeeth {
+  --chev: var(--color-plate);
+  top: calc(100% - 0.5px);
+}
+.footTeeth {
+  --chev: var(--color-ink);
+  bottom: calc(100% - 0.5px);
+}
+
+.navLink {
+  font-family: var(--font-banner);
+  padding: 12px;
+  font-size: 0.78rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.navLink:hover,
+.navLink[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+.spin {
+  font-family: var(--font-banner);
+  min-height: 40px;
+  padding: 0 14px;
+  background: var(--color-ink);
+  color: var(--color-plate);
+  font-size: 0.74rem;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.spin:hover {
+  background: var(--color-tin);
+  color: var(--color-ink);
+}
+
+.footer {
+  --hair: var(--color-plate);
+  position: relative;
+  background: var(--color-ink);
+  color: var(--color-tin);
+}
+.footLink {
+  font-family: var(--font-banner);
+  font-size: 0.78rem;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+.footLink:hover,
+.channel:hover {
+  color: var(--color-plate);
+}
+.channel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+@media (max-width: 767px) {
+  .navLink {
+    padding: 12px 9px;
+    font-size: 0.72rem;
+  }
+  .spin {
+    margin-left: 4px;
+    padding: 0 10px;
+    font-size: 0.68rem;
+  }
+}

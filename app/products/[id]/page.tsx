@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { CaretLeft } from "@phosphor-icons/react/dist/ssr";
 import { ProductBroadside } from "@/components/products/ProductBroadside";
 import { ProductRail } from "@/components/products/ProductRail";
-import { Seam } from "@/components/ui/Plate";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { alongside } from "@/lib/catalogue";
 import { getCatalogue, getProduct } from "@/lib/sanity";
@@ -97,8 +96,8 @@ export default async function ProductPage(props: PageProps<"/products/[id]">) {
       />
       {/* The route strip. Navigation only: the product's name is the page's h1,
           down in the broadside, so nothing up here is an eyebrow for it. */}
-      <section className="bg-[var(--ground)]">
-        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-4 sm:px-7">
+      <section>
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 pt-9 pb-2 sm:px-7">
           <Link
             href="/products"
             className="banner flex items-center gap-2 text-[0.76rem] uppercase leading-none underline decoration-[3px] underline-offset-[6px]"
@@ -127,28 +126,27 @@ export default async function ProductPage(props: PageProps<"/products/[id]">) {
 
       <ProductBroadside product={product} />
 
-      {/* Straight under the order buttons it explains, and the yellow band
-          between the two white ones. */}
-      <section className="field-plate">
-        <Seam from="tin" to="plate" />
-        <div className="mx-auto max-w-[1400px] px-4 py-12 sm:px-7 sm:py-16">
-          <h2 className="banner max-w-[20ch] text-[1.7rem] leading-[0.98] tracking-[-0.02em] sm:text-[2.4rem]">
+      <ProductRail
+        title={restTitle}
+        products={rest}
+        className="border-t-[3px] border-[var(--hair)]"
+      />
+
+      <section className="border-t-[3px] border-[var(--hair)]">
+        <div className="grid gap-x-12 gap-y-5 px-4 pt-14 pb-20 leading-relaxed sm:px-7 sm:pt-16 sm:pb-24 md:grid-cols-2 lg:grid-cols-3">
+          <h2 className="banner text-[1.9rem] leading-none tracking-[-0.02em] sm:text-[2.6rem] md:col-span-2 lg:col-span-1">
             How to order
           </h2>
-          <div className="mt-7 grid max-w-[80ch] gap-5 text-[1rem] leading-relaxed sm:grid-cols-2 sm:gap-10">
-            <p>
-              Nothing is bought or paid for on this site. It shows the range;
-              the order itself happens in a message to the shop.
-            </p>
-            <p>
-              Instagram, WhatsApp, or Facebook, whichever you already use. Send
-              the name of the piece and the options you want.
-            </p>
-          </div>
+          <p className="max-w-[46ch]">
+            Nothing is bought or paid for on this site. It shows the range; the
+            order itself happens in a message to the shop.
+          </p>
+          <p className="max-w-[46ch]">
+            Instagram, WhatsApp, or Facebook, whichever you already use. Send
+            the name of the piece and the options you want.
+          </p>
         </div>
       </section>
-
-      <ProductRail title={restTitle} products={rest} after="plate" />
     </main>
   );
 }

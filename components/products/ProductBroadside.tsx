@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useState } from "react";
 import { ContactPlate } from "./ContactPlate";
 import { FrameRail } from "./FrameRail";
-import { Seam } from "@/components/ui/Plate";
 import { taka, type Product } from "@/lib/catalogue";
 
 /**
@@ -19,8 +18,7 @@ import { taka, type Product } from "@/lib/catalogue";
  * Nothing here takes an order. The column states what the product is and what it
  * costs, and hands the customer to the shop's inbox.
  *
- * The sheet is ink keylines on a white band, with the specification cells
- * filled yellow and the price on a yellow sticker.
+ * The sheet is ink keylines on white, with the price on a yellow sticker.
  *
  * Photos here, as everywhere on the site, are the product's true colour:
  * this is where a customer decides, so the product is shown as it is.
@@ -70,9 +68,8 @@ export function ProductBroadside({ product }: { product: Product }) {
   ];
 
   return (
-    <section className="tin-band">
-      <Seam from="ink" to="tin" />
-      <div className="mx-auto max-w-[1400px] px-4 py-10 sm:px-7 sm:py-14">
+    <section>
+      <div className="px-4 pt-5 pb-14 sm:px-7 sm:pb-20">
         <div className="border-[3px] border-[var(--hair)]">
           {/* minmax(0, …) at every width, so a long frame rail scrolls inside
               its column instead of widening it past the screen. */}
@@ -108,7 +105,7 @@ export function ProductBroadside({ product }: { product: Product }) {
 
             {/* The buying column. */}
             <div className="flex flex-col px-5 py-7 sm:px-8 sm:py-9 lg:justify-center">
-              <h1 className="banner text-[1.7rem] leading-[1.02] tracking-[-0.025em] sm:text-[2.2rem]">
+              <h1 className="banner text-[1.9rem] leading-[1.02] tracking-[-0.025em] sm:text-[2.6rem]">
                 {product.name}
               </h1>
 
@@ -122,10 +119,6 @@ export function ProductBroadside({ product }: { product: Product }) {
                 {product.story}
               </p>
 
-              <p className="mt-3 text-[0.9rem] leading-snug opacity-70">
-                {product.material}
-              </p>
-
               {/* What the product comes in. Information, not a control: the
                   site is telling the customer, not taking an order, so there
                   is nothing to choose and nothing to get wrong. The one thing
@@ -134,23 +127,24 @@ export function ProductBroadside({ product }: { product: Product }) {
                   rule as the sold-out band. */}
               {product.options.map((group) => (
                 <div key={group.label} className="mt-7">
-                  <p className="text-[0.78rem] uppercase tracking-[0.04em] opacity-70">
+                  <p className="font-bold">
                     {group.label}
                   </p>
                   <ul className="mt-2 flex flex-wrap gap-2">
                     {group.values.map((v) => {
                       const at = v.image ? frames.indexOf(v.image) : -1;
                       const on = at !== -1 && at === frame;
-                      // Filled when chosen. A sold-out chip is struck through
-                      // and faded, but not while filled: the fade would wash
-                      // the filled label out.
+                      // Filled when chosen. A sold-out chip is struck through.
                       const chip = [
                         "block rounded-full border-[3px] px-4 py-2 text-[0.88rem] tabular-nums",
                         v.soldOut
                           ? "border-dashed border-[var(--hair)] line-through"
                           : "border-[var(--hair)]",
-                        v.soldOut && !on ? "opacity-55" : "",
-                        on ? "bg-[var(--ink)] text-[var(--ground)]" : "",
+                        on
+                          ? "bg-[var(--ink)] text-[var(--ground)]"
+                          : v.image
+                            ? "hover:bg-[var(--color-plate)]"
+                            : "",
                       ];
                       const label = (
                         <>
@@ -206,7 +200,7 @@ export function ProductBroadside({ product }: { product: Product }) {
             {specs.map((s) => (
               <div
                 key={s.label}
-                className="field-plate px-5 py-5 sm:px-6"
+                className="bg-[var(--ground)] px-5 py-5 sm:px-6"
               >
                 <dt className="banner text-[0.74rem] uppercase leading-none">
                   {s.label}

@@ -83,11 +83,5 @@ export const CHANNEL_MARKS = {
   facebook: FacebookLogo,
 };
 
-/** Instagram and WhatsApp. The pair the product page leads with. */
-export const PRIMARY = CHANNELS.slice(0, 2);
-
-/** Facebook. */
-export const SECONDARY = CHANNELS.slice(2);
-
 /** Every contact link leaves the site, so it opens beside it, not over it. */
 export const OUTBOUND = { target: "_blank", rel: "noopener noreferrer" } as const;

@@ -84,7 +84,7 @@ export function ReviewsMarquee({ shots }: { shots: ReviewScreenshot[] }) {
         </ul>
       </div>
 
-      <div className="mx-auto mt-4 flex max-w-[1400px] justify-end px-4 sm:px-7 motion-reduce:hidden">
+      <div className="mt-4 flex justify-end px-4 sm:px-7 motion-reduce:hidden">
         <button
           type="button"
           onClick={() => setPaused((p) => !p)}

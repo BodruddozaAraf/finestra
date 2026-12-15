@@ -1,5 +1,3 @@
-import { Seam } from "@/components/ui/Plate";
-
 /**
  * A route plate: the brand's story at a glance, four stops across, before
  * the timeline below tells it stop by stop. The stops really are a sequence,
@@ -31,9 +29,8 @@ const STOPS = [
 
 export function RouteBoard() {
   return (
-    <section className="tin-band">
-      <Seam from="ink" to="tin" />
-      <div className="mx-auto max-w-[1400px] px-4 py-14 sm:px-7 sm:py-20">
+    <section className="border-t-[3px] border-[var(--hair)]">
+      <div className="px-4 py-14 sm:px-7 sm:py-20">
         <h2 className="banner text-[1.9rem] leading-none tracking-[-0.02em] sm:text-[2.6rem]">
           The route so far
         </h2>
@@ -73,7 +70,7 @@ export function RouteBoard() {
               <h3 className="mt-3 text-[1.02rem] font-semibold leading-snug">
                 {stop.title}
               </h3>
-              <p className="mt-2 max-w-[38ch] text-[0.97rem] leading-relaxed opacity-85">
+              <p className="mt-2 max-w-[38ch] text-[0.97rem] leading-relaxed">
                 {stop.body}
               </p>
             </li>

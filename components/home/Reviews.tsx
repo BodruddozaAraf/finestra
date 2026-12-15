@@ -1,5 +1,4 @@
 import { FacebookLogo } from "@phosphor-icons/react/dist/ssr";
-import { Seam } from "@/components/ui/Plate";
 import { PlaceholderTag } from "@/components/ui/PlaceholderTag";
 import {
   recommendations,
@@ -15,8 +14,7 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 });
 
-/** Whether the band is drawn at all; the one below it seams to match. */
-export const hasReviews =
+const hasReviews =
   reviewScreenshots.length > 0 || recommendations.length > 0;
 
 /**
@@ -35,10 +33,9 @@ export function Reviews() {
   return (
     <section
       aria-labelledby="reviews-heading"
-      className="tin-band pb-14 sm:pb-20"
+      className="border-b-[3px] border-[var(--hair)] pb-14 sm:pb-20"
     >
-      <Seam from="plate" to="tin" />
-      <div className="mx-auto max-w-[1400px] px-4 pt-14 sm:px-7 sm:pt-20">
+      <div className="px-4 pt-14 sm:px-7 sm:pt-20">
         {/* Two hands on one board, as a banner painter letters it: the block
             display line, then the script line hung under it. */}
         <h2 id="reviews-heading" className="leading-none">
@@ -60,7 +57,7 @@ export function Reviews() {
       )}
 
       {recommendations.length > 0 && (
-        <div className="mx-auto mt-12 max-w-[1400px] px-4 sm:mt-16 sm:px-7">
+        <div className="mt-12 px-4 sm:mt-16 sm:px-7">
           <ul className="grid gap-7 md:grid-cols-2 xl:grid-cols-3">
             {recommendations.map((r, i) => (
               <li key={i}>
@@ -115,7 +112,7 @@ function RecommendationPlate({
           {r.date && (
             <time
               dateTime={r.date}
-              className="text-[0.85rem] tabular-nums opacity-70"
+              className="text-[0.85rem] tabular-nums"
             >
               {dateFormat.format(new Date(`${r.date}T00:00:00Z`))}
             </time>

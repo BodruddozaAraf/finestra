@@ -7,8 +7,8 @@ import { LozengeLink } from "@/components/ui/Lozenge";
  */
 export default function NotFound() {
   return (
-    <main className="min-h-[65dvh] bg-[var(--ground)]">
-      <div className="mx-auto max-w-[1400px] px-4 py-16 sm:px-7 sm:py-24">
+    <main className="min-h-[65dvh]">
+      <div className="px-4 py-16 sm:px-7 sm:py-24">
         <h1 className="banner max-w-[18ch] text-[2.1rem] leading-[0.95] tracking-[-0.025em] sm:text-[3.2rem]">
           Nothing at this address
         </h1>
@@ -19,7 +19,7 @@ export default function NotFound() {
         <div className="mt-9">
           <LozengeLink
             href="/products"
-            tone="ink"
+            tone="field"
             className="px-9 py-4 text-[0.9rem]"
           >
             Shop the shelf
