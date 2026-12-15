@@ -1,4 +1,5 @@
 import { FacebookLogo } from "@phosphor-icons/react/dist/ssr";
+import { Seam } from "@/components/ui/Plate";
 import { PlaceholderTag } from "@/components/ui/PlaceholderTag";
 import {
   recommendations,
@@ -14,6 +15,10 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 });
 
+/** Whether the band is drawn at all; the one below it seams to match. */
+export const hasReviews =
+  reviewScreenshots.length > 0 || recommendations.length > 0;
+
 /**
  * Social proof, in the customers' own words: the chat screenshots the shop
  * keeps in its "Finestra Fam" Instagram highlight, then recommendations left
@@ -25,16 +30,15 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
  * standing empty.
  */
 export function Reviews() {
-  if (reviewScreenshots.length === 0 && recommendations.length === 0) {
-    return null;
-  }
+  if (!hasReviews) return null;
 
   return (
     <section
       aria-labelledby="reviews-heading"
-      className="border-t-[3px] border-[var(--hair)] bg-[var(--ground)] py-14 sm:py-20"
+      className="tin-band pb-14 sm:pb-20"
     >
-      <div className="mx-auto max-w-[1400px] px-4 sm:px-7">
+      <Seam from="plate" to="tin" />
+      <div className="mx-auto max-w-[1400px] px-4 pt-14 sm:px-7 sm:pt-20">
         {/* Two hands on one board, as a banner painter letters it: the block
             display line, then the script line hung under it. */}
         <h2 id="reviews-heading" className="leading-none">
@@ -71,8 +75,8 @@ export function Reviews() {
 }
 
 /**
- * One recommendation, mounted on white tin like a product: an ink band across
- * the head names where it was left (yellow mark, white words: the three tones
+ * One recommendation, a yellow plate on the white band with the ink plate out
+ * of register behind it: an ink strip across the head names where it was left (yellow mark, white words: the three tones
  * in one strip), then the customer's words, then who said it.
  */
 function RecommendationPlate({
@@ -81,7 +85,7 @@ function RecommendationPlate({
   recommendation: Recommendation;
 }) {
   return (
-    <figure className="tin-plate flex h-full flex-col border-[3px] border-[var(--hair)] shadow-[5px_5px_0_0_var(--reg)]">
+    <figure className="field-plate flex h-full flex-col border-[3px] border-[var(--hair)] shadow-[5px_5px_0_0_var(--color-ink)]">
       <div className="flex items-center gap-2 bg-[var(--color-ink)] px-4 py-3 text-[var(--color-tin)]">
         <FacebookLogo
           size={20}
@@ -95,8 +99,7 @@ function RecommendationPlate({
       </div>
 
       <blockquote className="flex-1 px-5 pt-5 pb-6">
-        {/* The painted quote mark: decoration, in ink, so it never puts
-            yellow on the white tin. */}
+        {/* The painted quote mark: decoration. */}
         <span
           aria-hidden
           className="banner block h-[1.6rem] text-[3rem] leading-none"

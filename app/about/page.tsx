@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Chevron, Florets } from "@/components/ui/Plate";
+import { Seam } from "@/components/ui/Plate";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { CHANNEL_MARKS, CHANNELS, OUTBOUND } from "@/lib/contact";
 import { FANDOMS, RANGE, VALUES, milestones } from "@/lib/journey";
@@ -40,9 +40,10 @@ export default function AboutPage() {
 
       <section
         aria-labelledby="route-heading"
-        className="bg-[var(--ground)] px-4 py-14 sm:px-7 sm:py-20"
+        className="bg-[var(--ground)]"
       >
-        <div className="mx-auto max-w-[1100px]">
+        <Seam from="tin" to="ink" />
+        <div className="mx-auto max-w-[1156px] px-4 py-14 sm:px-7 sm:py-20">
           <h2
             id="route-heading"
             className="banner text-[1.9rem] leading-none tracking-[-0.02em] sm:text-[2.6rem]"
@@ -59,10 +60,10 @@ export default function AboutPage() {
   );
 }
 
-/** The painted banner: the same field and lettering as the homepage hero. */
+/** The painted banner: the same black band and lettering as the homepage hero. */
 function AboutBanner() {
   return (
-    <section className="relative field-plate">
+    <section className="bg-[var(--ground)]">
       <div className="mx-auto max-w-[1400px] px-4 pt-10 pb-14 sm:px-7 sm:pt-14 sm:pb-20">
         <div className="paint-in">
           <h1 className="banner text-[2.1rem] leading-[0.94] tracking-[-0.025em] sm:text-[3.2rem] md:text-[4rem] lg:text-[4.6rem]">
@@ -83,29 +84,25 @@ function AboutBanner() {
           </p>
         </div>
       </div>
-      <Florets />
-      <Chevron />
     </section>
   );
 }
 
 /**
- * Two panes in one keyline, like the homepage diptych. The range is product,
- * so it sits on the white tin; the values are the brand talking, so they sit
- * on the page's own ground: a white pane beside a black one, the yellow
- * carried by the lettering and the frame.
+ * Two panes in one keyline on the yellow band, like the homepage diptych. The
+ * range is product, so it sits on the white tin; the values are the brand
+ * talking, so they are lettered straight on the field.
  */
 function ShelfAndValues() {
   return (
-    <section className="bg-[var(--ground)] px-4 pb-16 sm:px-7 sm:pb-24">
-      <div className="mx-auto max-w-[1400px] border-[3px] border-[var(--hair)]">
-        <div className="field-plate border-b-[3px] border-[var(--hair)] px-5 py-6 sm:px-8 sm:py-8">
-          <h2 className="banner max-w-[22ch] text-[1.85rem] leading-[1.02] tracking-[-0.02em] sm:text-[2.7rem]">
-            What we make, what we hold to
-          </h2>
-        </div>
+    <section className="field-plate">
+      <Seam from="ink" to="plate" />
+      <div className="mx-auto max-w-[1400px] px-4 pt-12 pb-16 sm:px-7 sm:pt-16 sm:pb-24">
+        <h2 className="banner max-w-[22ch] text-balance text-[2.1rem] leading-[1.02] tracking-[-0.02em] sm:text-[3rem]">
+          What we make, what we hold to
+        </h2>
 
-        <div className="grid md:grid-cols-2">
+        <div className="mt-8 grid border-[3px] border-[var(--hair)] shadow-[9px_9px_0_0_var(--reg)] md:grid-cols-2">
           <div className="tin-plate border-b-[3px] border-[var(--hair)] px-5 py-8 sm:px-8 sm:py-10 md:border-b-0 md:border-r-[3px]">
             <h3 className="banner text-[1.15rem] leading-tight sm:text-[1.35rem]">
               On the shelf
@@ -175,12 +172,12 @@ function ShelfAndValues() {
  */
 function WayIn() {
   return (
-    <section className="field-plate" aria-labelledby="way-in-heading">
-      <Chevron />
+    <section className="bg-[var(--ground)]" aria-labelledby="way-in-heading">
+      <Seam from="plate" to="ink" />
       <div className="mx-auto max-w-[1400px] px-4 py-16 sm:px-7 sm:py-24">
         <h2
           id="way-in-heading"
-          className="banner max-w-[16ch] text-[2.1rem] leading-[0.95] tracking-[-0.025em] sm:text-[3.4rem] md:text-[4.2rem]"
+          className="banner max-w-[16ch] text-balance text-[2.1rem] leading-[0.95] tracking-[-0.025em] sm:text-[3.4rem] md:text-[4.2rem]"
         >
           Come find us in the inbox
         </h2>

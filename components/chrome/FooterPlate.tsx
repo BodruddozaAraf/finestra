@@ -8,7 +8,9 @@ export function FooterPlate() {
     // data-spin-clear: the Spin & Win badge steps aside over the footer,
     // which carries its own way in.
     <footer className="field-plate" data-spin-clear>
-      <Chevron flip />
+      {/* Teeth in the colour of whichever band the page ended on; see
+          .footer-seam in globals.css. */}
+      <Chevron flip className="footer-seam" />
 
       <div className="mx-auto grid max-w-[1400px] gap-10 px-4 py-14 sm:px-7 md:grid-cols-[1.4fr_1fr_1fr] md:gap-8">
         <div>

@@ -150,7 +150,7 @@ export function FrameRail({
               aria-label={`Frame ${i + 1} of ${frames.length}: ${f.alt}`}
               className="block w-[76px] shrink-0 sm:w-[92px]"
             >
-              <span className="relative block aspect-square overflow-hidden border-[3px] border-[var(--hair)] bg-[var(--color-ink)]">
+              <span className="relative block aspect-square overflow-hidden border-[3px] border-[var(--hair)] bg-[var(--color-tin)]">
                 <Image
                   src={f.src}
                   alt=""

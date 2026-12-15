@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Catalogue, type Filter } from "@/components/products/Catalogue";
-import { Chevron } from "@/components/ui/Plate";
+import { Seam } from "@/components/ui/Plate";
 import { getCatalogue } from "@/lib/sanity";
 
 export const metadata: Metadata = {
@@ -35,7 +35,7 @@ export default async function ProductsPage({
 
   return (
     <main>
-      <section className="field-plate">
+      <section className="bg-[var(--ground)]">
         <div className="mx-auto max-w-[1400px] px-4 pt-10 pb-12 sm:px-7 sm:pt-14 sm:pb-16">
           <h1 className="banner max-w-[16ch] text-[2.3rem] leading-[0.95] tracking-[-0.025em] sm:text-[3.3rem] md:text-[4rem]">
             The whole shelf
@@ -46,15 +46,19 @@ export default async function ProductsPage({
             of them for the sizes it comes in and the way to reach the shop.
           </p>
         </div>
-        <Chevron />
       </section>
 
-      <Catalogue
-        products={products}
-        categories={categories}
-        collections={collections}
-        initialFilter={initialFilter}
-      />
+      <section className="tin-band">
+        <Seam from="ink" to="tin" />
+        <div className="py-10 sm:py-14">
+          <Catalogue
+            products={products}
+            categories={categories}
+            collections={collections}
+            initialFilter={initialFilter}
+          />
+        </div>
+      </section>
     </main>
   );
 }

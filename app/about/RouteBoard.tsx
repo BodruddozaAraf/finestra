@@ -1,3 +1,5 @@
+import { Seam } from "@/components/ui/Plate";
+
 /**
  * A route plate: the brand's story at a glance, four stops across, before
  * the timeline below tells it stop by stop. The stops really are a sequence,
@@ -29,10 +31,9 @@ const STOPS = [
 
 export function RouteBoard() {
   return (
-    // Ruled off from the timeline below, which shares its ground; the banner's
-    // chevron already edges it above.
-    <section className="border-b-[3px] border-[var(--hair)] bg-[var(--ground)] px-4 py-14 sm:px-7 sm:py-20">
-      <div className="mx-auto max-w-[1400px]">
+    <section className="tin-band">
+      <Seam from="ink" to="tin" />
+      <div className="mx-auto max-w-[1400px] px-4 py-14 sm:px-7 sm:py-20">
         <h2 className="banner text-[1.9rem] leading-none tracking-[-0.02em] sm:text-[2.6rem]">
           The route so far
         </h2>
@@ -51,7 +52,7 @@ export function RouteBoard() {
               <span
                 aria-hidden
                 className={[
-                  // The thread is running-text white, so the yellow stops
+                  // The thread is running-text ink, so the yellow stops
                   // sit on it as the marks, not lost in it.
                   "absolute bg-[var(--text)]",
                   i === STOPS.length - 1

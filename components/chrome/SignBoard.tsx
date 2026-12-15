@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Chevron } from "@/components/ui/Plate";
+import { Seam } from "@/components/ui/Plate";
 
 const ROUTES = [
   { href: "/", label: "Home" },
@@ -48,7 +48,9 @@ export function SignBoard() {
           })}
         </nav>
       </div>
-      <Chevron />
+      {/* The first seam: the yellow sign biting into the black band every page
+          opens with. */}
+      <Seam from="plate" to="ink" />
     </header>
   );
 }

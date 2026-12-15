@@ -1,16 +1,16 @@
 import { LozengeLink } from "@/components/ui/Lozenge";
-import { Chevron } from "@/components/ui/Plate";
+import { Seam, type Tone } from "@/components/ui/Plate";
 
 /**
- * The closing plate. Same banner grammar as the hero, inverted in weight,
- * and carrying the brand statement as painted lettering across the board.
+ * The closing band. Black like the hero, carrying the brand statement as
+ * painted yellow lettering across the board. `after` is the band above it.
  */
-export function ClosingBanner() {
+export function ClosingBanner({ after }: { after: Tone }) {
   return (
-    <section className="field-plate">
-      <Chevron />
+    <section className="bg-[var(--ground)]">
+      <Seam from={after} to="ink" />
       <div className="mx-auto max-w-[1400px] px-4 py-16 sm:px-7 sm:py-24">
-        <p className="banner text-[2.1rem] leading-[0.95] tracking-[-0.025em] sm:text-[3.4rem] md:text-[4.4rem]">
+        <p className="banner text-[2.1rem] text-[var(--ink)] leading-[0.95] tracking-[-0.025em] sm:text-[3.4rem] md:text-[4.4rem]">
           Visualize.
           <br />
           Stylize.

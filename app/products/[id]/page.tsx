@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { CaretLeft } from "@phosphor-icons/react/dist/ssr";
 import { ProductBroadside } from "@/components/products/ProductBroadside";
 import { ProductRail } from "@/components/products/ProductRail";
-import { Chevron } from "@/components/ui/Plate";
+import { Seam } from "@/components/ui/Plate";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { alongside } from "@/lib/catalogue";
 import { getCatalogue, getProduct } from "@/lib/sanity";
@@ -97,7 +97,7 @@ export default async function ProductPage(props: PageProps<"/products/[id]">) {
       />
       {/* The route strip. Navigation only: the product's name is the page's h1,
           down in the broadside, so nothing up here is an eyebrow for it. */}
-      <section className="field-plate">
+      <section className="bg-[var(--ground)]">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-4 sm:px-7">
           <Link
             href="/products"
@@ -123,18 +123,14 @@ export default async function ProductPage(props: PageProps<"/products/[id]">) {
             )}
           </div>
         </div>
-        <Chevron />
       </section>
 
       <ProductBroadside product={product} />
 
-      <ProductRail
-        title={restTitle}
-        products={rest}
-      />
-
+      {/* Straight under the order buttons it explains, and the yellow band
+          between the two white ones. */}
       <section className="field-plate">
-        <Chevron />
+        <Seam from="tin" to="plate" />
         <div className="mx-auto max-w-[1400px] px-4 py-12 sm:px-7 sm:py-16">
           <h2 className="banner max-w-[20ch] text-[1.7rem] leading-[0.98] tracking-[-0.02em] sm:text-[2.4rem]">
             How to order
@@ -151,6 +147,8 @@ export default async function ProductPage(props: PageProps<"/products/[id]">) {
           </div>
         </div>
       </section>
+
+      <ProductRail title={restTitle} products={rest} after="plate" />
     </main>
   );
 }

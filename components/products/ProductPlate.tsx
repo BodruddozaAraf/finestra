@@ -11,9 +11,9 @@ export function ProductPlate({ product }: { product: Product }) {
   const shot = product.image;
 
   // A tin plate: the product is mounted on white, so its photograph, shown
-  // in its true colour, is read against white rather than the black board.
+  // in its true colour, is read against white, with the yellow plate behind.
   return (
-    <article className="tin-plate flex h-full flex-col border-[3px] border-[var(--hair)]">
+    <article className="tin-plate flex h-full flex-col border-[3px] border-[var(--hair)] shadow-[5px_5px_0_0_var(--reg)]">
       {/* The photo plate opens the product, because a thumb on a phone aims at
           the picture. It goes to the same place as the name link below, so it
           is out of the tab order rather than doubling the stop; the keyboard
@@ -21,7 +21,7 @@ export function ProductPlate({ product }: { product: Product }) {
       <Link
         href={`/products/${product.id}`}
         tabIndex={-1}
-        className="relative block aspect-4/5 overflow-hidden border-b-[3px] border-[var(--hair)] bg-[var(--color-ink)]"
+        className="relative block aspect-4/5 overflow-hidden border-b-[3px] border-[var(--hair)] bg-[var(--color-tin)]"
       >
         <Image
           src={shot.src}
@@ -43,7 +43,7 @@ export function ProductPlate({ product }: { product: Product }) {
       </Link>
 
       <div className="px-4 py-4">
-        <div className="flex items-baseline justify-between gap-3">
+        <div className="flex items-start justify-between gap-3">
           <h3 className="banner text-[0.98rem] leading-tight">
             <Link
               href={`/products/${product.id}`}
@@ -52,12 +52,12 @@ export function ProductPlate({ product }: { product: Product }) {
               {product.name}
             </Link>
           </h3>
-          <p className="shrink-0 text-[0.98rem] tabular-nums">
+          <p className="price-sticker text-[0.9rem]">
             {taka(product.price)}
           </p>
         </div>
 
-        <p className="mt-1 text-[0.86rem] leading-snug opacity-70">
+        <p className="mt-1 text-[0.86rem] leading-snug opacity-75">
           {product.material}
         </p>
       </div>

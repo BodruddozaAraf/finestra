@@ -1,27 +1,27 @@
 import Image from "next/image";
 import { LozengeLink } from "@/components/ui/Lozenge";
-import { Florets } from "@/components/ui/Plate";
 import { HERO_PORTRAIT } from "@/lib/images";
 
 /**
- * The painted banner plate. Yellow field, lettering left, photograph right
- * inside its own ink frame, breaking the panel's bottom edge the way a
- * cinema-banner portrait breaks its border.
+ * The painted banner. Black band, yellow lettering left, photograph right in a
+ * white keyline with the yellow plate behind it, breaking down into the white
+ * band below the way a cinema-banner portrait breaks its border. The shelf
+ * leaves room for it (`underHero` on ProductRail).
  *
  * The load sequence is the page's one authored moment and runs in CSS, so the
  * finished composition is the default state and reduced motion simply keeps it.
  */
 export function HeroBanner() {
   return (
-    <section className="relative field-plate">
-      <div className="mx-auto grid max-w-[1400px] items-center gap-8 px-4 pt-10 pb-16 sm:px-7 md:grid-cols-[1.15fr_0.85fr] md:gap-12 md:pt-14 md:pb-20">
+    <section className="relative z-10 bg-[var(--ground)]">
+      <div className="mx-auto grid max-w-[1400px] items-center gap-10 px-4 pt-10 pb-16 sm:px-7 md:grid-cols-[1.15fr_0.85fr] md:gap-12 md:pt-14 md:pb-20">
         <div className="paint-in">
           <h1 className="banner text-[1.95rem] leading-[0.94] tracking-[-0.025em] sm:text-[2.9rem] md:text-[3.5rem] lg:text-[4.35rem]">
             <span className="block">Rings, chains,</span>
             <span className="block">and characters.</span>
           </h1>
 
-          <div className="mt-5 max-w-[520px]">
+          <div className="mt-5 max-w-[520px] text-[var(--text)]">
             <svg
               viewBox="0 0 520 74"
               className="w-full"
@@ -63,9 +63,9 @@ export function HeroBanner() {
           </div>
         </div>
 
-        <div className="relative z-10 md:self-end">
+        <div className="mb-[-110px] md:mb-[-170px] md:self-end">
           <div
-            className="portrait-drop relative mx-auto aspect-4/5 w-full max-w-[380px] border-[3px] border-[var(--color-ink)] bg-[var(--color-ink)] md:mb-[-140px] md:max-w-[440px]"
+            className="portrait-drop relative mx-auto aspect-4/5 w-full max-w-[380px] border-[3px] border-[var(--color-tin)] bg-[var(--color-ink)] shadow-[9px_9px_0_0_var(--color-plate)] md:max-w-[440px]"
           >
             <Image
               src={HERO_PORTRAIT.src}
@@ -78,8 +78,6 @@ export function HeroBanner() {
           </div>
         </div>
       </div>
-
-      <Florets className="absolute bottom-0 left-0" />
     </section>
   );
 }

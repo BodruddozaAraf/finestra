@@ -42,7 +42,7 @@ Subagent B. Files: `lib/contact.ts`, `components/products/ContactPlate.tsx`, `co
 
 Subagent A. Files: `app/globals.css`, `DESIGN.md`, `app/page.tsx`, `components/home/*`, `components/chrome/*`, new `app/about/*`, `lib/reviews.ts`, `lib/journey.ts`.
 
-1. **3-tone palette (Black / White / Yellow)**: white becomes a real third tone (body text on black, white product panels for photo visibility, white rules), through the existing token system; DESIGN.md updated.
+1. ✅ **Colour direction chosen 2026-12-15: Option 2, "Painted Hoarding"** (full-width black / white / yellow bands). Applied to every page; the `/options` comparison pages are deleted. Original brief, **3-tone palette (Black / White / Yellow)**: white becomes a real third tone (body text on black, white product panels for photo visibility, white rules), through the existing token system; DESIGN.md updated.
 2. ~~**Auto colour transition**~~ — dropped 2026-12-15 by the owner: photos are always shown in true colour, and the site is dark-only (day/night toggle removed). Original idea: homepage (and catalogue) product cards develop from the screen-print look to true colour within 3 s of scrolling into view on every device — no hover/tap. Reduced-motion users see true colour immediately.
 3. **Customer reviews section**: auto-scrolling marquee of Instagram chat screenshots + Facebook recommendation cards. Built now with clearly-marked placeholders that **only show on localhost**; in production the section stays hidden until real content (0.2, 0.3) is dropped in.
 4. **About Us page** (`/about`): Finestra's journey as a rickshaw-banner timeline, values, CTA; linked in nav, footer, sitemap. Placeholder milestones (dev-only tag) until the client sends the story (0.4).

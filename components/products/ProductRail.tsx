@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { Seam, type Tone } from "@/components/ui/Plate";
 import { taka, type Product } from "@/lib/catalogue";
 
 /** Creep speed, in pixels per second. Fast enough to read as motion, still
@@ -24,6 +25,10 @@ const DRAG_THRESHOLD = 6;
  * shelf and a product page uses it for the rest of the category; it is the same
  * family both times, which is why it lives in one file.
  *
+ * It is always a white band, because products sit on white; `after` is the
+ * band above it, for the seam. `underHero` leaves room at the top for the
+ * hero portrait that breaks down into it.
+ *
  * The rail creeps sideways on its own whenever the shelf is wider than the
  * screen. A shelf short enough to fit sits still, shown once.
  * The product list is rendered several times back to back and the rail rests
@@ -36,11 +41,15 @@ const DRAG_THRESHOLD = 6;
 export function ProductRail({
   title,
   products,
-  className = "",
+  after,
+  underHero = false,
+  more,
 }: {
   title: string;
   products: Product[];
-  className?: string;
+  after: Tone;
+  underHero?: boolean;
+  more?: { href: string; label: string };
 }) {
   const railRef = useRef<HTMLUListElement>(null);
   // How many back-to-back runs of the shelf are in the markup. Three is the
@@ -256,13 +265,24 @@ export function ProductRail({
   if (products.length === 0) return null;
 
   return (
-    <section
-      className={`border-t-[3px] border-[var(--hair)] bg-[var(--ground)] py-14 sm:py-20 ${className}`}
-    >
-      <div className="mx-auto max-w-[1400px] px-4 sm:px-7">
+    <section className="tin-band pb-14 sm:pb-20">
+      <Seam from={after} to="tin" />
+      <div
+        aria-hidden
+        className={underHero ? "h-[84px] md:h-[130px]" : "h-14 sm:h-20"}
+      />
+      <div className="mx-auto flex max-w-[1400px] flex-wrap items-end justify-between gap-x-6 gap-y-3 px-4 sm:px-7">
         <h2 className="banner text-[1.9rem] leading-none tracking-[-0.02em] sm:text-[2.6rem]">
           {title}
         </h2>
+        {more && (
+          <Link
+            href={more.href}
+            className="banner text-[0.78rem] uppercase leading-none underline decoration-[3px] underline-offset-[6px]"
+          >
+            {more.label}
+          </Link>
+        )}
       </div>
 
       {/* The rail starts on the container's gutter and runs off the right
@@ -292,7 +312,7 @@ export function ProductRail({
                 draggable={false}
                 className="tin-plate reg-plate block border-[3px] border-[var(--hair)]"
               >
-                <div className="relative aspect-4/5 overflow-hidden border-b-[3px] border-[var(--hair)] bg-[var(--color-ink)]">
+                <div className="relative aspect-4/5 overflow-hidden border-b-[3px] border-[var(--hair)] bg-[var(--color-tin)]">
                   <Image
                     src={shot.src}
                     alt={shot.alt}
@@ -309,13 +329,18 @@ export function ProductRail({
                     </p>
                   )}
                 </div>
-                <div className="flex items-baseline justify-between gap-3 px-4 py-4">
-                  <span className="banner text-[0.95rem] leading-tight">
-                    {p.name}
-                  </span>
-                  <span className="shrink-0 text-[0.95rem] tabular-nums">
-                    {taka(p.price)}
-                  </span>
+                <div className="px-4 py-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="banner text-[0.95rem] leading-tight">
+                      {p.name}
+                    </span>
+                    <span className="price-sticker text-[0.9rem]">
+                      {taka(p.price)}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[0.86rem] leading-snug opacity-75">
+                    {p.material}
+                  </p>
                 </div>
               </Link>
             </li>

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { ContactPlate } from "./ContactPlate";
 import { FrameRail } from "./FrameRail";
+import { Seam } from "@/components/ui/Plate";
 import { taka, type Product } from "@/lib/catalogue";
 
 /**
@@ -17,6 +18,9 @@ import { taka, type Product } from "@/lib/catalogue";
  *
  * Nothing here takes an order. The column states what the product is and what it
  * costs, and hands the customer to the shop's inbox.
+ *
+ * The sheet is ink keylines on a white band, with the specification cells
+ * filled yellow and the price on a yellow sticker.
  *
  * Photos here, as everywhere on the site, are the product's true colour:
  * this is where a customer decides, so the product is shown as it is.
@@ -66,15 +70,16 @@ export function ProductBroadside({ product }: { product: Product }) {
   ];
 
   return (
-    <section className="bg-[var(--ground)] px-4 py-10 sm:px-7 sm:py-14">
-      <div className="mx-auto max-w-[1400px]">
+    <section className="tin-band">
+      <Seam from="ink" to="tin" />
+      <div className="mx-auto max-w-[1400px] px-4 py-10 sm:px-7 sm:py-14">
         <div className="border-[3px] border-[var(--hair)]">
           {/* minmax(0, …) at every width, so a long frame rail scrolls inside
               its column instead of widening it past the screen. */}
           <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,0.82fr)]">
             {/* The frames. */}
             <div className="border-b-[3px] border-[var(--hair)] lg:border-b-0 lg:border-r-[3px]">
-              <div className="relative aspect-4/5 overflow-hidden bg-[var(--color-ink)] sm:aspect-square lg:aspect-6/5 lg:max-h-[75vh] lg:w-full">
+              <div className="relative aspect-4/5 overflow-hidden bg-[var(--color-tin)] sm:aspect-square lg:aspect-6/5 lg:max-h-[75vh] lg:w-full">
                 <Image
                   src={shown.src}
                   alt={shown.alt}
@@ -107,8 +112,10 @@ export function ProductBroadside({ product }: { product: Product }) {
                 {product.name}
               </h1>
 
-              <p className="mt-3 text-[1.5rem] leading-none tabular-nums sm:text-[1.75rem]">
-                {taka(product.price)}
+              <p className="mt-4">
+                <span className="price-sticker text-[1.5rem] sm:text-[1.7rem]">
+                  {taka(product.price)}
+                </span>
               </p>
 
               <p className="mt-5 max-w-[42ch] text-[1.02rem] leading-relaxed">
@@ -199,7 +206,7 @@ export function ProductBroadside({ product }: { product: Product }) {
             {specs.map((s) => (
               <div
                 key={s.label}
-                className="bg-[var(--ground)] px-5 py-5 sm:px-6"
+                className="field-plate px-5 py-5 sm:px-6"
               >
                 <dt className="banner text-[0.74rem] uppercase leading-none">
                   {s.label}

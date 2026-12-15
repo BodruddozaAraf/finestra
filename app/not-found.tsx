@@ -1,5 +1,4 @@
 import { LozengeLink } from "@/components/ui/Lozenge";
-import { Chevron } from "@/components/ui/Plate";
 
 /**
  * A missing product still lands on the sign, not on the browser's own 404. This
@@ -8,7 +7,7 @@ import { Chevron } from "@/components/ui/Plate";
  */
 export default function NotFound() {
   return (
-    <main className="field-plate">
+    <main className="min-h-[65dvh] bg-[var(--ground)]">
       <div className="mx-auto max-w-[1400px] px-4 py-16 sm:px-7 sm:py-24">
         <h1 className="banner max-w-[18ch] text-[2.1rem] leading-[0.95] tracking-[-0.025em] sm:text-[3.2rem]">
           Nothing at this address
@@ -27,7 +26,6 @@ export default function NotFound() {
           </LozengeLink>
         </div>
       </div>
-      <Chevron />
     </main>
   );
 }
