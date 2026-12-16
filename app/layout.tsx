@@ -87,7 +87,7 @@ export default function RootLayout({
       lang="en"
       className={`${bungee.variable} ${yellowtail.variable} ${bricolage.variable} ${gellatio.variable}`}
     >
-      <body className="min-h-dvh">
+      <body className="flex min-h-dvh flex-col [&>footer]:mt-auto">
         <SignBoard />
         {children}
         <FooterPlate />

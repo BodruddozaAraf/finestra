@@ -26,7 +26,7 @@ export default function OpengraphImage() {
           alignItems: "center",
           justifyContent: "center",
           background: "#f8be14",
-          color: "#111111",
+          color: "#000000",
           fontFamily: "Gellatio",
           fontSize: 190,
           paddingTop: 70,

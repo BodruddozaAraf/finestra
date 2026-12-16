@@ -44,7 +44,6 @@
   --reg: var(--color-plate);       /* the plate offset behind an element */
   --btn-reg: var(--color-ink);
   --rim: var(--color-plate);
-  --screen-dot: rgb(0 0 0 / 0.2);
   color-scheme: light;
 }
 
@@ -59,7 +58,6 @@
   --reg: var(--color-tin);
   --btn-reg: var(--color-tin);
   --rim: var(--color-ink);
-  --screen-dot: rgb(0 0 0 / 0.24);
   color: var(--color-ink);
 }
 
@@ -73,7 +71,6 @@
   --hair: var(--color-ink);
   --reg: var(--rim);
   --btn-reg: var(--color-ink);
-  --screen-dot: rgb(0 0 0 / 0.22);
   color: var(--color-ink);
 }
 
@@ -129,13 +126,6 @@ body {
   outline-offset: 3px;
 }
 /* ---------- the two plates ---------- */
-
-/* Halftone screen. The subject's own texture: a printed dot screen, not
-   decorative grain. Sits on named plates only, never on the whole page. */
-@utility screen-dots-coarse {
-  background-image: radial-gradient(var(--screen-dot) 32%, transparent 33%);
-  background-size: 11px 11px;
-}
 
 /* Chevron banding, the rickshaw panel's edge. Drawn with a conic gradient so
    it scales to any width without an image. --chev is the tooth colour when the
@@ -256,26 +246,14 @@ body {
 }
 
 /* ---------- the one authored moment ----------
-   The hero prints itself: the lettering lifts off the field, then the
-   portrait plate drops into place. Runs once, on load, nowhere else on the
-   page. The finished composition is the default state, so reduced motion and
+   The hero prints itself: the lettering lifts into place a line at a time.
+   Runs once, on load, nowhere else on the page. The finished composition is the default state, so reduced motion and
    no-JS both land on it directly. */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes lift-off {
     from {
       opacity: 0;
       transform: translateY(18px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  @keyframes drop-in {
-    from {
-      opacity: 0;
-      transform: translateY(-26px) rotate(-1.4deg);
     }
     to {
       opacity: 1;
@@ -297,10 +275,6 @@ body {
   }
   .paint-in > *:nth-child(4) {
     animation-delay: 390ms;
-  }
-
-  .portrait-drop {
-    animation: drop-in 700ms var(--ease-paint) 240ms backwards;
   }
 
   /* The chevron band as a running print feed: the same tile, crawling by

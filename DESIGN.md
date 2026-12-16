@@ -1,38 +1,28 @@
 # Design
 
-Prototype 1 for Finestra Bangladesh. Written from the built world, not ahead of
-it. Homepage, Products, a page per product, and About.
+The final design for Finestra Bangladesh, approved by the client in December
+2026. It covers every page: Home, Shop, a page per product, About, and the 404.
+Anything new on the site follows this file.
 
 ## The world
 
-A painted hoarding: full-width black, white and yellow bands joined at
-chevron seams, printed as a two-plate screenprint in the grammar of Dhaka's
-hand-painted rickshaw panels and cinema banner hoardings: heavy ink keylines, chevron edge
-banding, a halftone dot screen, hand lettering, and a cut-out portrait that
-breaks its own frame.
-
-Rickshaw painting is polychrome and the brand guideline authorises three
-colours, so the world is translated to two printing plates and white tin rather
-than recoloured. Black is the ink plate, Finestra Yellow the colour plate, and
-white the tin, a full third tone with bands of its own. The
-ornamental density, the border grammar, and the painted lettering all survive
-the translation; only the extra hues are dropped.
+A painted shop sign on a white wall: a yellow signboard with zigzag teeth across
+the top, a black footer whose teeth rise to meet the page, and white between
+them for the products. Heavy black keylines, sign lettering and plates printed
+slightly out of register come from Dhaka's hand-painted panels and banners.
 
 ## Colour
 
-Three tones, all from the guideline, each with a job. Yellow carries whole
-regions, never scattered accents.
+Three tones, all from the brand guideline, and no fourth. No greys, no tints, no
+faded text. Roughly 60% white, 20% yellow, 10% black, the rest photographs.
 
 | Token | Value | Role |
 | --- | --- | --- |
-| `--color-ink` | `#000000` | The ink plate: the black bands, keylines on tin, every mark on the yellow field. |
-| `--color-plate` | `#f8be14` | Finestra Yellow, the colour plate: fields, display lettering, keylines on the board, fills, stops. |
-| `--color-tin` | `#ffffff` | The tin: the white bands products and reviews sit in, and running text on black. |
+| `--color-tin` | `#ffffff` | The ground of every page. |
+| `--color-plate` | `#f8be14` | The sign, buttons, prices, the selected filter, stops on the route, offsets behind products. |
+| `--color-ink` | `#000000` | Lettering, keylines, section rules, the hero, the footer. |
 
-Those three are the whole palette: no fourth colour and no tint ramp. Depth
-comes from the halftone screen and from plate misregistration, not from greys.
-(Secondary text uses opacity on its own tone, which reads as a thinner coat of
-the same paint rather than as a grey.)
+The one exception is the Spin & Win dialog, which dims the page behind it.
 
 ### Role tokens
 
@@ -46,65 +36,42 @@ tokens, which each scope resolves:
 | `--text` | Running text: body copy, prices, notes. The body takes it. |
 | `--hair` | Keylines and rules. |
 | `--reg` | The misregistered plate behind a mount or frame. |
-| `--btn-reg` | The same behind a lozenge button: white on black and yellow, ink on white. |
-| `--rim` | The page's own contrasting mark, carried into a tin plate for its offset and focus ring, which are drawn on the band rather than on the tin. |
+| `--btn-reg` | The same behind a lozenge button: ink on white, white on yellow and on the black hero. |
+| `--rim` | The page's own contrasting mark, carried into a tin plate for its offset and focus ring, which are drawn on the surface around it. |
 
-### Three bands, one hoarding
+### Surfaces
 
-Chosen by the client in December 2026 ("Option 2: Painted Hoarding"). Every
-page is a stack of full-width bands, and each tone has a job:
+White is the default (`:root`). Two surfaces re-declare the role tokens so
+anything placed on them letters itself correctly:
 
-- **White** (`.tin-band`) carries the products and the customers: the shelf,
-  the catalogue, the product sheet, reviews, the route board.
-- **Yellow** (`.field-plate`) carries the brand: the sign, the diptych, how to
-  order, the footer. Buttons and price stickers are yellow everywhere.
-- **Black** (the page's own ground) carries the mood: every page's opening
-  band, the timeline, the closing statement.
+- `.field-plate`: yellow. The sign, the values panel, the current stop on the
+  timeline, recommendations, the Spin & Win dialog.
+- `.tin-plate`: a white mount with a keyline, for customers' screenshots.
 
-| Page | Bands, top to bottom, between the yellow sign and the yellow footer |
+Use these, not a background utility, for a yellow area. The hero and the footer
+are the only black areas; their styles are in `components/home/home.module.css`
+and `components/chrome/chrome.module.css`.
+
+| Page | Top to bottom, between the yellow sign and the black footer |
 | --- | --- |
-| Home | black hero, white shelf, yellow diptych, white reviews, black closing |
-| Shop | black intro, white catalogue |
-| Product | black route strip, white sheet, yellow how to order, white rail |
-| About | black banner, white route board, black timeline, yellow range and values, black way in |
-| 404 | black |
+| Home | full-bleed photo hero, shelf rail, two hands, reviews (once real), closing motto |
+| Shop | title, sticky filters, count and sort, grid |
+| Product | the broadside, the rest of the category, how to order |
+| About | banner, route at a glance, route stop by stop, range and values, channels |
+| 404 | message and a way back |
 
-Two neighbours never share a tone. Bands meet at a **seam** (`Seam` in
-`components/ui/Plate.tsx`): one chevron row in the upper band's colour biting
-into the lower. It sits at the top of the lower band, which names the band it
-follows. With no reviews to show, the home closing band follows the yellow
-diptych instead, and `hasReviews` picks its seam. The footer's seam is chosen
-in CSS (`.footer-seam`) from the last band in `main`.
-
-The hero portrait breaks out of the black band into the white shelf below,
-which leaves room for it (`underHero`).
-
-One mount sits on the bands: the **tin plate**, `.tin-plate`, white with an ink
-keyline and the yellow plate offset behind it, for a product or a customer's
-message. Facebook recommendations are yellow plates with ink behind.
+Sections are divided by a 3px black rule. Zigzag teeth appear in two places only:
+yellow hanging from the sign, black rising from the footer.
 
 Prices are a **sticker** (`price-sticker`): yellow, ink keyline, ink numerals.
 
-There is no light mode and no switch; the browser is told `color-scheme: dark`.
-
-Each surface re-declares the role tokens and the halftone dot locally, so
-components read the same variable names everywhere. This is the one structural
-rule to preserve: **a yellow surface is a `.field-plate`, a white section a
-`.tin-band` and a white mount a `.tin-plate`, never a background utility.**
-Headings take `--ink` from the base layer, so a heading inside a container that
-sets its own colour with a utility must sit in one of those surfaces instead.
-
-The thread on the About page's route board and timeline is `--text` (ink on
-the white band, white on the black one), so the yellow stops always show on it.
+There is one theme, light, and no switch.
 
 ### Contrast
 
-`#F8BE14` on white is 1.7:1 and is never text on white: a tin band or plate
-re-declares `--ink` as black, so nothing inside one is ever lettered yellow.
-Yellow on black is 12.3:1, so yellow carries display type, fills, and whole
-surfaces on the board. White on black (21:1) carries running text, and black
-on white (21:1) and black on yellow (12.3:1) carry every mark on the tin and on
-the field.
+Yellow on white is 1.7:1 and is never text on white. Yellow letters only black
+(12.3:1). Running text is black on white (21:1), black on yellow (12.3:1), or
+white on the black hero and footer (21:1).
 
 ## Type
 
@@ -127,31 +94,32 @@ breakpoint; that is a constraint on the type scale, not on the copy.
 
 ## Structure
 
-The plate is the only structural unit: a square panel inside a 3px keyline
-(yellow on the board, ink on the field and the tin).
-Nothing is a card. Sections are bands stacked and joined at chevron seams.
+The plate is the only structural unit: a square panel inside a 3px black keyline.
+Sections run the full width, with content starting at the left edge. The closing
+motto is the one centred piece: a single line held inside 12.5% margins, then the
+ordering note, then the button.
 
 Radii: everything square, with one documented exception. Chips and the primary
 lozenge are full pill, because a painted button on a rickshaw panel is a
 lozenge. There is no middle radius.
 
-Layout families: painted banner hero, horizontal shelf rail, framed diptych,
+Layout families: full-bleed photo hero, horizontal shelf rail, full-width diptych,
 customers' strip, route board, closing banner, footer plate, the broadside,
 and the timeline. Each is used once per page. The shelf rail appears on two
-routes; the banner hero and the diptych frame are reused on About.
+routes.
 
 The **route board** (`app/about/RouteBoard.tsx`) is the story at a glance,
 four stops across, straight under the About banner. The timeline below it
 then tells the same route in full; the two overlap on purpose for now.
 
 The **customers' strip** (`components/home/Reviews.tsx`) is social proof in
-the customers' own words: Instagram chat screenshots on white tin mounts,
+the customers' own words: Instagram chat screenshots on white mounts,
 running past as a slow strip, then Facebook recommendations, each a yellow plate
 under an ink strip (yellow mark, white words). Its heading is lettered in two
 hands, block then script, as a banner painter would set it.
 
 The **timeline** (`app/about/Timeline.tsx`) is the route board run vertically
-and in full: years lettered large as the markers, a white thread, painted
+and in full: years lettered large as the markers, a black thread, painted
 yellow stops, the stop the visitor is standing at (the website) drawn as a
 yellow field panel, and a dashed run past the last stop because the route has
 not finished.
@@ -184,25 +152,23 @@ the plate that contrasts.
 State is a mark, never a hue, so yellow stays the brand's voice instead of
 becoming a status light.
 
-- Selected filter: a filled check box.
-- Chosen frame: an underscore under the thumb, the nav's mark reused. The
-  thumb's own keyline stays solid; only the photograph inside an unchosen frame
-  is held back (faded, never greyed).
+- Selected filter: the chip fills yellow. The filter lives in the address, so
+  every filtered shelf has a link of its own.
+- Chosen frame: a yellow offset behind the thumb. Unchosen frames are not faded.
 - Sold out: a painted band struck across the plate.
 - Current route: an ink underscore under the nav word.
 
 ## Motion
 
-The hero prints itself on load: lettering lifts off the field in sequence,
-then the portrait plate drops into place. It still runs once, only there,
-written in CSS rather than driven from JavaScript, so reduced motion and a
-failed script both land on the finished page rather than on an empty one.
+The hero's lettering lifts into place a line at a time, once, on load. It is
+written in CSS, so reduced motion and a failed script both land on the finished
+page.
 
 Three things move continuously, all texture rather than a second authored
 moment:
 
-- **The chevron band** — nav, footer, and closing banner all read the one
-  shared `chevron-band` utility — crawls sideways at a steady pace, reversed
+- **The teeth** under the sign and above the footer read the one shared
+  `chevron-band` utility, which crawls sideways at a steady pace, reversed
   in direction from its first pass. It never touches a plate or a letterform,
   so it reads as the print feed running, not as a second hero.
 - **The shelf rail** creeps sideways on its own, always. The product list
@@ -220,18 +186,12 @@ moment:
 Registration snap answers a press. Product photographs do not move: they
 are in their true colour from the first frame, everywhere.
 
-The **Spin & Win badge** (`components/promo/SpinTrigger.tsx`) is pinned
-bottom-right on every page: a yellow lozenge with a small three-plate wheel,
-an ink keyline and the registration offset. On a first visit it gives one
-short wiggle about three seconds in, and never again on that device. It slides
-out of the way while the product page's order buttons or the footer are at the
-foot of the screen, and the toast rides above it below `md`. The footer
-carries a plain "Spin & Win" link to the same dialog, so it is still findable
-after the badge is put away.
+**Spin & Win** opens from the sign and from the footer, on every page. There is no
+floating badge.
 
 `prefers-reduced-motion: reduce` turns all of it off — the hero print-in, the
-chevron crawl, the rail's creep-and-drag system, the customers' strip, and the
-Spin & Win nudge — each gated behind the same media query in CSS or
+chevron crawl, the rail's creep-and-drag system, and the
+customers' strip — each gated behind the same media query in CSS or
 JavaScript. The rail still scrolls by hand under reduced motion (trackpad,
 touch, scrollbar), just without the auto-creep or the custom drag, and the
 customers' strip becomes a plain row that scrolls by hand.
@@ -240,9 +200,8 @@ customers' strip becomes a plain row that scrolls by hand.
 
 Every photograph is shown as it is, in true colour, with no screen, tint, or
 black-and-white treatment: a customer has to see a product's real colour
-before ordering it, and the brand's own photographs carry the mood. Product
-shots sit on white tin plates; the hero (white keyline, yellow plate behind) and
-diptych (ink keyline, white plate behind) carry Finestra's own photographs. Every homepage image resolves through
+before ordering it. Product photographs sit inside a black keyline. The hero fills
+its whole section, hands to the right and words on the dark side. Every homepage image resolves through
 `lib/images.ts`, a single swap point. Review screenshots are the customers'
 own and are never altered.
 

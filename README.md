@@ -17,7 +17,14 @@ The site takes no orders and no payments. Every product page ends by handing the
 customer to the shop's inbox — Instagram, then WhatsApp, then Facebook — and
 every one of those links resolves through `lib/contact.ts`.
 
-## Project status (2026-09-20)
+## Design status (2026-12-16)
+
+The client approved the final design: white ground, yellow sign, black lettering
+and footer, on every page. `DESIGN.md` describes it. It is on the
+`client-preview` branch and is not live yet: it goes to `main` once the client
+has sent the reviews and the remaining content.
+
+## Project history (2026-09-20)
 
 Three design concepts were built in parallel, each on its own branch off
 `main`: `prototype-1` (Rickshaw Cinema), `prototype-2` (Kacha Bazar),
