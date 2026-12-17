@@ -2,8 +2,7 @@ import { PlaceholderTag } from "@/components/ui/PlaceholderTag";
 import type { Milestone } from "@/lib/journey";
 
 /**
- * The route, stop by stop: the route board above it run vertically and in
- * full. An ink thread carries painted yellow stops; the year is the marker,
+ * The route, stop by stop, run vertically. An ink thread carries painted yellow stops; the year is the marker,
  * lettered large. On phones the year sits over its stop; from md it moves
  * into a column of its own on the left, the way a banner painter sets a date
  * against a panel.

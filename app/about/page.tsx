@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { CHANNEL_MARKS, CHANNELS, OUTBOUND } from "@/lib/contact";
 import { FANDOMS, RANGE, VALUES, milestones } from "@/lib/journey";
 import { SITE_URL } from "@/lib/site";
-import { RouteBoard } from "./RouteBoard";
+import { Team } from "./Team";
 import { Timeline } from "./Timeline";
 
 export const metadata: Metadata = {
@@ -16,10 +16,10 @@ export const metadata: Metadata = {
 
 /**
  * The brand's journey, told the way the rest of the site talks: a painted
- * banner, the route at a glance and then stop by stop, what is on the shelf and what the brand
- * holds to, and the way into the shop. Every fact on it comes from
+ * banner, the route stop by stop, the team, what is on the shelf and what the
+ * brand holds to, and the way into the shop. The facts come from
  * lib/journey.ts, which says where each one came from and what is still a
- * placeholder.
+ * placeholder, and the people from lib/team.ts.
  */
 export default function AboutPage() {
   return (
@@ -35,7 +35,6 @@ export default function AboutPage() {
       />
 
       <AboutBanner />
-      <RouteBoard />
 
       <section
         aria-labelledby="route-heading"
@@ -46,12 +45,13 @@ export default function AboutPage() {
             id="route-heading"
             className="banner text-[1.9rem] leading-none tracking-[-0.02em] sm:text-[2.6rem]"
           >
-            The route, stop by stop
+            The route so far
           </h2>
           <Timeline stops={milestones} />
         </div>
       </section>
 
+      <Team />
       <ShelfAndValues />
       <WayIn />
     </main>

@@ -23,9 +23,8 @@
  * TODO, ask the client:
  * 1. When did the Instagram shop (@finestrabangladesh) open, and when did
  *    ordering by DM start? Was it there from 2018, as a clothing shop?
- * 2. Who founded Finestra, and are they happy to be named or pictured? A
- *    line or two in their own words about why they started it would make
- *    the hero.
+ * 2. A line or two in the founder's own words about why he started it would
+ *    make the hero. (Who he is, and the team, are in lib/team.ts.)
  * 3. When did delivery go nationwide (beyond Dhaka), if it was ever not?
  * 4. When did key rings and wallets join the range?
  * 5. When did the first anime piece go on sale, and which series was it?
