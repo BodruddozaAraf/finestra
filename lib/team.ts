@@ -16,7 +16,7 @@ export type TeamMember = {
   photo?: string;
 };
 
-/** The founder leads; the page gives the first entry the large frame. */
+/** In the client's order. The founder leads: the first entry gets the large frame. */
 export const TEAM: TeamMember[] = [
   {
     name: "Md. Aqib Ahnaf",
@@ -24,23 +24,23 @@ export const TEAM: TeamMember[] = [
     bio: "Aqib founded Finestra on 31 October 2018. He leads its overall direction, business development and day-to-day management.",
   },
   {
-    name: "Mohammed Shimul Kabir",
-    role: "Operations & Moderation",
-    bio: "Shimul works closely with the founder to oversee daily operations, customer engagement and business activities.",
-  },
-  {
-    name: "Fardeen Khan",
-    role: "Business Associate",
-    bio: "Fardeen is part of the team driving Finestra forward, contributing to its business growth and the development of new opportunities.",
-  },
-  {
     name: "Mohammad Sayeem Khan",
     role: "Business Associate",
     bio: "Sayeem is a valued part of Finestra's journey, working alongside the team to support the company's progress and help turn new ideas into opportunities for growth.",
   },
   {
+    name: "Mohammed Shimul Kabir",
+    role: "Operations & Moderation",
+    bio: "Shimul works closely with the founder to oversee daily operations, customer engagement and business activities.",
+  },
+  {
     name: "Bodruddoza Araf",
     role: "Web Developer & SEO Specialist",
     bio: "Bodruddoza built Finestra's website and now works on its search engine optimisation, helping more people discover the brand online.",
+  },
+  {
+    name: "Fardeen Khan",
+    role: "Business Associate",
+    bio: "Fardeen is part of the team driving Finestra forward, contributing to its business growth and the development of new opportunities.",
   },
 ];

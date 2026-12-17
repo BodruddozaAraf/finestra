@@ -12,7 +12,7 @@ export function FooterPlate() {
 
       <div className="grid gap-8 px-4 pt-14 pb-10 sm:px-7 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <p className="logo text-[2.8rem] leading-none text-[var(--color-plate)]">
+          <p className="logo text-[2.8rem] leading-none text-[var(--color-tin)]">
             Finestra
           </p>
           <p className="mt-3 max-w-[38ch] text-[0.95rem] leading-relaxed">
