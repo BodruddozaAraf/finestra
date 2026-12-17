@@ -182,10 +182,15 @@ export function ProductBroadside({ product }: { product: Product }) {
                     action="Ask about this piece on"
                     note="This one is not on the shelf at the moment. Message the shop to be told when it is back."
                     productName={product.name}
+                    productId={product.id}
                     options={chosen}
                   />
                 ) : (
-                  <ContactPlate productName={product.name} options={chosen} />
+                  <ContactPlate
+                    productName={product.name}
+                    productId={product.id}
+                    options={chosen}
+                  />
                 )}
               </div>
             </div>

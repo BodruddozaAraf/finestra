@@ -14,6 +14,7 @@ import {
   InstagramLogo,
   WhatsappLogo,
 } from "@phosphor-icons/react/dist/ssr";
+import { SITE_URL } from "@/lib/site";
 
 export type Channel = {
   id: "instagram" | "whatsapp" | "facebook";
@@ -38,17 +39,30 @@ export function whatsappHref(message?: string) {
 
 /**
  * The shop's own wording for a question about one piece, supplied by the
- * client: "Can I know more about this product: [Product Name]?"
+ * client: "Can I know more about this product: [Product Name]?" Given the
+ * product's id, its page link follows on a line of its own, so the shop can
+ * open the exact piece and the chat app can find the link to preview.
  */
-export function productEnquiry(name: string) {
-  return `Can I know more about this product: ${name.trim()}?`;
+export function productEnquiry(name: string, id?: string) {
+  const question = `Can I know more about this product: ${name.trim()}?`;
+  return id ? `${question}\n${SITE_URL}/products/${id}` : question;
+}
+
+/**
+ * A Messenger link to the shop's page with a message attached. `text` is in
+ * Meta's m.me documentation, but Meta does not promise it lands in the message
+ * box on every device, so the product page copies the enquiry as well.
+ */
+export function messengerHref(message: string) {
+  return `https://m.me/FinestraBangladesh?text=${encodeURIComponent(message)}`;
 }
 
 /**
  * Instagram's DM link. Instagram takes no pre-typed text the way wa.me does,
  * so the product page copies the enquiry to the clipboard before opening it.
  * ig.me/m/<handle> is Meta's documented link that opens the conversation with
- * an account directly, in the app on a phone and on the web elsewhere.
+ * an account directly. Meta documents it for the phone apps only; in a desktop
+ * browser it redirects to instagram.com, which asks for a login first.
  */
 export const INSTAGRAM_DM = "https://ig.me/m/finestrabangladesh";
 

@@ -7,6 +7,7 @@ import {
   INSTAGRAM_DM,
   OUTBOUND,
   CHANNELS,
+  messengerHref,
   productEnquiry,
   whatsappHref,
 } from "@/lib/contact";
@@ -23,15 +24,17 @@ import {
  * delivery time, no delivery charge, no payment method.
  *
  * Given a product, the plate starts the conversation for the customer:
- * WhatsApp opens with the shop's enquiry already typed, and Instagram, which
- * takes no typed text in a link, gets the same enquiry copied to the
- * clipboard on the way out, with a slip saying so. Without one, both are the
- * plain links the footer uses.
+ * WhatsApp opens with the shop's enquiry and the product's link already typed.
+ * Messenger is sent the same text in its link. Instagram takes no typed text in
+ * a link, so the enquiry is copied to the clipboard on the way out, with a slip
+ * saying so; Messenger gets the copy too, in case its box opens empty. Without
+ * a product, all three are the plain links the footer uses.
  */
 export function ContactPlate({
   action = "Order on",
   note = "Send the shop the name of the piece and the options you want.",
   productName,
+  productId,
   options = [],
   className = "",
 }: {
@@ -39,6 +42,8 @@ export function ContactPlate({
   note?: string;
   /** The piece being asked about, for the pre-written enquiry. */
   productName?: string;
+  /** Its id, for the product page link sent with the enquiry. */
+  productId?: string;
   /** Option labels the customer has chosen, e.g. ["Black"], named in the enquiry. */
   options?: string[];
   className?: string;
@@ -46,6 +51,7 @@ export function ContactPlate({
   const enquiry = productName
     ? productEnquiry(
         options.length ? `${productName.trim()} (${options.join(", ")})` : productName,
+        productId,
       )
     : undefined;
 
@@ -53,6 +59,7 @@ export function ContactPlate({
     if (!enquiry) return href;
     if (id === "whatsapp") return whatsappHref(enquiry);
     if (id === "instagram") return INSTAGRAM_DM;
+    if (id === "facebook") return messengerHref(enquiry);
     return href;
   };
 
@@ -60,9 +67,16 @@ export function ContactPlate({
   // (a new tab, or the Instagram app) carries on afterwards, so no popup
   // blocker is involved and the clipboard write starts while the page still
   // has focus.
-  const onInstagram = enquiry
-    ? () => copyWithToast(enquiry, "Product name copied. Paste it in the DM")
-    : undefined;
+  const copyFor = (id: (typeof CHANNELS)[number]["id"]) => {
+    if (!enquiry || id === "whatsapp") return undefined;
+    return () =>
+      copyWithToast(
+        enquiry,
+        id === "instagram"
+          ? "Message copied. Paste it in the DM"
+          : "Message copied. Paste it if the chat opens empty",
+      );
+  };
 
   return (
     <div className={className}>
@@ -79,7 +93,7 @@ export function ContactPlate({
             <div
               key={c.id}
               className="contents"
-              onClick={c.id === "instagram" ? onInstagram : undefined}
+              onClick={copyFor(c.id)}
             >
               <LozengeLink
                 href={hrefFor(c.id, c.href)}
