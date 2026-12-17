@@ -10,10 +10,13 @@ import { taka, type Product } from "@/lib/catalogue";
 export function ProductPlate({
   product,
   eager = false,
+  heading: Heading = "h2",
 }: {
   product: Product;
   /** For the first row, which is on screen as the page opens. */
   eager?: boolean;
+  /** One level under whatever titles the grid. */
+  heading?: "h2" | "h3";
 }) {
   const shot = product.image;
 
@@ -41,9 +44,9 @@ export function ProductPlate({
       </div>
 
       <div className="flex flex-1 flex-col items-start justify-between gap-3 px-3 py-3 sm:flex-row sm:items-center sm:px-4 sm:py-4">
-        <h2 className="banner text-[0.78rem] leading-tight [overflow-wrap:anywhere] sm:text-[0.95rem]">
+        <Heading className="banner text-[0.78rem] leading-tight [overflow-wrap:anywhere] sm:text-[0.95rem]">
           {product.name}
-        </h2>
+        </Heading>
         <p className="price-sticker text-[0.85rem] sm:text-[0.95rem]">
           {taka(product.price)}
         </p>

@@ -62,7 +62,7 @@ export default function AboutPage() {
 function AboutBanner() {
   return (
     <section>
-      <div className="px-4 pt-14 pb-14 sm:px-7 sm:pt-20 sm:pb-20">
+      <div className="px-4 pt-14 pb-14 text-center sm:px-7 sm:pt-20 sm:pb-20">
         <div className="paint-in">
           <h1 className="banner text-[2.1rem] leading-[0.94] tracking-[-0.025em] sm:text-[3.2rem] md:text-[4rem] lg:text-[4.6rem]">
             <span className="block">Built one message</span>
@@ -73,7 +73,7 @@ function AboutBanner() {
             Eat your veggies and style up
           </p>
 
-          <p className="mt-6 max-w-[54ch] text-[1.02rem] leading-relaxed sm:text-[1.1rem]">
+          <p className="mx-auto mt-6 max-w-[54ch] text-pretty text-[1.02rem] leading-relaxed sm:text-[1.1rem]">
             Finestra is a men&apos;s accessories brand from Bangladesh. It
             started in 2018 as a clothing label, found its feet in rings,
             bracelets, and pendants, and now keeps the characters its customers
@@ -171,19 +171,19 @@ function WayIn() {
     <section className="border-t-[3px] border-[var(--hair)]"
       aria-labelledby="way-in-heading"
     >
-      <div className="px-4 py-16 sm:px-7 sm:py-24">
+      <div className="px-4 py-16 text-center sm:px-7 sm:py-24">
         <h2
           id="way-in-heading"
-          className="banner max-w-[16ch] text-balance text-[2.1rem] leading-[0.95] tracking-[-0.025em] sm:text-[3.4rem] md:text-[4.2rem]"
+          className="banner mx-auto max-w-[16ch] text-balance text-[2.1rem] leading-[0.95] tracking-[-0.025em] sm:text-[3.4rem] md:text-[4.2rem]"
         >
           Come find us in the inbox
         </h2>
-        <p className="mt-5 max-w-[46ch] text-[1.02rem] leading-relaxed">
+        <p className="mx-auto mt-5 max-w-[46ch] text-balance text-[1.02rem] leading-relaxed">
           Orders happen in a message. Pick a piece on the shelf, then send it to
           the shop wherever you already are.
         </p>
 
-        <ul className="mt-9 flex flex-wrap gap-x-5 gap-y-6">
+        <ul className="mt-9 flex flex-wrap justify-center gap-x-5 gap-y-6">
           {CHANNELS.map((c) => {
             const Mark = CHANNEL_MARKS[c.id];
             return (

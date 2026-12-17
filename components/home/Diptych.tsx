@@ -19,12 +19,12 @@ const PANES = [
  * side by side in one frame, edge to edge, divided by a single rule. */
 export function Diptych() {
   return (
-    <section>
+    <div>
       <div className="border-y-[3px] border-black">
         <div className="border-b-[3px] border-black px-4 py-7 sm:px-7 sm:py-9">
-          <h2 className="banner text-[1.85rem] leading-[1.02] tracking-[-0.02em] sm:text-[2.7rem]">
+          <h3 className="banner text-[1.85rem] leading-[1.02] tracking-[-0.02em] sm:text-[2.7rem]">
             Two hands, one shelf
-          </h2>
+          </h3>
         </div>
         <div className="grid md:grid-cols-2">
           {PANES.map((pane) => (
@@ -39,9 +39,9 @@ export function Diptych() {
                 />
               </div>
               <div className="px-4 py-7 sm:px-7 sm:py-9">
-                <h3 className="banner text-[1.15rem] leading-tight sm:text-[1.35rem]">
+                <h4 className="banner text-[1.15rem] leading-tight sm:text-[1.35rem]">
                   {pane.title}
-                </h3>
+                </h4>
                 <p className="mt-3 max-w-[48ch] leading-relaxed">
                   {pane.body}
                 </p>
@@ -50,6 +50,6 @@ export function Diptych() {
           ))}
         </div>
       </div>
-    </section>
+    </div>
   );
 }

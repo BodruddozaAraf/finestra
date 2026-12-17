@@ -1,7 +1,7 @@
 import { HeroBanner } from "@/components/home/HeroBanner";
 import { ShelfRail } from "@/components/home/ShelfRail";
-import { Diptych } from "@/components/home/Diptych";
-import { Reviews } from "@/components/home/Reviews";
+import { BestSellers, NewArrivals } from "@/components/home/ProductRow";
+import { WhyFinestra } from "@/components/home/WhyFinestra";
 import { ClosingBanner } from "@/components/home/ClosingBanner";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { CHANNELS } from "@/lib/contact";
@@ -38,11 +38,9 @@ export default function HomePage() {
       />
       <HeroBanner />
       <ShelfRail />
-      <Diptych />
-      {/* Proof after the pitch: the shelf and the brand's position first,
-          then customers saying it held up, then the way in. The story lives
-          on /about. */}
-      <Reviews />
+      <BestSellers />
+      <NewArrivals />
+      <WhyFinestra />
       <ClosingBanner />
     </main>
   );
