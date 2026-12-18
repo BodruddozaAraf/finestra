@@ -6,10 +6,7 @@ import { ReviewsMarquee } from "./ReviewsMarquee";
  * keeps in its "Finestra Fam" Instagram highlight. The last part of the Why
  * Finestra section.
  *
- * Every entry comes from lib/reviews.ts. Until the client sends the real
- * material that file holds only placeholders, which a production build drops;
- * with nothing real to show, nothing is rendered at all rather than an empty
- * strip.
+ * Every entry comes from lib/reviews.ts.
  */
 export function Reviews() {
   if (reviewScreenshots.length === 0) return null;
