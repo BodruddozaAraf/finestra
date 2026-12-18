@@ -78,7 +78,7 @@ export function StallReel({ stalls }: { stalls: Stall[] }) {
           <li className="flex w-[78vw] max-w-[440px] shrink-0 snap-start flex-col justify-end self-stretch pb-14 md:w-[400px]">
             <p className="banner text-[0.85rem] uppercase">The stalls</p>
             <h3 className="banner mt-3 text-[2.6rem] leading-[0.92] tracking-[-0.025em] sm:text-[3.6rem]">
-              Six tables, one yellow banner
+              Tables, banners and a lot of yellow
             </h3>
             <p className="mt-5 max-w-[34ch] text-[1.02rem] leading-relaxed">
               Campus fairs and club nights, most of them shared with our stall

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { LozengeLink } from "@/components/ui/Lozenge";
 import { useEffect, useRef, useState } from "react";
 import { taka, type Product } from "@/lib/catalogue";
 
@@ -41,7 +42,7 @@ export function ProductRail({
 }: {
   title: string;
   products: Product[];
-  more?: { href: string; label: string };
+  more?: { href: string; label: string; tone?: "field" | "tin" | "ink" };
   className?: string;
 }) {
   const railRef = useRef<HTMLUListElement>(null);
@@ -264,12 +265,13 @@ export function ProductRail({
           {title}
         </h2>
         {more && (
-          <Link
+          <LozengeLink
             href={more.href}
-            className="banner text-[0.78rem] uppercase leading-none underline decoration-[3px] underline-offset-[6px]"
+            tone={more.tone ?? "field"}
+            className="px-7 py-3.5 text-[0.85rem]"
           >
             {more.label}
-          </Link>
+          </LozengeLink>
         )}
       </div>
 

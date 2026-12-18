@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { LozengeLink } from "@/components/ui/Lozenge";
 import { ProductPlate } from "@/components/products/ProductPlate";
 import type { Product } from "@/lib/catalogue";
 import { BEST_SELLER_IDS, NEW_ARRIVALS_COLLECTION, SHELF_ROW } from "@/lib/home";
@@ -33,6 +33,8 @@ export async function NewArrivals() {
       more={{
         href: `/products?collection=${NEW_ARRIVALS_COLLECTION}`,
         label: "All anime pieces",
+        // The yellow button would vanish on the yellow field.
+        tone: "tin",
       }}
       className="field-plate border-y-[3px] border-[var(--hair)]"
     />
@@ -50,7 +52,7 @@ function ProductRow({
   id: string;
   title: string;
   products: Product[];
-  more: { href: string; label: string };
+  more: { href: string; label: string; tone?: "field" | "tin" | "ink" };
   className: string;
 }) {
   if (products.length === 0) return null;
@@ -65,12 +67,13 @@ function ProductRow({
           >
             {title}
           </h2>
-          <Link
+          <LozengeLink
             href={more.href}
-            className="banner text-[0.78rem] uppercase leading-none underline decoration-[3px] underline-offset-[6px]"
+            tone={more.tone ?? "field"}
+            className="px-7 py-3.5 text-[0.85rem]"
           >
             {more.label}
-          </Link>
+          </LozengeLink>
         </div>
         <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-6 lg:grid-cols-4">
           {products.map((p) => (

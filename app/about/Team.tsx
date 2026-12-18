@@ -1,14 +1,26 @@
 import Image from "next/image";
 import { User } from "@phosphor-icons/react/dist/ssr";
-import { TEAM, type TeamMember } from "@/lib/team";
+import { TEAM, TEAM_ROWS, type TeamMember } from "@/lib/team";
 
 /**
- * The team: the founder in a large frame, then everyone else as equals in a
- * row beneath. On phones each person is a small portrait beside their name
- * with the words under both, so five people don't become five full screens.
+ * The team as a tree, narrow at the top: the founder alone, then two, then two
+ * spread wider, each row centred. An ink trunk runs down the middle, between
+ * the pairs, and branches across to each person on the row below.
+ *
+ * Each row sets its own card width (--w) and gap (--g); the branch across a
+ * row is drawn from those, centre to centre.
  */
+const ROW_SIZES = [
+  // The founder.
+  "[--w:11rem] sm:[--w:17rem] lg:[--w:19rem] [--g:0rem]",
+  // Then the rows of two, each spread a little wider than the one above.
+  "[--w:9.5rem] sm:[--w:14rem] lg:[--w:15rem] [--g:1rem] sm:[--g:3rem] lg:[--g:5rem]",
+  "[--w:9.5rem] sm:[--w:14rem] lg:[--w:15rem] [--g:1.5rem] sm:[--g:7rem] lg:[--g:13rem]",
+];
+
 export function Team() {
-  const [founder, ...others] = TEAM;
+  let from = 0;
+  const rows = TEAM_ROWS.map((n) => TEAM.slice(from, (from += n)));
 
   return (
     <section
@@ -23,50 +35,84 @@ export function Team() {
           The team
         </h2>
 
-        <article className="mt-10 grid grid-cols-[7rem_1fr] items-center gap-x-5 gap-y-4 sm:grid-cols-[16rem_1fr] sm:gap-x-10 lg:grid-cols-[20rem_1fr]">
-          <Portrait member={founder} sizes="(min-width: 1024px) 320px, (min-width: 640px) 256px, 112px" />
-          <div>
-            <h3 className="banner text-[1.3rem] leading-[1.05] tracking-[-0.02em] sm:text-[2.2rem] lg:text-[2.8rem]">
-              {founder.name}
-            </h3>
-            <p className="mt-2 font-semibold leading-snug sm:mt-3 sm:text-[1.15rem]">
-              {founder.role}
-            </p>
-            <p className="mt-5 hidden max-w-[46ch] text-[1.1rem] leading-relaxed sm:block">
-              {founder.bio}
-            </p>
-          </div>
-          <p className="col-span-2 leading-relaxed sm:hidden">{founder.bio}</p>
-        </article>
-
-        <ul className="mt-12 grid gap-x-7 gap-y-11 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4">
-          {others.map((m) => (
-            <li
-              key={m.name}
-              className="grid grid-cols-[7rem_1fr] content-start items-center gap-x-5 gap-y-4 sm:grid-cols-1"
-            >
-              <Portrait member={m} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 112px" />
-              <div className="sm:mt-2">
-                <h3 className="banner text-[1.1rem] leading-[1.1] sm:text-[1.2rem]">
-                  {m.name}
-                </h3>
-                <p className="mt-2 font-semibold leading-snug">{m.role}</p>
-              </div>
-              <p className="col-span-full max-w-[46ch] leading-relaxed">
-                {m.bio}
-              </p>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-10 sm:mt-14">
+          {rows.map((row, r) => {
+            const top = r === 0;
+            const more = r < rows.length - 1;
+            return (
+              <ul
+                key={r}
+                className={`relative flex items-stretch justify-center gap-x-[var(--g)] ${top ? "" : "pt-12"} ${ROW_SIZES[Math.min(r, ROW_SIZES.length - 1)]}`}
+              >
+                {!top && (
+                  <>
+                    {/* The trunk down from the row above, and the branch
+                        across this one, centre to centre. */}
+                    <span
+                      aria-hidden
+                      className="absolute left-1/2 top-0 h-6 w-[3px] -translate-x-1/2 bg-[var(--color-ink)]"
+                    />
+                    {row.length > 1 && (
+                      <span
+                        aria-hidden
+                        className="absolute left-1/2 top-6 h-[3px] w-[calc(var(--w)+var(--g)+3px)] -translate-x-1/2 bg-[var(--color-ink)]"
+                      />
+                    )}
+                  </>
+                )}
+                {more && !top && (
+                  // The trunk carries on down between the pair to the next row.
+                  <span
+                    aria-hidden
+                    className="absolute bottom-0 left-1/2 top-6 w-[3px] -translate-x-1/2 bg-[var(--color-ink)]"
+                  />
+                )}
+                {row.map((m) => (
+                  <li
+                    key={m.name}
+                    className={`relative w-[var(--w)] text-center ${top ? "" : "before:absolute before:-top-6 before:left-1/2 before:h-6 before:w-[3px] before:-translate-x-1/2 before:bg-[var(--color-ink)]"}`}
+                  >
+                    <Member member={m} lead={top} />
+                  </li>
+                ))}
+              </ul>
+            );
+          })}
+        </div>
       </div>
     </section>
+  );
+}
+
+function Member({ member, lead }: { member: TeamMember; lead: boolean }) {
+  return (
+    // White behind the words so the trunk passes behind them, not through.
+    <div className="bg-[var(--ground)] pb-2">
+      <Portrait
+        member={member}
+        sizes={lead ? "(min-width: 1024px) 304px, (min-width: 640px) 272px, 176px" : "(min-width: 1024px) 240px, (min-width: 640px) 224px, 152px"}
+      />
+      <h3
+        className={`banner mt-4 leading-[1.08] tracking-[-0.015em] ${lead ? "text-[1.3rem] sm:text-[1.9rem]" : "text-[1rem] sm:text-[1.2rem]"}`}
+      >
+        {member.name}
+      </h3>
+      <p className="mt-1.5 text-[0.9rem] font-semibold leading-snug sm:text-[1rem]">
+        {member.role}
+      </p>
+      <p
+        className={`mx-auto mt-3 leading-relaxed ${lead ? "max-w-[34ch] text-[0.95rem] sm:text-[1.02rem]" : "text-[0.85rem] sm:text-[0.95rem]"}`}
+      >
+        {member.bio}
+      </p>
+    </div>
   );
 }
 
 /** A 4:5 frame: the photo, or a silhouette on yellow until there is one. */
 function Portrait({ member, sizes }: { member: TeamMember; sizes: string }) {
   return (
-    <div className="relative aspect-[4/5] w-full overflow-hidden border-[3px] border-[var(--color-ink)] bg-[var(--color-plate)]">
+    <div className="relative mx-auto aspect-[4/5] w-[78%] overflow-hidden sm:w-[70%] border-[3px] border-[var(--color-ink)] bg-[var(--color-plate)]">
       {member.photo ? (
         <Image
           src={member.photo}

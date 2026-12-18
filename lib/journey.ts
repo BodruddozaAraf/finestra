@@ -14,27 +14,8 @@
  * - Tagline "Eat your veggies and style up"; statement "Visualize. Stylize.
  *   Execute."; values individuality, creativity, quality, accessibility,
  *   evolution. (Brand guideline.)
- *
- * Everything marked `placeholder: true` is INVENTED to fill out the timeline
- * and must be confirmed or replaced by the client. Placeholders show in
- * development with a PLACEHOLDER tag and are dropped from production builds
- * (lib/placeholder.ts), so the live page only ever tells the true stops.
- *
- * TODO, ask the client:
- * 1. When did the Instagram shop (@finestrabangladesh) open, and when did
- *    ordering by DM start? Was it there from 2018, as a clothing shop?
- * 2. A line or two in the founder's own words about why he started it would
- *    make the hero. (Who he is, and the team, are in lib/team.ts.)
- * 3. When did delivery go nationwide (beyond Dhaka), if it was ever not?
- * 4. When did key rings join the range? (No wallets on the site: the
- *    client had them taken off in December 2026.)
- * 5. When did the first anime piece go on sale, and which series was it?
- * 6. Any other moments worth a stop: a first sell-out, a collaboration, a
- *    pop-up or market stall, a follower milestone they will stand behind.
- * 7. Is it all right to say "cash on delivery" on the site? PRODUCT.md
- *    currently rules out naming a payment method, so this page doesn't.
- * 8. A real photograph for the page (the team, the packing table, the first
- *    stock) would replace a lot of words.
+ * - Wallets were taken off the shelf in December 2026 and appear only as
+ *   coming soon, in the "Next" stop (client, 18 December 2026).
  */
 
 import { withoutPlaceholdersInProduction } from "./placeholder";
@@ -44,6 +25,8 @@ export type Milestone = {
   when: string;
   title: string;
   body: string;
+  /** A small ink tag beside the title, e.g. "Wallets coming soon". */
+  soon?: string;
   /** The stop the visitor is standing at: drawn as a yellow panel. */
   current?: boolean;
   /** Invented or undated; never shown in production. */
@@ -57,27 +40,9 @@ const MILESTONES: Milestone[] = [
     body: "Finestra started on 31 October 2018 as a clothing brand, with the ambition of building a fashion identity of its own.",
   },
   {
-    when: "2019",
-    title: "The shop moves into the inbox",
-    body: "Instagram became the shop window as @finestrabangladesh, and ordering became a conversation: pick a piece, send a message, settle the details in the DM.",
-    placeholder: true,
-  },
-  {
     when: "2020",
     title: "Moved to men's accessories",
     body: "The range narrowed from clothing to rings, bracelets, and pendants, and the brand found the thing it was best at.",
-  },
-  {
-    when: "2022",
-    title: "Delivering across Bangladesh",
-    body: "Orders started going out well beyond Dhaka, so a customer anywhere in the country could wear what they saw in the feed.",
-    placeholder: true,
-  },
-  {
-    when: "2024",
-    title: "Key rings join",
-    body: "Everyday carry came onto the shelf beside the jewellery, starting with key rings.",
-    placeholder: true,
   },
   {
     when: "2026",
@@ -92,8 +57,9 @@ const MILESTONES: Milestone[] = [
   },
   {
     when: "Next",
-    title: "Belts and everyday essentials",
-    body: "The plan is a fuller men's lifestyle range, with fan collections continuing alongside it.",
+    title: "Wallets, belts and everyday essentials",
+    soon: "Wallets coming soon",
+    body: "Wallets are next on the shelf, then belts, on the way to a fuller men's lifestyle range, with fan collections continuing alongside it.",
   },
 ];
 

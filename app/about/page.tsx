@@ -42,15 +42,7 @@ export default function AboutPage() {
         aria-labelledby="route-heading"
         className="border-t-[3px] border-[var(--hair)]"
       >
-        <div className="max-w-[1156px] px-4 py-14 sm:px-7 sm:py-20">
-          <h2
-            id="route-heading"
-            className="banner text-[1.9rem] leading-none tracking-[-0.02em] sm:text-[2.6rem]"
-          >
-            The route so far
-          </h2>
-          <Timeline stops={milestones} />
-        </div>
+        <Timeline stops={milestones} />
       </section>
 
       <InPerson />

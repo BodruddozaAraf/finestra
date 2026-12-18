@@ -1,12 +1,12 @@
 import { LozengeLink } from "@/components/ui/Lozenge";
 import { CountUp } from "@/components/events/CountUp";
 import { StallSlideshow } from "@/components/events/StallSlideshow";
-import { SPONSORSHIPS, STALLS } from "@/lib/events";
+import { SPONSORSHIPS, STALLS, STALLS_RUN } from "@/lib/events";
 
 /** The stalls running in a frame, the count, and the way to the rest on /about. */
 export function InPersonTeaser() {
   return (
-    <div className="grid border-b-[3px] border-black md:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] border-b-[3px] border-black md:grid-cols-2">
       <div className="aspect-[4/3] border-b-[3px] border-black md:aspect-auto md:border-b-0 md:border-r-[3px]">
         <StallSlideshow stalls={STALLS} />
       </div>
@@ -22,11 +22,11 @@ export function InPersonTeaser() {
           <div className="flex flex-col-reverse">
             <dt className="banner mt-1 text-[0.75rem] uppercase">Stalls run</dt>
             <dd className="banner text-[3rem] leading-[0.85] tracking-[-0.03em]">
-              <CountUp to={STALLS.length} />
+              <CountUp to={STALLS_RUN} />
             </dd>
           </div>
           <div className="flex flex-col-reverse">
-            <dt className="banner mt-1 text-[0.75rem] uppercase">Events backed</dt>
+            <dt className="banner mt-1 text-[0.75rem] uppercase">Events sponsored</dt>
             <dd className="banner text-[3rem] leading-[0.85] tracking-[-0.03em]">
               <CountUp to={SPONSORSHIPS.length} />
             </dd>

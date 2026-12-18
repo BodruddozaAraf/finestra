@@ -65,9 +65,9 @@ export type Product = {
   frames: Photo[];
 };
 
-/** A price the way the shop writes it: 300.00৳. */
+/** A price the way the shop writes it: ৳300.00. */
 export const taka = (n: number) =>
-  `${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}৳`;
+  `৳${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 /**
  * Other products for the rail at the foot of a product page: the same category

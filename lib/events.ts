@@ -124,5 +124,11 @@ export const HOSTS = [
 ].filter((h, i, all) => all.indexOf(h) === i);
 
 /** What an organiser's WhatsApp message starts as. */
+/**
+ * Stalls run in all, as the client counts them (December 2026). More than the
+ * photographs in STALLS, which are only the ones with a picture to show.
+ */
+export const STALLS_RUN = 9;
+
 export const EVENT_ENQUIRY =
   "Hi Finestra, I'd like to talk about a stall or sponsorship for our event.";

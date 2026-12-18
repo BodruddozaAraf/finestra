@@ -16,7 +16,10 @@ export type TeamMember = {
   photo?: string;
 };
 
-/** In the client's order. The founder leads: the first entry gets the large frame. */
+/**
+ * The tree, top down: the founder alone, then Sayeem and Fardeen, then Araf
+ * and Shimul (TEAM_ROWS). The client set this order in December 2026.
+ */
 export const TEAM: TeamMember[] = [
   {
     name: "Md. Aqib Ahnaf",
@@ -29,9 +32,9 @@ export const TEAM: TeamMember[] = [
     bio: "Sayeem is a valued part of Finestra's journey, working alongside the team to support the company's progress and help turn new ideas into opportunities for growth.",
   },
   {
-    name: "Mohammed Shimul Kabir",
-    role: "Operations & Moderation",
-    bio: "Shimul works closely with the founder to oversee daily operations, customer engagement and business activities.",
+    name: "Fardeen Khan",
+    role: "Business Associate",
+    bio: "Fardeen is part of the team driving Finestra forward, contributing to its business growth and the development of new opportunities.",
   },
   {
     name: "Bodruddoza Araf",
@@ -39,8 +42,11 @@ export const TEAM: TeamMember[] = [
     bio: "Bodruddoza built Finestra's website and now works on its search engine optimisation, helping more people discover the brand online.",
   },
   {
-    name: "Fardeen Khan",
-    role: "Business Associate",
-    bio: "Fardeen is part of the team driving Finestra forward, contributing to its business growth and the development of new opportunities.",
+    name: "Mohammed Shimul Kabir",
+    role: "Operations & Moderation",
+    bio: "Shimul works closely with the founder to oversee daily operations, customer engagement and business activities.",
   },
 ];
+
+/** How many people stand on each row of the tree, top down. */
+export const TEAM_ROWS = [1, 2, 2];

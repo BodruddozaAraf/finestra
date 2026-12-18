@@ -1,11 +1,9 @@
 import Link from "next/link";
-import { Diptych } from "./Diptych";
 import { InPersonTeaser } from "./InPersonTeaser";
 import { Reviews } from "./Reviews";
 
 /**
- * Why Finestra: who the shop is in a few lines, the two sides of its shelf,
- * the shop out in person, then customers saying it held up. The full story
+ * Why Finestra: who the shop is in a few lines, the shop out in person, then customers saying it held up. The full story
  * lives on /about.
  */
 export function WhyFinestra() {
@@ -32,7 +30,6 @@ export function WhyFinestra() {
           Read our story
         </Link>
       </div>
-      <Diptych />
       <InPersonTeaser />
       <Reviews />
     </section>

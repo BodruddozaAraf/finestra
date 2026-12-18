@@ -4,7 +4,7 @@ import { HostTicker } from "@/components/events/HostTicker";
 import { PosterWall } from "@/components/events/PosterWall";
 import { StallReel } from "@/components/events/StallReel";
 import { OUTBOUND, whatsappHref } from "@/lib/contact";
-import { EVENT_ENQUIRY, SPONSORSHIPS, STALLS } from "@/lib/events";
+import { EVENT_ENQUIRY, SPONSORSHIPS, STALLS, STALLS_RUN } from "@/lib/events";
 
 /**
  * The shop in person. The count of it, the hosts running past on the yellow
@@ -36,8 +36,8 @@ export function InPerson() {
           </p>
         </div>
         <dl className="grid grid-cols-2 border-[3px] border-[var(--hair)]">
-          <Stat value={STALLS.length} label="Stalls run" />
-          <Stat value={SPONSORSHIPS.length} label="Events backed" field />
+          <Stat value={STALLS_RUN} label="Stalls run" />
+          <Stat value={SPONSORSHIPS.length} label="Events sponsored" field />
         </dl>
       </div>
 

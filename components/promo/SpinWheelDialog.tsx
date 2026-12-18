@@ -8,11 +8,9 @@ import { copyWithToast } from "@/components/ui/Toast";
 import { OUTBOUND, whatsappHref } from "@/lib/contact";
 import {
   SEGMENTS,
-  SPIN_TERMS,
   claimMessage,
   landingRotation,
   makeCode,
-  oddsLine,
   pickSegment,
   readSpin,
   writeSpin,
@@ -261,12 +259,6 @@ export default function SpinWheelDialog({
             </div>
           )}
         </div>
-
-        <p className="mt-5 border-t-[3px] border-[var(--color-ink)] pt-3 text-[0.78rem] leading-snug">
-          {SPIN_TERMS}
-          <br />
-          {oddsLine()}
-        </p>
       </div>
     </div>,
     document.body,
