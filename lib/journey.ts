@@ -3,12 +3,12 @@
  *
  * What is TRUE, and where it comes from:
  * - Founded 31 October 2018 as a clothing brand; moved to men's accessories
- *   in 2020; anime accessories added in 2026; wallets, belts, and everyday
+ *   in 2020; anime accessories added in 2026; belts and everyday
  *   essentials named as the next direction. (Finestra Brand Guideline.pdf,
  *   as recorded in PRODUCT.md.)
  * - Sells through Instagram (@finestrabangladesh) and Facebook, ordering by
  *   direct message, delivering across Bangladesh. Rings, bracelets, pendants,
- *   key rings, wallets; fandom lines including Naruto, Jujutsu Kaisen,
+ *   key rings; fandom lines including Naruto, Jujutsu Kaisen,
  *   Attack on Titan, and Death Note. (The shop's Instagram.)
  * - finestrabd.com went live in December 2026.
  * - Tagline "Eat your veggies and style up"; statement "Visualize. Stylize.
@@ -26,7 +26,8 @@
  * 2. A line or two in the founder's own words about why he started it would
  *    make the hero. (Who he is, and the team, are in lib/team.ts.)
  * 3. When did delivery go nationwide (beyond Dhaka), if it was ever not?
- * 4. When did key rings and wallets join the range?
+ * 4. When did key rings join the range? (No wallets on the site: the
+ *    client had them taken off in December 2026.)
  * 5. When did the first anime piece go on sale, and which series was it?
  * 6. Any other moments worth a stop: a first sell-out, a collaboration, a
  *    pop-up or market stall, a follower milestone they will stand behind.
@@ -74,8 +75,8 @@ const MILESTONES: Milestone[] = [
   },
   {
     when: "2024",
-    title: "Key rings and wallets join",
-    body: "Everyday carry came onto the shelf beside the jewellery: key rings first, then wallets.",
+    title: "Key rings join",
+    body: "Everyday carry came onto the shelf beside the jewellery, starting with key rings.",
     placeholder: true,
   },
   {
@@ -100,7 +101,7 @@ const MILESTONES: Milestone[] = [
 export const milestones = withoutPlaceholdersInProduction(MILESTONES);
 
 /** What the shop makes, as a customer would name it. */
-export const RANGE = ["Rings", "Bracelets", "Pendants", "Key rings", "Wallets"];
+export const RANGE = ["Rings", "Bracelets", "Pendants", "Key rings"];
 
 /** Fandom lines the shop has carried. Not exhaustive; "and more" follows. */
 export const FANDOMS = [

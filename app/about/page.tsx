@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { CHANNEL_MARKS, CHANNELS, OUTBOUND } from "@/lib/contact";
 import { FANDOMS, RANGE, VALUES, milestones } from "@/lib/journey";
 import { SITE_URL } from "@/lib/site";
+import { InPerson } from "./InPerson";
 import { Team } from "./Team";
 import { Timeline } from "./Timeline";
 
@@ -16,7 +17,8 @@ export const metadata: Metadata = {
 
 /**
  * The brand's journey, told the way the rest of the site talks: a painted
- * banner, the route stop by stop, the team, what is on the shelf and what the
+ * banner, the route stop by stop, the stalls and sponsorships, the team, what is
+ * on the shelf and what the
  * brand holds to, and the way into the shop. The facts come from
  * lib/journey.ts, which says where each one came from and what is still a
  * placeholder, and the people from lib/team.ts.
@@ -51,6 +53,7 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <InPerson />
       <Team />
       <ShelfAndValues />
       <WayIn />

@@ -22,7 +22,7 @@ export const HERO_PORTRAIT = {
 export const EDITORIAL = {
   classic: {
     src: "/everydayhand.JPG",
-    alt: "A flat lay on teal velvet: a woven leather wallet, a chain necklace, a curb-chain bracelet, a steel watch and a tiger-eye ring.",
+    alt: "A flat lay on teal velvet: a chain necklace, a curb-chain bracelet, a steel watch and a tiger-eye ring.",
   },
   character: {
     src: "/characterhand.PNG",
