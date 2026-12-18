@@ -1,11 +1,15 @@
 import Image from "next/image";
 import { User } from "@phosphor-icons/react/dist/ssr";
-import { TEAM, TEAM_ROWS, type TeamMember } from "@/lib/team";
+import { TEAM, TEAM_ROWS, memberId, type TeamMember } from "@/lib/team";
+import { TeamRoster } from "./TeamRoster";
 
 /**
  * The team as a tree, narrow at the top: the founder alone, then two, then two
  * spread wider, each row centred. An ink trunk runs down the middle, between
  * the pairs, and branches across to each person on the row below.
+ *
+ * On desktop the tree takes the right of the section and TeamRoster the
+ * left, pinned beside it as the tree scrolls.
  *
  * Each row sets its own card width (--w) and gap (--g); the branch across a
  * row is drawn from those, centre to centre.
@@ -15,7 +19,7 @@ const ROW_SIZES = [
   "[--w:11rem] sm:[--w:17rem] lg:[--w:19rem] [--g:0rem]",
   // Then the rows of two, each spread a little wider than the one above.
   "[--w:9.5rem] sm:[--w:14rem] lg:[--w:15rem] [--g:1rem] sm:[--g:3rem] lg:[--g:5rem]",
-  "[--w:9.5rem] sm:[--w:14rem] lg:[--w:15rem] [--g:1.5rem] sm:[--g:7rem] lg:[--g:13rem]",
+  "[--w:9.5rem] sm:[--w:14rem] lg:[--w:15rem] [--g:1.5rem] sm:[--g:7rem] lg:[--g:7rem] xl:[--g:13rem]",
 ];
 
 export function Team() {
@@ -27,15 +31,14 @@ export function Team() {
       aria-labelledby="team-heading"
       className="border-t-[3px] border-[var(--hair)]"
     >
-      <div className="px-4 py-14 sm:px-7 sm:py-20">
-        <h2
-          id="team-heading"
-          className="banner text-[1.9rem] leading-none tracking-[-0.02em] sm:text-[2.6rem]"
-        >
-          The team
-        </h2>
+      <div className="px-4 py-14 sm:px-7 sm:py-20 lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[21rem_minmax(0,1fr)] xl:gap-14">
+        <TeamRoster
+          entries={rows.flatMap((row, r) =>
+            row.map((m) => ({ id: memberId(m), name: m.name, role: m.role, row: r })),
+          )}
+        />
 
-        <div className="mt-10 sm:mt-14">
+        <div className="mt-10 sm:mt-14 lg:mt-2">
           {rows.map((row, r) => {
             const top = r === 0;
             const more = r < rows.length - 1;
@@ -70,6 +73,7 @@ export function Team() {
                 {row.map((m) => (
                   <li
                     key={m.name}
+                    id={memberId(m)}
                     className={`relative w-[var(--w)] text-center ${top ? "" : "before:absolute before:-top-6 before:left-1/2 before:h-6 before:w-[3px] before:-translate-x-1/2 before:bg-[var(--color-ink)]"}`}
                   >
                     <Member member={m} lead={top} />
@@ -132,3 +136,4 @@ function Portrait({ member, sizes }: { member: TeamMember; sizes: string }) {
     </div>
   );
 }
+

@@ -1,0 +1,499 @@
+/* Option 6, The Index. White, one yellow plate, and a list of names.
+   4px grid, two weights, one easing. Made with unslop by @heydamir. */
+.root {
+  --yellow: #f8be14;
+  --edge: clamp(16px, 2.6vw, 40px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ink: #000;
+  --text: #000;
+  --hair: #000;
+  --ground: #fff;
+  color-scheme: light;
+  background: #fff;
+  color: #000;
+  font-family: var(--face), sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.root [id] {
+  scroll-margin-top: 128px;
+}
+
+.header {
+  position: sticky;
+  top: 46px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 64px;
+  padding: 0 var(--edge);
+  background: #fff;
+}
+.logo {
+  font-size: 2.1rem;
+  line-height: 1;
+  translate: 0 8px;
+  margin-right: auto;
+}
+.nav {
+  display: flex;
+  gap: 28px;
+}
+.nav a {
+  padding: 12px 0;
+}
+.nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.spin {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  box-shadow: inset 0 0 0 1px #000;
+  transition:
+    background-color 150ms var(--ease),
+    color 150ms var(--ease);
+}
+.spin:hover {
+  background: #000;
+  color: #fff;
+}
+
+.h1 {
+  font-size: clamp(2.25rem, 4vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.h2 {
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.sub {
+  margin-top: 16px;
+  font-size: 1.1875rem;
+}
+
+/* ---- the list and its plate ---- */
+.home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 46vw);
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(32px, 5vw, 80px);
+}
+.intro {
+  padding: clamp(24px, 4vw, 56px) 0 0 var(--edge);
+}
+.list {
+  padding: 40px 0 96px var(--edge);
+}
+.plate {
+  background: var(--yellow);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px var(--edge) 32px 32px;
+}
+.home .plate {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  position: sticky;
+  top: 110px;
+  height: calc(100dvh - 110px);
+  min-height: 520px;
+}
+.platePhoto {
+  position: relative;
+  flex: 1;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.platePhoto img,
+.rowPhoto img,
+.thumbs img {
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .platePhoto img {
+    animation: arrive 320ms var(--ease);
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.plateText {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.plateName {
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+/* Two lines whatever the piece, so the photo above never changes size. */
+.plateStory {
+  margin-top: 4px;
+  height: 3em;
+  max-width: 44ch;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.button {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: #000;
+  color: #fff;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color 150ms var(--ease),
+    color 150ms var(--ease),
+    transform 150ms var(--ease);
+}
+.button:hover {
+  background: #fff;
+  color: #000;
+}
+.button:active,
+.orderLink:active {
+  transform: scale(0.98);
+}
+
+.group + .group {
+  margin-top: 40px;
+}
+.groupName {
+  margin-bottom: 8px;
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+.groupName span {
+  margin-left: 4px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.group li {
+  border-top: 1px solid #000;
+}
+.group li:last-child {
+  border-bottom: 1px solid #000;
+}
+.row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  position: relative;
+}
+.rowPhoto {
+  position: relative;
+  height: 48px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.rowName {
+  font-size: clamp(1.375rem, 2vw, 1.875rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.rowPrice {
+  font-size: 1.1875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* The open band sits round the photo of the row you are on. */
+.band {
+  position: absolute;
+  left: -8px;
+  width: 64px;
+  height: 64px;
+  z-index: 1;
+  opacity: 0;
+  transform: rotate(-40deg);
+  transition:
+    opacity 180ms var(--ease),
+    transform 300ms var(--ease);
+}
+.band path {
+  stroke-width: 1.5;
+}
+.row[data-on] .band {
+  opacity: 1;
+  transform: none;
+}
+.row[data-on] .rowPhoto {
+  border-radius: 50%;
+  transform: scale(0.84);
+}
+.row[data-on] .rowName {
+  font-weight: 500;
+}
+
+/* ---- product page ---- */
+.product {
+  display: grid;
+  grid-template-columns: minmax(0, 52vw) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+.product .plate {
+  height: calc(100dvh - 110px);
+  min-height: 560px;
+  padding: 32px 32px 32px var(--edge);
+  gap: 16px;
+}
+.thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.thumbs button {
+  position: relative;
+  flex: 0 0 64px;
+  height: 64px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.thumbs button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid #000;
+  border-radius: inherit;
+}
+.details {
+  padding: clamp(16px, 3vw, 48px) var(--edge) 32px 0;
+}
+.price {
+  margin-top: 12px;
+  font-size: 1.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.story {
+  margin-top: 20px;
+  max-width: 48ch;
+  font-size: 1.1875rem;
+}
+.chipGroup {
+  margin-top: 24px;
+}
+.chipLabel {
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px #000;
+  transition:
+    background-color 150ms var(--ease),
+    color 150ms var(--ease);
+}
+button.chip:hover {
+  background: var(--yellow);
+}
+button.chip[aria-pressed="true"] {
+  background: #000;
+  color: #fff;
+}
+.chip[data-sold] {
+  text-decoration: line-through;
+}
+.facts {
+  margin-top: 24px;
+}
+.facts div {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  padding: 12px 0;
+  border-top: 1px solid #000;
+}
+.orderLinks {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.orderLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  border-radius: 8px;
+  background: #000;
+  color: #fff;
+  font-weight: 500;
+  transition:
+    background-color 150ms var(--ease),
+    color 150ms var(--ease),
+    transform 150ms var(--ease);
+}
+.orderLink[data-channel="facebook"] {
+  grid-column: 1 / -1;
+  background: none;
+  color: #000;
+  box-shadow: inset 0 0 0 1px #000;
+}
+.orderLink[data-channel]:hover {
+  background: var(--yellow);
+  color: #000;
+}
+.note {
+  margin-top: 12px;
+}
+.rest {
+  padding: 96px var(--edge);
+  columns: 2;
+  column-gap: clamp(32px, 5vw, 80px);
+}
+.rest .group {
+  break-inside: avoid;
+  margin: 0 0 40px;
+}
+
+.order {
+  background: var(--yellow);
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 20px 40px;
+  padding: clamp(40px, 5.6vw, 88px) var(--edge);
+}
+.order ol {
+  list-style: decimal;
+  padding-left: 24px;
+  display: grid;
+  gap: 12px;
+  font-size: 1.375rem;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.footer {
+  background: #000;
+  color: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 40px;
+  padding: 40px var(--edge);
+}
+.footer p {
+  color: var(--yellow);
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+.channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+}
+.channels a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.channels a:hover {
+  color: var(--yellow);
+}
+.footer :focus-visible {
+  outline-color: var(--yellow);
+}
+
+@media (max-width: 900px) {
+  .header {
+    height: 60px;
+    gap: 16px;
+  }
+  .nav a:nth-child(n + 2) {
+    display: none;
+  }
+  .home,
+  .product,
+  .order {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .intro {
+    padding: 12px var(--edge) 20px;
+  }
+  .h1 {
+    font-size: 2.125rem;
+  }
+  .sub {
+    margin-top: 8px;
+  }
+  /* The plate pins under the header and the names run beneath it. */
+  .home .plate {
+    grid-column: 1;
+    grid-row: auto;
+    top: 106px;
+    z-index: 10;
+    height: 46dvh;
+    min-height: 320px;
+    padding: 12px;
+    gap: 12px;
+  }
+  .plateStory {
+    display: none;
+  }
+  .plateName {
+    font-size: 1.25rem;
+  }
+  .plateText {
+    align-items: center;
+    padding-left: 4px;
+  }
+  .list {
+    padding: 24px var(--edge) 64px;
+  }
+  .root [id] {
+    scroll-margin-top: calc(46dvh + 120px);
+  }
+  .rowName {
+    font-size: 1.25rem;
+  }
+  .product {
+    gap: 8px;
+  }
+  .product .plate {
+    height: 112vw;
+    min-height: 0;
+    padding: 12px;
+  }
+  .details {
+    padding: 16px var(--edge) 0;
+  }
+  .rest {
+    columns: 1;
+    padding: 64px var(--edge) 32px;
+  }
+}

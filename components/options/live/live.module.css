@@ -1,0 +1,314 @@
+/* Option 8, the live site on white. The tokens come from .tin-band and
+   .field-plate in globals.css; only white, yellow and black are used. */
+.root {
+  color-scheme: light;
+  font-size: 1rem;
+}
+.root [id] {
+  scroll-margin-top: 125px;
+}
+.navLink {
+  font-family: var(--font-banner);
+  padding: 12px 12px;
+  font-size: 0.78rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.navLink:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+.spin {
+  font-family: var(--font-banner);
+  min-height: 40px;
+  padding: 0 14px;
+  background: #000;
+  color: #f8be14;
+  font-size: 0.74rem;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.spin:hover {
+  background: #fff;
+  color: #000;
+}
+
+/* Each row of teeth takes the colour of the band it grows out of and lies
+   over its neighbour, so the page shows between the points. */
+.signTeeth,
+.footTeeth {
+  position: absolute;
+  left: 0;
+  pointer-events: none;
+}
+.signTeeth {
+  --chev: #f8be14;
+  top: calc(100% - 0.5px);
+}
+.footTeeth {
+  --chev: #000;
+  bottom: calc(100% - 0.5px);
+}
+/* The photograph is the whole section. Its black shirt runs on as the black of
+   the section, so the hands sit large on the right and the words on the dark. */
+.hero {
+  --h: clamp(500px, min(100svh - 115px, 72vw), 900px);
+  --btn-reg: #fff;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--h);
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+}
+.heroPhoto {
+  position: absolute;
+  top: 58%;
+  right: 0;
+  width: max(min(60%, 1120px), var(--h) * 0.94);
+  aspect-ratio: 4 / 5;
+  transform: translateY(-62%);
+}
+.heroPhoto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #000 2%, transparent 48%);
+}
+.heroText {
+  position: relative;
+  width: 100%;
+  padding-block: 48px 120px;
+}
+.heroText h1 {
+  color: #fff;
+}
+.ribbon {
+  margin-top: 20px;
+  width: 100%;
+  max-width: 480px;
+  color: #f8be14;
+}
+.heroLead {
+  margin-top: 16px;
+  max-width: 36ch;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+.pane + .pane {
+  position: relative;
+  z-index: 1;
+  box-shadow: -3px 0 0 #000;
+}
+.panePhoto {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  max-height: 860px;
+  overflow: hidden;
+  border-bottom: 3px solid #000;
+}
+
+/* An eighth of the screen stays clear on each side at every width; the motto
+   is one line, sized to fill what is left. */
+.closing {
+  container-type: inline-size;
+  padding: 80px 12.5% 100px;
+}
+.motto {
+  font-family: var(--font-banner);
+  font-size: calc(100cqi / 16.6);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: nowrap;
+}
+.closingRow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  margin-top: 40px;
+  text-align: center;
+}
+
+.footer {
+  position: relative;
+  background: #000;
+  color: #fff;
+}
+.footer :focus-visible {
+  outline-color: #f8be14;
+}
+.footLogo {
+  color: #f8be14;
+  font-size: 2.8rem;
+  line-height: 1;
+}
+.channel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+.channel:hover {
+  color: #f8be14;
+}
+
+/* ---- product page ---- */
+.thumbs {
+  display: flex;
+  gap: 12px;
+  padding: 16px 16px 22px;
+  border-top: 3px solid #000;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.thumbs button {
+  position: relative;
+  flex: 0 0 84px;
+  height: 84px;
+  border: 3px solid #000;
+}
+.thumbs img {
+  object-fit: cover;
+}
+.thumbs button[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 4px #f8be14,
+    0 0 0 7px #000;
+}
+.chipGroup {
+  margin-top: 26px;
+}
+.chipLabel {
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  display: block;
+  padding: 8px 16px;
+  border: 3px solid #000;
+  border-radius: 99px;
+  font-size: 0.92rem;
+}
+button.chip:hover {
+  background: #f8be14;
+}
+button.chip[aria-pressed="true"] {
+  background: #000;
+  color: #fff;
+}
+.chip[data-sold] {
+  border-style: dashed;
+  text-decoration: line-through;
+}
+.orderLinks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 16px;
+}
+.orderLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 54px;
+  border: 3px solid #000;
+  border-radius: 99px;
+  background: #f8be14;
+  box-shadow: 5px 5px 0 #000;
+  font-family: var(--font-banner);
+  font-size: 0.8rem;
+  line-height: 1;
+  text-transform: uppercase;
+  transition:
+    transform 140ms var(--ease-paint),
+    box-shadow 140ms var(--ease-paint);
+}
+.orderLink[data-channel="facebook"] {
+  grid-column: 1 / -1;
+  background: #fff;
+}
+.orderLink:active {
+  transform: translate(5px, 5px);
+  box-shadow: 0 0 0 #000;
+}
+.specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 3px;
+  border-top: 3px solid #000;
+  background: #000;
+}
+.specs div {
+  background: #fff;
+  padding: 20px 24px;
+}
+
+@media (max-width: 767px) {
+  .navLink {
+    padding: 12px 9px;
+    font-size: 0.72rem;
+  }
+  .spin {
+    margin-left: 4px;
+    padding: 0 10px;
+    font-size: 0.68rem;
+  }
+  .pane + .pane {
+    box-shadow: none;
+    border-top: 3px solid #000;
+  }
+  .specs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Phones: words on the shirt above, hands below. */
+@media (max-width: 639px) {
+  .hero {
+    align-items: flex-start;
+    min-height: calc(330px + 108vw);
+  }
+  .heroPhoto {
+    top: auto;
+    right: -4%;
+    bottom: -7vw;
+    width: 108%;
+    transform: none;
+  }
+  .heroPhoto::after {
+    background: linear-gradient(#000 12%, transparent 32%);
+  }
+  .closing {
+    padding-block: 56px 76px;
+  }
+  .closingRow {
+    margin-top: 28px;
+  }
+  .heroText {
+    padding-block: 40px 0;
+  }
+  .heroLead {
+    font-size: 1.02rem;
+  }
+}
+
+/* Tablets: keep the words clear of the fingers. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .ribbon {
+    max-width: 350px;
+  }
+  .heroLead {
+    max-width: 27ch;
+  }
+}

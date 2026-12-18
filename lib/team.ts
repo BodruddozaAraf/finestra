@@ -50,3 +50,7 @@ export const TEAM: TeamMember[] = [
 
 /** How many people stand on each row of the tree, top down. */
 export const TEAM_ROWS = [1, 2, 2];
+
+/** The id each person's place in the tree carries, for the roster to jump to. */
+export const memberId = (m: Pick<TeamMember, "name">) =>
+  `team-${m.name.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "")}`;

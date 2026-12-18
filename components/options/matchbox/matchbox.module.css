@@ -1,0 +1,634 @@
+/* Option 4, Matchbox. White paper, inked trays, printed sleeves, and one notch:
+   the half circle a thumb pushes through is cut from every sleeve. */
+.root {
+  --yellow: #f8be14;
+  --edge: clamp(14px, 3.2vw, 52px);
+  --notch: 44px;
+  --slide: cubic-bezier(0.65, 0, 0.2, 1);
+  /* The gritty strip a match is struck on. */
+  --grit: radial-gradient(#fff 1px, transparent 1.2px) 0 0 / 9px 9px #000;
+  --ink: #000;
+  --text: #000;
+  --hair: #000;
+  --ground: #fff;
+  color-scheme: light;
+  background: #fff;
+  color: #000;
+  font-family: var(--font-block);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+.root [id] {
+  scroll-margin-top: 126px;
+}
+
+.header {
+  position: sticky;
+  top: 46px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 70px;
+  padding: 0 var(--edge);
+  background: #fff;
+}
+.logo {
+  font-size: 2.3rem;
+  line-height: 1;
+  translate: 0 9px;
+  margin-right: auto;
+}
+.nav {
+  display: flex;
+  gap: 26px;
+  font-weight: 600;
+}
+.nav a {
+  padding: 11px 0;
+}
+.nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+.spin {
+  background: var(--yellow);
+  font-weight: 700;
+  padding: 11px 18px;
+  border-radius: 4px;
+}
+.spin:hover {
+  background: #000;
+  color: #fff;
+}
+
+.h1,
+.h2,
+.productName {
+  font-family: var(--face), sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  text-wrap: balance;
+}
+.h1 {
+  font-size: clamp(2.6rem, 5.5vw, 5.6rem);
+}
+.h2 {
+  font-size: clamp(2rem, 3.7vw, 3.5rem);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 54px;
+  padding: 0 28px;
+  background: #000;
+  color: #fff;
+  font-weight: 700;
+  border-radius: 4px;
+}
+.button:hover {
+  background: #fff;
+  color: #000;
+}
+
+/* ---- the big box ----
+   It runs off the left of the screen, as a box half out of its sleeve would. */
+.hero,
+.product {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+  margin-right: var(--edge);
+  border: 3px solid #000;
+  border-left: 0;
+}
+.heroSleeve,
+.label {
+  position: relative;
+  z-index: 2;
+  background: var(--yellow);
+  mask: radial-gradient(
+    circle var(--notch) at 100% 50%,
+    transparent 97%,
+    #000 100%
+  );
+}
+.heroSleeve {
+  margin-right: calc(var(--notch) * -1);
+  padding: clamp(28px, 4vw, 64px) calc(var(--notch) + 24px)
+    clamp(28px, 4vw, 64px) var(--edge);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.heroSleeve p {
+  margin: 22px 0 26px;
+  max-width: 36ch;
+  font-size: 1.18rem;
+}
+.heroTray,
+.tray {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  border: 12px solid #fff;
+  border-left: 0;
+}
+.heroTray {
+  height: clamp(400px, calc(100dvh - 250px), 680px);
+}
+.heroTray img,
+.tray img,
+.boxPhoto img,
+.orderPhoto img,
+.thumbs img {
+  object-fit: cover;
+}
+.lid {
+  position: absolute;
+  inset: -12px;
+  background: var(--yellow);
+  transform: translateX(-102%);
+  transition: transform 420ms var(--slide);
+}
+.lid[data-shut] {
+  transform: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lid {
+    animation: slide-open 900ms var(--slide) 250ms backwards;
+  }
+}
+@keyframes slide-open {
+  from {
+    transform: none;
+  }
+}
+.heroStriker,
+.striker {
+  grid-column: 1 / -1;
+  background: var(--grit);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px 28px;
+  padding: 12px 24px 12px var(--edge);
+}
+.heroPiece {
+  padding: 11px 0;
+  font-size: 1.12rem;
+  font-weight: 600;
+  background: #000;
+}
+.heroPiece b {
+  margin-left: 8px;
+  color: var(--yellow);
+}
+.heroPiece:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.nextBox {
+  min-height: 48px;
+  padding: 0 24px;
+  background: var(--yellow);
+  color: #000;
+  font-weight: 700;
+  border-radius: 4px;
+}
+.nextBox:hover {
+  background: #fff;
+}
+.heroStriker :focus-visible,
+.striker :focus-visible,
+.footer :focus-visible {
+  outline-color: #fff;
+}
+
+/* ---- the shelf ---- */
+.shelf {
+  padding: clamp(72px, 9.5vw, 144px) var(--edge) 0;
+}
+.shelfHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px 40px;
+  margin-bottom: 30px;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.filters button {
+  min-height: 46px;
+  padding: 0 16px;
+  font-weight: 600;
+  border-radius: 4px;
+}
+.filters button:hover {
+  background: var(--yellow);
+}
+.filters button[aria-pressed="true"] {
+  background: #000;
+  color: #fff;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  gap: clamp(14px, 2.8vw, 42px);
+}
+.box {
+  --notch: 22px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  overflow: hidden;
+  border: 2px solid #000;
+}
+.boxPhoto {
+  position: relative;
+  flex: 1;
+  min-height: clamp(220px, 23vw, 350px);
+  margin: 7px 7px 0;
+}
+.boxSleeve {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4px 12px;
+  min-height: 64px;
+  margin-top: -22px;
+  padding: 28px 14px 11px;
+  background: var(--yellow);
+  line-height: 1.2;
+  mask: radial-gradient(
+    circle var(--notch) at 50% 0,
+    transparent 95%,
+    #000 100%
+  );
+  transition: translate 260ms var(--slide);
+}
+.box[data-anime] .boxSleeve {
+  background: #000;
+  color: #fff;
+}
+.box[data-anime] .boxPrice {
+  color: var(--yellow);
+}
+.boxName {
+  font-weight: 600;
+}
+.boxPrice {
+  font-weight: 800;
+  font-size: 1.2rem;
+  white-space: nowrap;
+}
+/* Push the tray out a little. The white of the tray shows under the sleeve. */
+.box:hover .boxPhoto img {
+  scale: 1.05;
+}
+.boxPhoto {
+  overflow: hidden;
+}
+.boxPhoto img {
+  transition: scale 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.boxBig {
+  --notch: 44px;
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.boxBig .boxSleeve {
+  margin-top: -44px;
+  padding: 58px 26px 24px;
+}
+.boxBig .boxName {
+  font-family: var(--face), sans-serif;
+  font-size: clamp(1.6rem, 2.8vw, 2.7rem);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.boxBig .boxPrice {
+  font-size: clamp(1.6rem, 2.8vw, 2.7rem);
+  line-height: 1;
+}
+.slip {
+  align-self: end;
+  display: grid;
+  gap: 6px;
+  padding: 18px 0;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* ---- how to order ---- */
+.order {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  margin: clamp(72px, 9vw, 132px) var(--edge) clamp(64px, 8vw, 110px) 0;
+}
+.orderPhoto {
+  position: relative;
+  min-height: 420px;
+}
+.orderPhoto img {
+  object-position: 100% 78%;
+}
+.orderText {
+  padding: clamp(28px, 5vw, 76px);
+}
+.orderText ol {
+  margin-top: 26px;
+  display: grid;
+  gap: 14px;
+  list-style: decimal;
+  padding-left: 1.4em;
+  font-size: 1.16rem;
+}
+.orderText li {
+  padding-left: 6px;
+}
+.orderText li::marker {
+  font-family: var(--face), sans-serif;
+}
+
+.footer {
+  background: #000;
+  color: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 40px;
+  padding: 30px var(--edge);
+}
+.footHand {
+  color: var(--yellow);
+  font-size: clamp(1.8rem, 2.6vw, 2.4rem);
+  line-height: 1.1;
+}
+.channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+}
+.channels a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+}
+.channels a:hover {
+  color: var(--yellow);
+}
+
+/* ---- product page: the box, open ---- */
+.product {
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  margin: 0 var(--edge) 0 0;
+}
+.tray {
+  min-height: clamp(460px, calc(100dvh - 250px), 700px);
+  border: solid #fff;
+  border-width: 12px 0 12px 0;
+}
+.product .lid {
+  transform: translateX(102%);
+}
+.label {
+  margin-left: calc(var(--notch) * -1);
+  padding: clamp(26px, 3.4vw, 52px) clamp(22px, 3vw, 48px)
+    clamp(26px, 3.4vw, 52px) calc(var(--notch) * 2);
+  mask: radial-gradient(
+    circle var(--notch) at 0 50%,
+    transparent 97%,
+    #000 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.productName {
+  font-size: clamp(2.3rem, 4.1vw, 4.2rem);
+}
+.productPrice {
+  margin-top: 12px;
+  font-weight: 800;
+  font-size: 2rem;
+  line-height: 1.1;
+}
+.story {
+  margin-top: 16px;
+  max-width: 50ch;
+  font-size: 1.1rem;
+}
+.material {
+  margin-top: 8px;
+  font-weight: 600;
+}
+.chipGroup {
+  margin-top: 20px;
+}
+.chipLabel {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  display: block;
+  background: #fff;
+  border-radius: 4px;
+  padding: 10px 15px;
+  font-weight: 600;
+}
+button.chip:hover,
+.chip[aria-pressed="true"] {
+  background: #000;
+  color: #fff;
+}
+.chip[data-sold] {
+  text-decoration: line-through;
+}
+.striker {
+  justify-content: space-between;
+  padding: 18px 24px 18px var(--edge);
+}
+.striker h2 {
+  color: #fff;
+  background: #000;
+  font-family: var(--face), sans-serif;
+  font-weight: 400;
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+.orderLinks {
+  display: flex;
+  gap: 8px;
+}
+.orderLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 56px;
+  padding: 0 30px;
+  border-radius: 4px;
+  background: var(--yellow);
+  color: #000;
+  font-weight: 700;
+}
+.orderLink[data-channel="facebook"],
+.orderLink:hover {
+  background: #fff;
+}
+.thumbs {
+  display: flex;
+  gap: 10px;
+  padding: 34px var(--edge) 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.thumbs button {
+  position: relative;
+  flex: 0 0 92px;
+  height: 92px;
+  border: 5px solid #fff;
+}
+.thumbs button[aria-pressed="true"] {
+  border-color: #000;
+}
+
+@media (max-width: 900px) {
+  .header {
+    height: 62px;
+    gap: 14px;
+  }
+  .nav a:nth-child(n + 2) {
+    display: none;
+  }
+  .logo {
+    font-size: 1.9rem;
+  }
+  .hero,
+  .product,
+  .order {
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: 0;
+    border-inline: 0;
+  }
+  /* Upright on a phone: the tray above, and the sleeve slides down off it. */
+  .heroTray {
+    order: -1;
+    height: 88vw;
+    border: solid #fff;
+    border-width: 0 10px;
+  }
+  .heroStriker {
+    order: -1;
+    justify-content: space-between;
+    padding: 8px 14px;
+    z-index: 3;
+  }
+  .heroPiece {
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+  .heroSleeve {
+    margin: 0;
+    padding: 30px var(--edge) 32px;
+    mask: none;
+  }
+  .heroSleeve p {
+    margin: 14px 0 20px;
+    font-size: 1.08rem;
+  }
+  .tray {
+    min-height: 0;
+    height: 96vw;
+    border-width: 0 10px;
+  }
+  .label {
+    --notch: 34px;
+    margin: -34px 0 0;
+    padding: 54px var(--edge) 30px;
+    mask: radial-gradient(
+      circle var(--notch) at 50% 0,
+      transparent 96%,
+      #000 100%
+    );
+  }
+  .lid,
+  .product .lid {
+    transform: translateY(102%);
+  }
+  .striker {
+    display: block;
+    padding: 18px var(--edge) 20px;
+  }
+  .striker h2 {
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  .orderLinks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .orderLink {
+    padding: 0 10px;
+  }
+  .orderLink[data-channel="facebook"] {
+    grid-column: 1 / -1;
+  }
+  .filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-right: calc(var(--edge) * -1);
+    max-width: calc(100vw - var(--edge));
+  }
+  .filters button {
+    flex-shrink: 0;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .boxPhoto {
+    min-height: 44vw;
+  }
+  .boxBig {
+    grid-row: auto;
+  }
+  .boxBig .boxPhoto {
+    min-height: 84vw;
+  }
+  .boxSleeve {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    min-height: 98px;
+    font-size: 0.97rem;
+  }
+  .boxBig .boxSleeve {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 54px 18px 18px;
+  }
+  .orderPhoto {
+    min-height: 74vw;
+  }
+}
