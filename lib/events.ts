@@ -10,10 +10,9 @@
  * Most stalls were shared with Nefarious, a watch brand, as a partnership: two
  * brands setting out their pieces on one table.
  *
- * public/events/stalls/ holds crops of the client's photos, framed on
- * Finestra's side of the table and away from other makers' branded boxes. On
- * bracu-winter-fest.webp one box lid's wordmark is painted out, as no crop
- * loses it. public/events/posters/ holds the posters whole, as the hosts made them.
+ * public/events/stalls/ holds the client's photos whole, uncropped (client,
+ * 19 December 2026: the crops cut off the Nefarious side of shared tables).
+ * On bracu-winter-fest.webp one other maker's box-lid wordmark is painted out. public/events/posters/ holds the posters whole, as the hosts made them.
  */
 
 export type Stall = {
@@ -31,8 +30,8 @@ export const STALLS: Stall[] = [
   {
     src: "/events/stalls/nsu.webp",
     width: 1600,
-    height: 1067,
-    alt: "A stall with a yellow Finestra table banner reading Since 2018, boxes of jewellery and framed car prints on top, and a tall yellow Finestra banner beside it.",
+    height: 1303,
+    alt: "A shared stall: a yellow Finestra table banner reading Since 2018, boxes of jewellery and framed car prints on top, a tall Finestra banner on the right and a Nefarious banner on the left.",
     code: "NSU",
     place: "North South University",
     note: "Shared with Nefarious",
@@ -40,7 +39,7 @@ export const STALLS: Stall[] = [
   {
     src: "/events/stalls/bracu-winter-fest.webp",
     width: 1600,
-    height: 1200,
+    height: 1198,
     alt: "Finestra's stall at Winter Fest: rings, bracelets and framed prints on a blue-draped table, with a tall yellow Finestra banner beside it.",
     code: "BRACU",
     place: "BRAC University",
@@ -48,9 +47,9 @@ export const STALLS: Stall[] = [
   },
   {
     src: "/events/stalls/bracu.webp",
-    width: 788,
-    height: 1211,
-    alt: "A tall Finestra banner reading Visualize Stylize Execute beside a glass case of rings on a blue-draped table.",
+    width: 1600,
+    height: 1114,
+    alt: "Stall 10: glass cases of rings and watches on a blue-draped table, between a tall Finestra banner reading Visualize Stylize Execute and a Nefarious banner.",
     code: "BRACU",
     place: "BRAC University",
     note: "Stall 10, shared with Nefarious",
@@ -58,7 +57,7 @@ export const STALLS: Stall[] = [
   {
     src: "/events/stalls/iub.webp",
     width: 1600,
-    height: 1147,
+    height: 1200,
     alt: "A white booth with cases of watches and rings on a black table, Nefarious banners inside and a Finestra banner at the front.",
     code: "IUB",
     place: "Independent University, Bangladesh",
@@ -66,18 +65,18 @@ export const STALLS: Stall[] = [
   },
   {
     src: "/events/stalls/aiba.webp",
-    width: 840,
-    height: 630,
-    alt: "An outdoor stall under a tree, its table draped in a green Army IBA Savar cloth, with glass-lidded jewellery boxes and a tall Finestra banner.",
+    width: 1080,
+    height: 810,
+    alt: "An outdoor stall under a tree, its table draped in a green Army IBA Savar cloth, with glass-lidded jewellery boxes between a Nefarious banner and a tall Finestra banner.",
     code: "AIBA",
     place: "Army IBA, Savar",
     note: "Shared with Nefarious",
   },
   {
     src: "/events/stalls/ncc-club.webp",
-    width: 759,
-    height: 1012,
-    alt: "A dark stall lit by a ring light, with a round Finestra and Nefarious sign above a stand of character key rings and trays of rings.",
+    width: 1600,
+    height: 1280,
+    alt: "A dark stall lit by ring lights, under a round Finestra and Nefarious sign, with key rings, rings and watches behind a Finestra | Nefarious table banner.",
     code: "NCC",
     place: "NCC Club",
     note: "After dark, shared with Nefarious",

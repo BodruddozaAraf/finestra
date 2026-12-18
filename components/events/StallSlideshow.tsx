@@ -13,8 +13,9 @@ import type { Stall } from "@/lib/events";
 const HOLD_MS = 4200;
 
 /**
- * The stalls one after another in a fixed frame, each drifting slowly closer
- * while it holds. It runs only while on screen, and not at all with reduced
+ * The stalls one after another in a fixed frame, crossfading. Each photo is
+ * shown whole (object-contain, never cropped), over a blurred, darkened copy
+ * of itself that fills whatever the frame has left over. It runs only while on screen, and not at all with reduced
  * motion, where the first stall simply stays.
  */
 export function StallSlideshow({ stalls }: { stalls: Stall[] }) {
@@ -37,20 +38,25 @@ export function StallSlideshow({ stalls }: { stalls: Stall[] }) {
         <motion.div
           key={s.src}
           className="absolute inset-0"
-          initial={{ opacity: 0, scale: 1.12 }}
-          animate={{ opacity: 1, scale: 1.02 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{
-            opacity: { duration: 0.9 },
-            scale: { duration: HOLD_MS / 1000 + 1, ease: "linear" },
-          }}
+          transition={{ duration: 0.9 }}
         >
+          <Image
+            src={s.src}
+            alt=""
+            aria-hidden
+            fill
+            sizes="20vw"
+            className="scale-110 object-cover blur-2xl brightness-50"
+          />
           <Image
             src={s.src}
             alt={s.alt}
             fill
             sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover"
+            className="object-contain"
           />
         </motion.div>
       </AnimatePresence>
