@@ -1,6 +1,19 @@
 import type { NextConfig } from "next";
 
+/**
+ * Placeholders (lib/placeholder.ts) show on every Cloudflare build except
+ * main, so the client-preview site carries them for the client to judge and
+ * finestrabd.com never does. WORKERS_CI_BRANCH is set by Workers Builds; a
+ * build anywhere else, without it, leaves them out. Inlined at build time, so
+ * server and browser code agree.
+ */
+const branch = process.env.WORKERS_CI_BRANCH;
+const previewBuild = Boolean(branch) && branch !== "main";
+
 const nextConfig: NextConfig = {
+  env: {
+    FINESTRA_PLACEHOLDERS: previewBuild ? "1" : "",
+  },
   images: {
     // Sanity and Unsplash resize on their own CDNs; see lib/image-loader.ts.
     loader: "custom",
