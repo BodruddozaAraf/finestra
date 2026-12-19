@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 
 /**
  * Every fact on this page came from the client in writing (Messenger, 19
- * December 2026). Questions they have not answered yet (delivery times, the
- * return window, which reasons qualify, how refunds are paid) are left off
+ * December 2026). Questions they have not answered yet (delivery time to the
+ * Dhaka suburbs, the return window, which reasons qualify, how refunds are paid) are left off
  * rather than guessed. Add them here when the client confirms them.
  */
 const CHARGES = [
@@ -52,6 +52,13 @@ export default function DeliveryReturnsPage() {
         <p>
           We deliver through Steadfast, Pathao and CarryBee.
         </p>
+      </PolicySection>
+
+      <PolicySection title="How long delivery takes">
+        <ul>
+          <li>Inside Dhaka: usually 1 to 3 days.</li>
+          <li>Outside Dhaka: within a week.</li>
+        </ul>
       </PolicySection>
 
       <PolicySection title="Paying for your order">
