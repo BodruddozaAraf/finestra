@@ -33,6 +33,12 @@ export function FooterPlate() {
             The route so far
           </Link>
           <SpinLink className={s.footLink} />
+          <Link href="/delivery-returns" className={s.footLink}>
+            Delivery &amp; returns
+          </Link>
+          <Link href="/privacy" className={s.footLink}>
+            Privacy
+          </Link>
         </nav>
 
         {/* The only way out of the site, so it reads lib/contact.ts rather
