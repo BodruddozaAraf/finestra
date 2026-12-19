@@ -87,7 +87,9 @@ export default function PrivacyPage() {
       </PolicySection>
 
       <PolicySection title="Contact">
-        <p>Finestra Bangladesh, Dhaka, Bangladesh.</p>
+        <p>
+          Finestra Bangladesh, owned by Aqib Ahnaf. Dhaka, Bangladesh.
+        </p>
         <ul>
           {CHANNELS.map((c) => (
             <li key={c.id}>

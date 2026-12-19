@@ -12,7 +12,8 @@ export const metadata: Metadata = {
 /**
  * Every fact on this page came from the client in writing (Messenger, 19
  * December 2026). Questions they have not answered yet (delivery time to the
- * Dhaka suburbs, the return window, which reasons qualify, how refunds are paid) are left off
+ * Dhaka suburbs, how refunds are paid, whether the at-the-door rule also
+ * covers exchanges) are left off
  * rather than guessed. Add them here when the client confirms them.
  */
 const CHARGES = [
@@ -79,11 +80,29 @@ export default function DeliveryReturnsPage() {
 
       <PolicySection title="Returns and exchanges">
         <p>
-          We accept both returns and exchanges. To start one, message us on
-          any of the channels below with your name and the piece you ordered.
+          We accept both returns and exchanges. Check your parcel when it
+          arrives, because a return has to happen at the door.
         </p>
+        <ul>
+          <li>
+            A product can be returned only while the rider is still with you.
+            Once the rider has left, it can no longer be returned.
+          </li>
+          <li>
+            We accept a return if the piece is the wrong size or arrives
+            damaged.
+          </li>
+          <li>
+            We don&apos;t accept a return because you changed your mind or for
+            any other reason.
+          </li>
+          <li>
+            The customer pays the delivery charge on a return or an exchange.
+          </li>
+        </ul>
         <p>
-          The customer pays the delivery charge on a return or an exchange.
+          For an exchange, message us on any of the channels below with your
+          name and the piece you ordered.
         </p>
       </PolicySection>
 
