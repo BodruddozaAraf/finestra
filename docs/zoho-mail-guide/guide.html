@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Finestra email guide</title>
+<!--
+  Source of finestra-email-guide.pdf: the client's plain-language guide to
+  Zoho Mail. Same look as ../editor-guide/guide.html. Rebuild: see README.md.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Bungee&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#000; --plate:#f8be14; --tin:#fff; --wash:#fff3cc; --mute:#4a4a4a; --hair:#e4dfd3; --warn:#b3261e; }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #888; }
+  body { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 10.5pt; line-height: 1.45; color: var(--ink);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; background: var(--tin);
+    padding: 20mm 19mm 22mm; page-break-after: always; break-after: page; margin: 0 auto 8mm; }
+  @media print { html, body { background: none; } .page { margin: 0; } }
+  .foot { position: absolute; left: 19mm; right: 19mm; bottom: 11mm; border-top: 1px solid var(--hair); padding-top: 3mm;
+    display: flex; justify-content: space-between; font-size: 8pt; color: var(--mute); }
+
+  .kicker { font-size: 8.5pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 2.5mm; }
+  .kicker::before { content: ""; display: inline-block; width: 7mm; height: 2.2mm; background: var(--plate); border: 1.2px solid var(--ink); margin-right: 2mm; vertical-align: -.2mm; }
+  h1, h2, .banner { font-family: "Bungee", sans-serif; font-weight: 400; letter-spacing: -.02em; line-height: 1; margin: 0; }
+  h1 { font-size: 26pt; }
+  .lede { font-size: 11.5pt; color: var(--mute); max-width: 135mm; margin: 4mm 0 0; }
+  h3 { font-size: 12pt; font-weight: 700; margin: 0 0 1.5mm; }
+  p { margin: 0 0 2mm; }
+  b { font-weight: 700; }
+  .small { font-size: 9pt; color: var(--mute); }
+
+  .chap { display: flex; align-items: flex-end; gap: 5mm; padding-bottom: 5mm; border-bottom: 3px solid var(--ink); margin-bottom: 2mm; }
+  .chap .num { font-family: "Bungee"; font-size: 40pt; line-height: .8; background: var(--plate); border: 3px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink); width: 22mm; height: 22mm; display: grid; place-items: center; padding-top: 1.5mm; flex: none; }
+  .chap h1 { font-size: 21pt; }
+  .chap .sub { color: var(--mute); margin: 2mm 0 0; }
+
+  .dot { width: 7.5mm; height: 7.5mm; border-radius: 50%; background: var(--ink); color: var(--plate);
+    display: grid; place-items: center; font-weight: 700; font-size: 10pt; }
+  .numbered { margin: 4mm 0 0; padding: 0; list-style: none; counter-reset: n; }
+  .numbered li { counter-increment: n; display: grid; grid-template-columns: 8mm 1fr; gap: 3mm; padding: 3.4mm 0; border-bottom: 1px solid var(--hair); }
+  .numbered li:last-child { border-bottom: 0; }
+  .numbered li::before { content: counter(n); width: 7.5mm; height: 7.5mm; border-radius: 50%; background: var(--ink); color: var(--plate); display: grid; place-items: center; font-weight: 700; }
+  .numbered li span:not(.tag-mark) { display: block; font-size: 9pt; color: var(--mute); margin-top: .8mm; }
+
+  .note { display: grid; grid-template-columns: 7mm 1fr; gap: 3.5mm; align-items: start; background: var(--wash);
+    border-left: 4px solid var(--plate); padding: 4mm 5mm; margin-top: 5mm; border-radius: 0 2mm 2mm 0; }
+  .note .i { width: 6.5mm; height: 6.5mm; border-radius: 50%; background: var(--ink); color: var(--plate); display: grid; place-items: center; font-weight: 700; font-size: 9pt; }
+  .note.warn { background: #fdecea; border-left-color: var(--warn); }
+  .note.warn .i { background: var(--warn); color: #fff; }
+  .note p { margin: 0; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 6mm; font-size: 9.8pt; }
+  th { text-align: left; background: var(--ink); color: var(--plate); font-weight: 700; padding: 2.6mm 3.5mm; }
+  td { padding: 2.8mm 3.5mm; border-bottom: 1px solid var(--hair); vertical-align: top; }
+  td.addr { font-weight: 700; white-space: nowrap; }
+  td.nm { white-space: nowrap; }
+
+  .plate-page { background: var(--plate); }
+  .wordmark { font-family: "Yellowtail", cursive; font-size: 30pt; line-height: 1; }
+  .cover-top { display: flex; justify-content: space-between; align-items: baseline; }
+  .cover-top .tag { font-weight: 700; font-size: 9pt; letter-spacing: .06em; text-transform: uppercase; }
+  .cover h1 { font-size: 40pt; line-height: .95; margin-top: 34mm; }
+  .cover .script { font-family: "Yellowtail", cursive; font-size: 19pt; margin: 6mm 0 0 2mm; transform: rotate(-3deg); transform-origin: left; display: inline-block; }
+  .cover .lede { color: var(--ink); max-width: 130mm; margin-top: 7mm; }
+  .chevrons { position: absolute; left: 0; right: 0; height: 5mm;
+    background: linear-gradient(135deg, var(--ink) 25%, transparent 25%) -2.5mm 0/5mm 5mm,
+                linear-gradient(225deg, var(--ink) 25%, transparent 25%) -2.5mm 0/5mm 5mm; }
+
+  /* Drawn mail window (no screenshots: the mailbox is private) */
+  .win { border: 3px solid var(--ink); border-radius: 3mm; background: #fff; overflow: hidden; box-shadow: 4px 4px 0 var(--ink); }
+  .win .bar { height: 8mm; border-bottom: 3px solid var(--ink); display: flex; align-items: center; gap: 1.6mm; padding: 0 4mm; }
+  .win .bar i { width: 2.6mm; height: 2.6mm; border-radius: 50%; border: 1.5px solid var(--ink); }
+  .win .bar span { margin-left: 4mm; font-size: 8pt; border: 1.5px solid var(--ink); border-radius: 3mm; padding: .3mm 4mm; }
+  .win .body { display: grid; grid-template-columns: 38mm 1fr; min-height: 60mm; }
+  .win .side { border-right: 2px solid var(--ink); padding: 3mm; display: grid; gap: 2mm; align-content: start; font-size: 8.5pt; }
+  .win .side .new { background: var(--plate); border: 1.5px solid var(--ink); border-radius: 1.5mm; padding: 1.5mm; font-weight: 700; text-align: center; }
+  .win .side div { padding: .6mm 1.5mm; }
+  .win .side .on { background: var(--ink); color: var(--plate); border-radius: 1mm; }
+  .win .list { font-size: 8.5pt; }
+  .win .row { display: grid; grid-template-columns: 1fr auto; gap: 2mm; padding: 2.4mm 3.5mm; border-bottom: 1px solid var(--hair); }
+  .win .row b { display: block; }
+  .win .row em { font-style: normal; color: var(--mute); }
+  .to { font-size: 7.5pt; font-weight: 700; border: 1.2px solid var(--ink); border-radius: 2mm; padding: .2mm 2mm; align-self: start; background: var(--wash); }
+
+  .compose { border: 3px solid var(--ink); border-radius: 3mm; background: #fff; box-shadow: 4px 4px 0 var(--ink); font-size: 9pt; overflow: hidden; }
+  .compose .f { display: grid; grid-template-columns: 18mm 1fr; border-bottom: 1px solid var(--hair); padding: 2.4mm 4mm; align-items: center; }
+  .compose .f span { color: var(--mute); }
+  .compose .pick { border: 1.5px solid var(--ink); border-radius: 1.5mm; padding: .6mm 2.5mm; display: flex; justify-content: space-between; background: var(--wash); }
+  .compose .menu { margin: 0 4mm 0 22mm; border: 1.5px solid var(--ink); border-top: 0; border-radius: 0 0 1.5mm 1.5mm; }
+  .compose .menu div { padding: 1.2mm 2.5mm; border-top: 1px solid var(--hair); }
+  .compose .menu .hi { background: var(--plate); font-weight: 700; }
+  .compose .text { padding: 4mm; color: var(--mute); min-height: 18mm; }
+  .compose .tools { border-top: 2px solid var(--ink); padding: 2.4mm 4mm; display: flex; gap: 3mm; align-items: center; }
+  .compose .send { background: var(--ink); color: var(--plate); font-weight: 700; padding: .8mm 4mm; border-radius: 1.5mm; }
+  .compose .clip { border: 1.5px solid var(--ink); border-radius: 1.5mm; padding: .6mm 2.5mm; }
+  .tag-mark { display: inline-grid; place-items: center; min-width: 5.6mm; height: 5.6mm; padding: 0 1mm; border-radius: 2.8mm;
+    background: var(--plate); border: 1.6px solid var(--ink); font-weight: 700; font-size: 8pt; box-shadow: 1.2px 1.2px 0 var(--ink); margin-left: 1.5mm; }
+
+  .split { display: grid; grid-template-columns: 1fr 88mm; gap: 8mm; margin-top: 7mm; align-items: start; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 7mm; }
+  .card { border: 2px solid var(--ink); border-radius: 2.5mm; padding: 5mm 6mm; box-shadow: 2.5px 2.5px 0 var(--ink); }
+  .card h3 { font-family: "Bungee"; font-weight: 400; font-size: 11pt; }
+  .card ul { margin: 2mm 0 0; padding-left: 4.5mm; }
+  .card li { margin-bottom: 1.6mm; }
+  .card.go h3 { background: var(--plate); display: inline-block; padding: .5mm 2mm; border: 1.5px solid var(--ink); }
+  .card.stop h3 { background: var(--ink); color: var(--plate); display: inline-block; padding: .5mm 2mm; }
+  .sub-h { font-family: "Bungee"; font-size: 13pt; margin: 8mm 0 1mm; }
+  .method { margin-top: 7mm; background: var(--ink); color: var(--tin); border-radius: 2.5mm; padding: 6mm 7mm; }
+  .method .banner { color: var(--plate); font-size: 14pt; margin-bottom: 2mm; }
+  .method p { margin: 0; color: #e8e8e8; }
+  .jobs { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 8mm; }
+  .job { border: 2px solid var(--ink); border-radius: 2.5mm; padding: 5mm 5.5mm; box-shadow: 2.5px 2.5px 0 var(--ink); min-height: 34mm; position: relative; }
+  .job .dot { margin-bottom: 3mm; }
+  .job p { color: var(--mute); margin: 0 0 6mm; }
+  .job .go { position: absolute; bottom: 4mm; left: 5.5mm; font-weight: 700; font-size: 9pt; background: var(--plate); border: 1.5px solid var(--ink); padding: .3mm 2.5mm; border-radius: 3mm; }
+</style>
+</head>
+<body>
+
+<!-- 1 · Cover -->
+<section class="page plate-page cover">
+  <div class="cover-top">
+    <div class="wordmark">Finestra</div>
+    <div class="tag">Email guide</div>
+  </div>
+  <h1>Your Finestra<br>email,<br>made simple.</h1>
+  <div class="script">One inbox. Four addresses.</div>
+  <p class="lede">How to read, reply to and send emails from your new @finestrabd.com addresses. Everything here works on a phone or a computer.</p>
+  <div style="position:absolute; left:19mm; right:19mm; bottom:24mm">
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><span>mail.zoho.com</span></div>
+      <div class="body" style="min-height:46mm">
+        <div class="side"><div class="new">New Mail</div><div class="on">Inbox</div><div>Sent</div><div>Drafts</div><div>Spam</div></div>
+        <div class="list">
+          <div class="row"><div><b>A customer</b><em>Is the silver ring still available?</em></div><span class="to">info@</span></div>
+          <div class="row"><div><b>Order question</b><em>My parcel hasn't arrived yet</em></div><span class="to">support@</span></div>
+          <div class="row"><div><b>A supplier</b><em>Invoice for December</em></div><span class="to">aqibahnaf@</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Your addresses -->
+<section class="page">
+  <p class="kicker">Start here</p>
+  <h1>Your four addresses</h1>
+  <p class="lede">You have one mailbox with four addresses. Mail sent to any of them lands in the same inbox. You only ever sign in once.</p>
+  <table>
+    <tr><th>Address</th><th>People see it as</th><th>Use it for</th></tr>
+    <tr><td class="addr">aqibahnaf@finestrabd.com</td><td class="nm">Aqib Ahnaf</td><td>Your own email. Suppliers, partners, anything personal to you. This is the one you sign in with.</td></tr>
+    <tr><td class="addr">info@finestrabd.com</td><td class="nm">Finestra Info</td><td>General questions. Put this one on Instagram, the website and business cards.</td></tr>
+    <tr><td class="addr">support@finestrabd.com</td><td class="nm">Finestra Support</td><td>Customers with an order: delivery, returns, a broken item.</td></tr>
+    <tr><td class="addr">legal@finestrabd.com</td><td class="nm">Finestra Legal</td><td>Official and legal letters: contracts, complaints, privacy requests.</td></tr>
+  </table>
+  <div class="method">
+    <div class="banner">Reply and it just works</div>
+    <p>When you reply to an email, Zoho sends your answer from the address it was sent to. A customer who wrote to support@ gets a reply from <b>Finestra Support</b>, not from your own name. You don't have to change anything.</p>
+  </div>
+  <div class="jobs">
+    <div class="job"><div class="dot">1</div><h3>Sign in</h3><p>On the computer and on your phone.</p><span class="go">Page 3</span></div>
+    <div class="job"><div class="dot">2</div><h3>Read and reply</h3><p>See which address a message came to.</p><span class="go">Page 4</span></div>
+    <div class="job"><div class="dot">3</div><h3>Write a new email</h3><p>Pick which address it comes from.</p><span class="go">Page 5</span></div>
+    <div class="job"><div class="dot">4</div><h3>Signature, search, spam</h3><p>The small things that save time.</p><span class="go">Page 6</span></div>
+  </div>
+  <div class="foot"><span>Finestra email guide</span><span>2</span></div>
+</section>
+
+<!-- 3 · Sign in -->
+<section class="page">
+  <div class="chap"><div class="num">1</div><div><h1>Sign in</h1><p class="sub">Do this once on each device.</p></div></div>
+  <h2 class="sub-h">On a computer</h2>
+  <ol class="numbered">
+    <li><div><b>Go to mail.zoho.com</b><span>Any browser works: Chrome, Edge, Safari. There is nothing to install.</span></div></li>
+    <li><div><b>Sign in with aqibahnaf@finestrabd.com and your Zoho password.</b><span>Always sign in with this address, even when you want to answer info@ or support@ mail. They live in the same inbox.</span></div></li>
+    <li><div><b>Bookmark the page.</b><span>Next time you open it, you are already signed in.</span></div></li>
+  </ol>
+  <h2 class="sub-h">On your phone</h2>
+  <ol class="numbered">
+    <li><div><b>Install the Zoho Mail app.</b><span>Search "Zoho Mail" in the Play Store (Android) or App Store (iPhone). It is free.</span></div></li>
+    <li><div><b>Open it and sign in with the same address and password.</b><span>All four addresses show up in the app too.</span></div></li>
+    <li><div><b>Allow notifications.</b><span>Then your phone tells you when a customer writes.</span></div></li>
+  </ol>
+  <div class="note warn">
+    <span class="i">!</span>
+    <p><b>Use the Zoho Mail app, not Gmail or Outlook.</b> The free plan only works in the browser and in Zoho's own app. Adding this address to the Gmail app, Outlook or the iPhone Mail app will not connect.</p>
+  </div>
+  <div class="foot"><span>Finestra email guide</span><span>3</span></div>
+</section>
+
+<!-- 4 · Read and reply -->
+<section class="page">
+  <div class="chap"><div class="num">2</div><div><h1>Read and reply</h1><p class="sub">Every address shares one inbox.</p></div></div>
+  <div class="split">
+    <ol class="numbered" style="margin-top:0">
+      <li><div><b>Open Inbox.</b><span>New mail is at the top, in bold until you read it.</span></div></li>
+      <li><div><b>Click an email to open it.</b><span>Look at the <b>To</b> line at the top of the message. It shows which address the customer wrote to: info@, support@, legal@ or yours.</span></div></li>
+      <li><div><b>Click Reply.</b><span>Your answer goes out from that same address, with its name. Support mail is answered as Finestra Support.</span></div></li>
+      <li><div><b>Type your answer and click Send.</b><span>A copy goes into the Sent folder.</span></div></li>
+    </ol>
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><span>Inbox</span></div>
+      <div class="list">
+        <div class="row"><div><b>Rafi</b><em>Where is my order?</em></div><span class="to">support@</span></div>
+        <div class="row"><div><b>Nadia</b><em>Do you ship to Sylhet?</em></div><span class="to">info@</span></div>
+        <div class="row"><div><b>Lighthouse Prints</b><em>Your poster proof</em></div><span class="to">aqibahnaf@</span></div>
+        <div class="row" style="border-bottom:0"><div><b>Tanvir</b><em>Ring size question</em></div><span class="to">info@</span></div>
+      </div>
+    </div>
+  </div>
+  <table>
+    <tr><th>Button</th><th>What it does</th></tr>
+    <tr><td class="addr">Reply</td><td>Answers only the person who wrote to you.</td></tr>
+    <tr><td class="addr">Reply all</td><td>Answers everyone on the email. Use it only when they all need your answer.</td></tr>
+    <tr><td class="addr">Forward</td><td>Sends the email on to someone else, such as a team member.</td></tr>
+  </table>
+  <div class="note">
+    <span class="i">i</span>
+    <p><b>The example names above are made up.</b> They only show where the address label sits. Your inbox will show your real messages.</p>
+  </div>
+  <div class="foot"><span>Finestra email guide</span><span>4</span></div>
+</section>
+
+<!-- 5 · New email -->
+<section class="page">
+  <div class="chap"><div class="num">3</div><div><h1>Write a new email</h1><p class="sub">Choose who it comes from before you send.</p></div></div>
+  <div class="split">
+    <ol class="numbered" style="margin-top:0">
+      <li><div><b>Click New Mail</b><span>Top left on a computer. In the phone app, tap the button for a new email.</span></div></li>
+      <li><div><b>Check the From line.</b> <span class="tag-mark">A</span><span>It starts as your own address. Click it to pick info@, support@ or legal@ instead.</span></div></li>
+      <li><div><b>Fill in To and Subject.</b><span>One short subject line, such as "Your order is on its way".</span></div></li>
+      <li><div><b>Write, then click Send.</b> <span class="tag-mark">B</span><span>Not ready? Close it. It waits in Drafts.</span></div></li>
+    </ol>
+    <div class="compose">
+      <div class="f"><span>From <span class="tag-mark" style="margin-left:0">A</span></span><div class="pick"><b>Finestra Support &lt;support@&gt;</b><span>▾</span></div></div>
+      <div class="menu">
+        <div>Aqib Ahnaf &lt;aqibahnaf@&gt;</div>
+        <div>Finestra Info &lt;info@&gt;</div>
+        <div class="hi">Finestra Support &lt;support@&gt;</div>
+        <div>Finestra Legal &lt;legal@&gt;</div>
+      </div>
+      <div class="f" style="border-top:1px solid var(--hair); margin-top:2mm"><span>To</span><div>customer@gmail.com</div></div>
+      <div class="f"><span>Subject</span><div>Your order is on its way</div></div>
+      <div class="text">Hi, your parcel left today and should reach you in 2–3 days…</div>
+      <div class="tools"><span class="send">Send</span><span class="tag-mark" style="margin-left:-1.5mm">B</span><span class="clip">📎 Attach</span></div>
+    </div>
+  </div>
+  <h2 class="sub-h">Add a photo or file</h2>
+  <ol class="numbered">
+    <li><div><b>Click the paperclip (Attach) and pick the file.</b><span>Or drag the file straight onto the email.</span></div></li>
+    <li><div><b>Wait for it to finish uploading, then click Send.</b><span>For very large files, such as a video, send a Google Drive link instead.</span></div></li>
+  </ol>
+  <div class="note">
+    <span class="i">i</span>
+    <p><b>Which From to choose?</b> Writing to a customer about an order: support@. A general reply or a promotion: info@. A contract or official letter: legal@. Anything personal to you: your own address.</p>
+  </div>
+  <div class="foot"><span>Finestra email guide</span><span>5</span></div>
+</section>
+
+<!-- 6 · Signature, search, spam -->
+<section class="page">
+  <div class="chap"><div class="num">4</div><div><h1>Signature, search, spam</h1><p class="sub">Small things that save time. Shown for the computer.</p></div></div>
+  <h2 class="sub-h">Set a signature</h2>
+  <ol class="numbered">
+    <li><div><b>Click the Settings icon, then Signatures, then +.</b></div></li>
+    <li><div><b>Type the signature.</b><span>For example: Finestra Support · finestrabd.com · WhatsApp 01871984222</span></div></li>
+    <li><div><b>Link it to an address and save.</b><span>Each address can have its own signature, so support@ mail ends with "Finestra Support" and yours ends with your name.</span></div></li>
+  </ol>
+  <h2 class="sub-h">Find an old email</h2>
+  <ol class="numbered">
+    <li><div><b>Type in the search bar at the top</b><span>A name, an email address or a word from the message, then press Enter.</span></div></li>
+    <li><div><b>Narrow it down if you need to.</b><span>The search list lets you search only the sender, the subject or attachment names.</span></div></li>
+  </ol>
+  <h2 class="sub-h">Missing an email? Check Spam</h2>
+  <ol class="numbered">
+    <li><div><b>Open the Spam folder in the left menu.</b><span>Zoho moves mail it thinks is junk there.</span></div></li>
+    <li><div><b>If a real email is there, open it and mark it as not spam.</b><span>It moves back to the Inbox, and Zoho learns to trust that sender.</span></div></li>
+  </ol>
+  <div class="foot"><span>Finestra email guide</span><span>6</span></div>
+</section>
+
+<!-- 7 · Good habits -->
+<section class="page">
+  <p class="kicker">Good to know</p>
+  <h1>Simple rules that keep it working</h1>
+  <p class="lede">The email is set up and tested. These few habits keep it safe and running.</p>
+  <div class="two">
+    <div class="card go"><h3>Go ahead and</h3><ul>
+      <li>Reply from any of the four addresses</li>
+      <li>Use the Zoho Mail app on your phone</li>
+      <li>Delete old mail you don't need</li>
+      <li>Empty Trash now and then to free up space</li>
+      <li>Share info@ anywhere you like</li>
+    </ul></div>
+    <div class="card stop"><h3>Please don't</h3><ul>
+      <li>Share your password with anyone</li>
+      <li>Click links in emails asking you to "verify" your account</li>
+      <li>Send one email to more than 100 outside people at once</li>
+      <li>Change the domain settings in Cloudflare or Zoho without asking us</li>
+    </ul></div>
+  </div>
+  <table>
+    <tr><th>Your plan</th><th>What it means</th></tr>
+    <tr><td class="addr">Zoho Mail Free</td><td>No monthly bill. Nothing to renew.</td></tr>
+    <tr><td class="addr">5 GB of space</td><td>Room for many thousands of emails. Big attachments use it fastest.</td></tr>
+    <tr><td class="addr">Up to 30 addresses</td><td>Want another, such as orders@? Ask us. It's free and it shares this same inbox.</td></tr>
+    <tr><td class="addr">Browser and Zoho app</td><td>Gmail, Outlook and other mail apps can't connect on the free plan.</td></tr>
+  </table>
+  <div class="note warn">
+    <span class="i">!</span>
+    <p><b>Fake "Zoho" emails exist.</b> Zoho will never email you asking for your password. If a message asks you to sign in through a link, don't. Go to mail.zoho.com yourself instead.</p>
+  </div>
+  <div class="foot"><span>Finestra email guide</span><span>7</span></div>
+</section>
+
+<!-- 8 · Back -->
+<section class="page plate-page">
+  <div class="chevrons" style="top:0"></div>
+  <div style="position:absolute; left:19mm; right:19mm; top:105mm">
+    <p class="kicker" style="margin-bottom:4mm">Need a hand?</p>
+    <h1 style="font-size:34pt">Stuck?<br>Message us.</h1>
+    <p class="lede" style="color:var(--ink); margin-top:6mm">Send a screenshot and a line about what you wanted to do. We would rather you ask than worry.</p>
+  </div>
+  <div style="position:absolute; left:19mm; bottom:22mm">
+    <div class="wordmark" style="font-size:36pt">Finestra</div>
+    <p style="margin:2mm 0 0; font-weight:600">Visualize. Stylize. Execute.</p>
+  </div>
+  <div class="chevrons" style="bottom:0; transform:rotate(180deg)"></div>
+</section>
+
+</body>
+</html>
