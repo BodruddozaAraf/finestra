@@ -4,7 +4,7 @@ import { BestSellers, NewArrivals } from "@/components/home/ProductRow";
 import { WhyFinestra } from "@/components/home/WhyFinestra";
 import { ClosingBanner } from "@/components/home/ClosingBanner";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { CHANNELS } from "@/lib/contact";
+import { CHANNELS, EMAILS } from "@/lib/contact";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export default function HomePage() {
@@ -21,6 +21,7 @@ export default function HomePage() {
               url: SITE_URL,
               description: SITE_DESCRIPTION,
               areaServed: "BD",
+              email: EMAILS.info,
               sameAs: CHANNELS.filter((c) => c.id !== "whatsapp").map(
                 (c) => c.href,
               ),

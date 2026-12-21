@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PolicyPage, PolicySection } from "@/components/ui/PolicyPage";
-import { CHANNELS, OUTBOUND } from "@/lib/contact";
+import { CHANNELS, EMAILS, OUTBOUND } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Finestra",
@@ -82,7 +82,7 @@ export default function PrivacyPage() {
       <PolicySection title="Your choices">
         <p>
           You can ask us what details we hold about you, or ask us to delete
-          them, by messaging us on any of the channels below.
+          them, by messaging us on any of the channels below or emailing {EMAILS.legal}.
         </p>
       </PolicySection>
 
@@ -103,6 +103,15 @@ export default function PrivacyPage() {
               </a>
             </li>
           ))}
+          <li>
+            Email:{" "}
+            <a
+              href={`mailto:${EMAILS.legal}`}
+              className="underline underline-offset-2"
+            >
+              {EMAILS.legal}
+            </a>
+          </li>
         </ul>
       </PolicySection>
     </PolicyPage>

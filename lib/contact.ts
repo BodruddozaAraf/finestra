@@ -90,6 +90,19 @@ export const CHANNELS: Channel[] = [
   },
 ];
 
+/**
+ * The shop's mailboxes, one per purpose. The owner's personal address is
+ * deliberately not here: it never appears on the site.
+ */
+export const EMAILS = {
+  /** General questions. */
+  info: "info@finestrabd.com",
+  /** Customers with an order: delivery, returns, refunds, damaged items. */
+  support: "support@finestrabd.com",
+  /** Privacy requests and legal or official notices. */
+  legal: "legal@finestrabd.com",
+} as const;
+
 /** The painted mark for each channel. */
 export const CHANNEL_MARKS = {
   instagram: InstagramLogo,

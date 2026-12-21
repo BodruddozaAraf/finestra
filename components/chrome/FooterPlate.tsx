@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Chevron } from "@/components/ui/Plate";
 import { SpinLink } from "@/components/promo/SpinLink";
-import { CHANNEL_MARKS, CHANNELS, OUTBOUND } from "@/lib/contact";
+import { EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
+import { CHANNEL_MARKS, CHANNELS, EMAILS, OUTBOUND } from "@/lib/contact";
 import s from "./chrome.module.css";
 
 export function FooterPlate() {
@@ -53,6 +54,10 @@ export function FooterPlate() {
               </a>
             );
           })}
+          <a href={`mailto:${EMAILS.info}`} className={s.channel}>
+            <EnvelopeSimple size={20} weight="fill" aria-hidden />
+            {EMAILS.info}
+          </a>
         </div>
       </div>
 

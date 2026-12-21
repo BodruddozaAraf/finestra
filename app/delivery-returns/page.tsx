@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PolicyPage, PolicySection } from "@/components/ui/PolicyPage";
-import { CHANNELS, OUTBOUND } from "@/lib/contact";
+import { CHANNELS, EMAILS, OUTBOUND } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Delivery & Returns | Finestra",
@@ -121,6 +121,15 @@ export default function DeliveryReturnsPage() {
               </a>
             </li>
           ))}
+          <li>
+            Email:{" "}
+            <a
+              href={`mailto:${EMAILS.support}`}
+              className="underline underline-offset-2"
+            >
+              {EMAILS.support}
+            </a>
+          </li>
         </ul>
       </PolicySection>
     </PolicyPage>
