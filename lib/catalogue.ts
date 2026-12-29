@@ -6,8 +6,9 @@
  * file holds no data and makes no requests, so client components can import
  * the types and helpers from it freely.
  *
- * Nothing here claims a stock level, a delivery time, a rating, or a review
- * count, because the brand has supplied none of those.
+ * Nothing here claims a stock level, a rating, or a review count, because the
+ * brand has supplied none of those. Delivery charges and times, which it has
+ * supplied, live in lib/delivery.ts.
  */
 
 /** A category's web-address slug, e.g. "rings". Categories are added in the Studio. */

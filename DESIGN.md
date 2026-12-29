@@ -236,5 +236,6 @@ with a PLACEHOLDER tag, and a production build drops them, so the live site
 shows only what is true. With no real reviews the customers' strip renders
 nothing at all.
 
-No customer counts, ratings, stock levels, delivery times, or press mentions
-appear anywhere, invented or otherwise.
+No customer counts, ratings, stock levels, or press mentions appear anywhere,
+invented or otherwise. Delivery charges and times are the client's own, confirmed
+in writing, and are kept in `lib/delivery.ts`; anything not confirmed is left off.
