@@ -11,8 +11,8 @@ import { taka, type Product } from "@/lib/catalogue";
  * The broadside: the product page's layout family.
  *
  * One sheet inside one unbroken ink keyline, split into the frames on the left
- * and the particulars column on the right, with a specification band run across
- * the foot of the same frame. It follows the diptych's rule rather than the
+ * and the particulars column on the right, with the delivery band run across the
+ * foot of the same frame. It follows the diptych's rule rather than the
  * catalogue plate's: a product and its price are not two objects, so they are not
  * two frames.
  *
@@ -24,14 +24,6 @@ import { taka, type Product } from "@/lib/catalogue";
  * Photos here, as everywhere on the site, are the product's true colour:
  * this is where a customer decides, so the product is shown as it is.
  */
-/** Two to five specs: category, collection, material, and up to two option groups. */
-const SPEC_COLUMNS: Record<number, string> = {
-  2: "lg:grid-cols-2",
-  3: "lg:grid-cols-3",
-  4: "lg:grid-cols-4",
-  5: "lg:grid-cols-5",
-};
-
 export function ProductBroadside({ product }: { product: Product }) {
   // The product's own shot leads; the further photos follow in the order the
   // shop set in the Studio, then the photos of individual options (the black
@@ -48,6 +40,12 @@ export function ProductBroadside({ product }: { product: Product }) {
 
   const shown = frames[frame];
 
+  // Until a newly chosen photo arrives the browser keeps the old one up, which
+  // looks as if the press did nothing, so the wait is marked. The first photo
+  // counts as loaded: it comes with the page.
+  const [loadedSrc, setLoadedSrc] = useState(product.image.src);
+  const loading = loadedSrc !== shown.src;
+
   // The option whose photo is showing is the one the customer has picked, so
   // the enquiry names it. Options without a photo are not choosable here.
   const chosen = product.options.flatMap((g) =>
@@ -55,18 +53,6 @@ export function ProductBroadside({ product }: { product: Product }) {
       .filter((v) => v.image && frames.indexOf(v.image) === frame)
       .map((v) => v.label),
   );
-
-  const specs = [
-    { label: "Category", value: product.categoryLabel },
-    ...(product.collectionLabel
-      ? [{ label: "Collection", value: product.collectionLabel }]
-      : []),
-    { label: "Material", value: product.material },
-    ...product.options.map((g) => ({
-      label: g.label,
-      value: g.values.map((v) => v.label).join(", "),
-    })),
-  ];
 
   return (
     <section>
@@ -76,11 +62,11 @@ export function ProductBroadside({ product }: { product: Product }) {
               its column instead of widening it past the screen. */}
           <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,0.82fr)]">
             {/* The frames. */}
-            <div className="border-b-[3px] border-[var(--hair)] lg:border-b-0 lg:border-r-[3px]">
-              {/* The buying column can run taller than the photo, so the photo
-                  closes with its own keyline. A shadow, not a border: where
-                  the photo does meet the next rule, the two land as one. */}
-              <div className="relative aspect-4/5 overflow-hidden bg-[var(--color-tin)] sm:aspect-square lg:aspect-6/5 lg:max-h-[75vh] lg:w-full lg:shadow-[0_3px_0_var(--hair)]">
+            <div className="border-b-[3px] border-[var(--hair)] lg:border-b-0 lg:border-r-[3px] lg:flex lg:flex-col">
+              {/* On desktop the photo starts at its 6:5 shape, capped at 75vh,
+                  and grows when the buying column is taller, so no white is
+                  left under it. */}
+              <div className="relative aspect-4/5 overflow-hidden bg-[var(--color-tin)] sm:aspect-square lg:aspect-auto lg:w-full lg:grow lg:basis-[min(75vh,45.8vw-28px)]">
                 <Image
                   src={shown.src}
                   alt={shown.alt}
@@ -89,7 +75,30 @@ export function ProductBroadside({ product }: { product: Product }) {
                   sizes="(max-width: 1024px) 100vw, 55vw"
                   className="object-cover"
                   style={{ objectPosition: shown.position }}
+                  // A late event from the photo before this one finds the
+                  // image still fetching, and must not end the wait.
+                  onLoad={(e) => {
+                    if (e.currentTarget.complete) setLoadedSrc(shown.src);
+                  }}
+                  onError={() => setLoadedSrc(shown.src)}
                 />
+
+                <div
+                  role="status"
+                  className="pointer-events-none absolute inset-0 grid place-items-center"
+                >
+                  {loading && (
+                    <p className="late-mark flex items-center gap-3 border-[3px] border-[var(--hair)] bg-[var(--ground)] px-4 py-3">
+                      <span
+                        aria-hidden
+                        className="block size-7 animate-spin rounded-full border-4 border-[var(--color-ink)] border-t-[var(--color-plate)] motion-reduce:animate-none"
+                      />
+                      <span className="banner text-[0.8rem] uppercase leading-none">
+                        Loading…
+                      </span>
+                    </p>
+                  )}
+                </div>
 
                 {/* Sold out is a painted band struck across the plate, not a
                     grey tint. State is a mark. */}
@@ -122,6 +131,16 @@ export function ProductBroadside({ product }: { product: Product }) {
               <p className="mt-5 max-w-[42ch] text-[1.02rem] leading-relaxed">
                 {product.story}
               </p>
+
+              {/* The one particular said nowhere else on the page: category and
+                  collection are the links above the frame, and the options
+                  are the chips below. */}
+              {product.material && (
+                <dl className="mt-4 flex flex-wrap gap-x-2 leading-relaxed">
+                  <dt className="font-bold">Material</dt>
+                  <dd>{product.material}</dd>
+                </dl>
+              )}
 
               {/* What the product comes in. Information, not a control: the
                   site is telling the customer, not taking an order, so there
@@ -169,9 +188,19 @@ export function ProductBroadside({ product }: { product: Product }) {
                             type="button"
                             onClick={() => setFrame(at)}
                             aria-pressed={on}
-                            className={chip.join(" ")}
+                            className={`relative ${chip.join(" ")}`}
                           >
                             {label}
+                            {/* On a phone the photo is often scrolled out of
+                                view, so the pressed chip marks the wait too. */}
+                            {on && loading && (
+                              <span
+                                aria-hidden
+                                className="late-mark absolute inset-0 grid place-items-center rounded-full bg-[var(--ink)]"
+                              >
+                                <span className="block size-5 animate-spin rounded-full border-[3px] border-[var(--ground)] border-t-[var(--color-plate)] motion-reduce:animate-none" />
+                              </span>
+                            )}
                           </button>
                         </li>
                       );
@@ -190,37 +219,20 @@ export function ProductBroadside({ product }: { product: Product }) {
                     options={chosen}
                   />
                 ) : (
-                  <>
-                    <ContactPlate
-                      productName={product.name}
-                      productId={product.id}
-                      options={chosen}
-                    />
-                    <DeliveryBox className="mt-7" />
-                  </>
+                  <ContactPlate
+                    productName={product.name}
+                    productId={product.id}
+                    options={chosen}
+                  />
                 )}
               </div>
             </div>
           </div>
 
-          {/* The specification band, inside the same frame. The cells are set
-              in a 3px ink gap rather than given their own borders, so the
-              keylines between them land correctly at every breakpoint. */}
-          <dl
-            className={`grid gap-[3px] border-t-[3px] border-[var(--hair)] bg-[var(--hair)] sm:grid-cols-2 ${SPEC_COLUMNS[specs.length] ?? "lg:grid-cols-4"}`}
-          >
-            {specs.map((s) => (
-              <div
-                key={s.label}
-                className="bg-[var(--ground)] px-5 py-5 sm:px-6"
-              >
-                <dt className="banner text-[0.74rem] uppercase leading-none">
-                  {s.label}
-                </dt>
-                <dd className="mt-2 text-[0.92rem] leading-relaxed">{s.value}</dd>
-              </div>
-            ))}
-          </dl>
+          {/* Full width rather than in the buying column, which it would make
+              far taller than the photo. On a phone the columns stack, so it
+              still follows straight after the order buttons. */}
+          {!product.soldOut && <DeliveryBox />}
         </div>
       </div>
     </section>

@@ -186,6 +186,20 @@ body {
   }
 }
 
+/* A loading mark that holds back a moment, so a photo already in the cache
+   swaps cleanly instead of flashing a spinner. */
+@keyframes late-mark {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
+}
+@utility late-mark {
+  animation: late-mark 1ms 120ms both;
+}
+
 /* ---------- the customers' strip ----------
    Review screenshots slide left by exactly one run (the track holds two
    identical runs, spaced by padding rather than gap so the halves match), so

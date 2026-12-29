@@ -2,8 +2,9 @@ import Link from "next/link";
 import { DELIVERY_CHARGES, DELIVERY_TIMES } from "@/lib/delivery";
 
 /**
- * Delivery, payment and returns in short, under the order buttons, so a
- * customer reads the terms before messaging the shop. Always open: nothing
+ * Delivery, payment and returns in short: a full-width band across the
+ * foot of the broadside, after the buying column, so a customer can read the
+ * terms before messaging the shop. Always open: nothing
  * here waits for a tap. The full terms are on /delivery-returns, and this box
  * says nothing that page does not.
  */
@@ -33,34 +34,35 @@ const ROWS = [
   },
 ];
 
-export function DeliveryBox({ className = "" }: { className?: string }) {
+export function DeliveryBox() {
   return (
-    <section className={`border-[3px] border-[var(--hair)] ${className}`}>
-      <h2 className="banner border-b-[3px] border-[var(--hair)] px-4 py-3 text-[0.8rem] uppercase leading-none">
+    <section className="border-t-[3px] border-[var(--hair)]">
+      <h2 className="banner px-5 py-5 text-[1.1rem] leading-none sm:px-6">
         Delivery and payment
       </h2>
-      <div className="px-4 py-4 text-[0.95rem] leading-normal">
-        <dl className="space-y-3">
-          {ROWS.map((row) => (
-            <div key={row.label} className="sm:grid sm:grid-cols-[5.5rem_minmax(0,1fr)]">
-              <dt className="font-bold">{row.label}</dt>
-              {/* One dd to a row, so its lines stack beside the label. */}
-              <dd>
-                <ul className="space-y-0.5 tabular-nums">
-                  {row.lines.map((line) => (
-                    <li key={line}>{line}</li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <p className="mt-4">
-          <Link href="/delivery-returns" className="underline underline-offset-2">
-            Full delivery and return details
-          </Link>
-        </p>
-      </div>
+      {/* Set in a 3px ink gap rather than given their own borders, so the
+          keylines land correctly at every breakpoint. */}
+      <dl className="grid gap-[3px] border-y-[3px] border-[var(--hair)] bg-[var(--hair)] sm:grid-cols-2 lg:grid-cols-4">
+        {ROWS.map((row) => (
+          <div key={row.label} className="bg-[var(--ground)] px-5 py-5 sm:px-6">
+            <dt className="banner text-[0.74rem] uppercase leading-none">
+              {row.label}
+            </dt>
+            <dd className="mt-2 text-[0.95rem] leading-normal">
+              <ul className="space-y-1 tabular-nums">
+                {row.lines.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p className="px-5 py-4 text-[0.95rem] sm:px-6">
+        <Link href="/delivery-returns" className="underline underline-offset-2">
+          Full delivery and return details
+        </Link>
+      </p>
     </section>
   );
 }

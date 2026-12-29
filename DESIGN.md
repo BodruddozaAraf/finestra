@@ -126,7 +126,7 @@ not finished.
 
 The **broadside** is the product page: one sheet inside one unbroken ink keyline,
 split into the frames on the left and the particulars column on the right, with
-a specification band run across the foot of the same frame. It follows the
+the delivery and payment band run across the foot of the same frame. It follows the
 diptych's rule rather than the catalogue plate's, because a product and its price
 are not two objects and so are not two frames. The particulars column centres
 itself against the frames rather than sitting to the top of a taller pane, and
@@ -157,6 +157,8 @@ becoming a status light.
 - Chosen frame: a yellow offset behind the thumb. Unchosen frames are not faded.
 - Sold out: a painted band struck across the plate.
 - Current route: an ink underscore under the nav word.
+- Loading: an ink ring with a yellow arc turning. On a product page it sits over
+  the photo and in the pressed option until the new photo arrives.
 
 ## Motion
 
