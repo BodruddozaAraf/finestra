@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PolicyPage, PolicySection } from "@/components/ui/PolicyPage";
 import { CHANNELS, EMAILS, OUTBOUND } from "@/lib/contact";
+import { DELIVERY_CHARGES, DELIVERY_TIMES } from "@/lib/delivery";
 
 export const metadata: Metadata = {
   title: "Delivery & Returns | Finestra",
@@ -10,18 +11,10 @@ export const metadata: Metadata = {
 };
 
 /**
- * Every fact on this page came from the client in writing (Messenger, 19
- * December 2026). Questions they have not answered yet (delivery time to the
- * Dhaka suburbs, how refunds are paid, whether the at-the-door rule also
- * covers exchanges) are left off
- * rather than guessed. Add them here when the client confirms them.
+ * Every fact on this page came from the client in writing. The charges and
+ * times live in lib/delivery.ts, with the note on what the client has and has
+ * not confirmed; read it before adding anything here.
  */
-const CHARGES = [
-  { zone: "Inside Dhaka", fee: "70" },
-  { zone: "Dhaka suburbs", fee: "105" },
-  { zone: "Outside Dhaka", fee: "130" },
-];
-
 export default function DeliveryReturnsPage() {
   return (
     <PolicyPage
@@ -42,7 +35,7 @@ export default function DeliveryReturnsPage() {
             </tr>
           </thead>
           <tbody>
-            {CHARGES.map((c) => (
+            {DELIVERY_CHARGES.map((c) => (
               <tr key={c.zone} className="border-b border-[var(--hair)]">
                 <td className="py-2 pr-4">{c.zone}</td>
                 <td className="py-2">৳{c.fee}</td>
@@ -57,8 +50,9 @@ export default function DeliveryReturnsPage() {
 
       <PolicySection title="How long delivery takes">
         <ul>
-          <li>Inside Dhaka: usually 1 to 3 days.</li>
-          <li>Outside Dhaka: within a week.</li>
+          {DELIVERY_TIMES.map((t) => (
+            <li key={t.zone}>{`${t.zone}: ${t.time}.`}</li>
+          ))}
         </ul>
       </PolicySection>
 

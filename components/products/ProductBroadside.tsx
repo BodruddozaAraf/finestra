@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { ContactPlate } from "./ContactPlate";
+import { DeliveryBox } from "./DeliveryBox";
 import { FrameRail } from "./FrameRail";
 import { taka, type Product } from "@/lib/catalogue";
 
@@ -76,7 +77,10 @@ export function ProductBroadside({ product }: { product: Product }) {
           <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,0.82fr)]">
             {/* The frames. */}
             <div className="border-b-[3px] border-[var(--hair)] lg:border-b-0 lg:border-r-[3px]">
-              <div className="relative aspect-4/5 overflow-hidden bg-[var(--color-tin)] sm:aspect-square lg:aspect-6/5 lg:max-h-[75vh] lg:w-full">
+              {/* The buying column can run taller than the photo, so the photo
+                  closes with its own keyline. A shadow, not a border: where
+                  the photo does meet the next rule, the two land as one. */}
+              <div className="relative aspect-4/5 overflow-hidden bg-[var(--color-tin)] sm:aspect-square lg:aspect-6/5 lg:max-h-[75vh] lg:w-full lg:shadow-[0_3px_0_var(--hair)]">
                 <Image
                   src={shown.src}
                   alt={shown.alt}
@@ -186,11 +190,14 @@ export function ProductBroadside({ product }: { product: Product }) {
                     options={chosen}
                   />
                 ) : (
-                  <ContactPlate
-                    productName={product.name}
-                    productId={product.id}
-                    options={chosen}
-                  />
+                  <>
+                    <ContactPlate
+                      productName={product.name}
+                      productId={product.id}
+                      options={chosen}
+                    />
+                    <DeliveryBox className="mt-7" />
+                  </>
                 )}
               </div>
             </div>

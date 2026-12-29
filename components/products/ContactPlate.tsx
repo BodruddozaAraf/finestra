@@ -20,8 +20,10 @@ import {
  * Instagram first because that is where this audience already is; Facebook
  * sits under them on the white plate.
  *
- * The copy claims nothing the brand has not supplied: no reply time, no
- * delivery time, no delivery charge, no payment method.
+ * The copy claims nothing the brand has not supplied, so it gives no reply
+ * time. Delivery charges, delivery times and how to pay are confirmed, and are
+ * stated in DeliveryBox, directly below this plate on a product page that is
+ * not sold out.
  *
  * Given a product, the plate starts the conversation for the customer:
  * WhatsApp opens with the shop's enquiry and the product's link already typed.
